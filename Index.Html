@@ -7,28 +7,25 @@
 <title>SEO | Shkar Engine Owning</title>
 
 <style>
-:root {
-  --bg: #090910;
-  --card: #151522;
-  --purple: #b45cff;
-  --green: #75ff68;
-  --text: #f7f5ff;
-  --muted: #aaa9ba;
-}
-
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  --green: #39ff14;
+  --purple: #a855f7;
+  --bg: #070b10;
+  --card: #101820;
+  --white: #ffffff;
 }
 
 body {
-  margin: 0;
-  background: radial-gradient(circle at 15% 5%, #32164c, transparent 35%), var(--bg);
-  color: var(--text);
+  background: var(--bg);
+  color: white;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
 
 a {
@@ -36,185 +33,318 @@ a {
   text-decoration: none;
 }
 
-.wrap {
-  width: min(1100px, 92%);
-  margin: auto;
-}
+/* HEADER */
 
 header {
-  position: sticky;
-  top: 0;
-  background: #090a12ed;
-  border-bottom: 1px solid #ffffff20;
-}
-
-.nav {
-  min-height: 72px;
+  height: 75px;
+  background: #080d13;
+  border-bottom: 1px solid #39ff1440;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  padding: 0 5%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .logo {
-  font-size: 30px;
-  font-weight: 900;
-  color: var(--purple);
-  letter-spacing: 3px;
-}
-
-nav {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
   display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 14px;
-}
-
-nav a:hover {
+  align-items: center;
+  justify-content: center;
   color: var(--green);
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 0 12px #39ff1460;
 }
 
-.btn {
-  display: inline-block;
-  padding: 12px 18px;
-  border-radius: 9px;
-  background: linear-gradient(100deg, var(--purple), #7545d9);
-  color: white;
+.brand {
+  font-size: 20px;
   font-weight: bold;
 }
+
+.brand small {
+  display: block;
+  color: #aaa;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.menu-btn {
+  background: none;
+  border: 1px solid #39ff1460;
+  color: var(--green);
+  font-size: 26px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* SIDE MENU */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 150;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 270px;
+  background: #0c131b;
+  border-right: 1px solid #39ff1460;
+  z-index: 200;
+  padding: 30px 22px;
+  transform: translateX(-100%);
+  transition: .35s ease;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.close-btn {
+  color: var(--green);
+  font-size: 28px;
+  background: none;
+  border: none;
+  float: right;
+  cursor: pointer;
+}
+
+.sidebar h2 {
+  color: var(--green);
+  margin: 35px 0;
+}
+
+.sidebar a {
+  display: block;
+  padding: 17px 12px;
+  border-bottom: 1px solid #ffffff15;
+  color: #ddd;
+  transition: .2s;
+}
+
+.sidebar a:hover {
+  color: var(--green);
+  background: #39ff1410;
+  padding-left: 22px;
+}
+
+/* HERO */
 
 .hero {
-  padding: 80px 0 60px;
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 35px;
-  align-items: center;
-}
-
-.tag {
-  color: var(--green);
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-h1 {
-  font-size: clamp(40px, 7vw, 72px);
-  line-height: 1.02;
-  margin: 15px 0;
-}
-
-h1 span {
-  color: var(--purple);
-}
-
-p {
-  color: var(--muted);
-  line-height: 1.75;
-}
-
-.hero-box {
-  min-height: 300px;
-  border: 1px solid #b45cff88;
-  border-radius: 22px;
-  background: linear-gradient(140deg, #29133e, #111522 65%, #12301b);
-  display: grid;
-  place-items: center;
+  min-height: 430px;
+  padding: 75px 7%;
   text-align: center;
-  box-shadow: 0 0 45px #a855f733;
+  background:
+    radial-gradient(circle at center, #15321c 0%, #080b12 65%);
 }
 
-.hero-box strong {
-  font-size: 100px;
-  color: var(--purple);
-  text-shadow: 0 0 28px #b45cff;
+.hero h1 {
+  font-size: clamp(35px, 6vw, 65px);
+  margin-bottom: 20px;
+  font-weight: 900;
 }
 
-.hero-box small {
-  display: block;
-  letter-spacing: 4px;
+.hero h1 span {
   color: var(--green);
+  text-shadow: 0 0 20px #39ff1460;
 }
+
+.hero p {
+  color: #aaa;
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.main-btn {
+  display: inline-block;
+  margin-top: 30px;
+  background: var(--green);
+  color: black;
+  padding: 14px 30px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  box-shadow: 0 0 25px var(--green);
+  transform: translateY(-3px);
+}
+
+/* SECTION */
 
 section {
-  padding: 55px 0;
+  padding: 65px 6%;
 }
 
-.heading {
+.section-title {
   text-align: center;
-  margin-bottom: 30px;
+  font-size: 32px;
+  margin-bottom: 35px;
 }
 
-.heading h2 {
-  font-size: 34px;
-  margin: 8px;
+.section-title span {
+  color: var(--green);
 }
 
-.cards {
+/* FEATURES */
+
+.features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+  gap: 20px;
 }
 
-.card {
-  padding: 22px;
-  border: 1px solid #ffffff20;
-  border-radius: 15px;
+.feature {
   background: var(--card);
+  border: 1px solid #39ff1430;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
 }
 
-.card h3 {
-  margin-top: 0;
-}
-
-.card p {
-  font-size: 14px;
-}
-
-.symbol {
-  font-size: 28px;
+.feature h3 {
   color: var(--green);
+  margin-bottom: 12px;
+}
+
+.feature p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+/* PREMIUM BUNDLE */
+
+.bundle {
+  max-width: 850px;
+  margin: auto;
+  background: #101820;
+  border: 1px solid var(--green);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #39ff1420;
+}
+
+.bundle img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.bundle-info {
+  padding: 25px;
+}
+
+.bundle-info h3 {
+  font-size: 27px;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.bundle-info p {
+  color: #aaa;
+  line-height: 1.7;
+  margin-bottom: 18px;
 }
 
 .price {
-  font-size: 26px;
-  color: var(--green);
+  font-size: 34px;
   font-weight: bold;
+  color: var(--green);
+  margin: 15px 0;
 }
 
-footer {
-  border-top: 1px solid #ffffff20;
-  padding: 28px 0;
-  color: var(--muted);
+.price small {
+  color: #aaa;
   font-size: 13px;
 }
 
-@media(max-width:760px) {
-  .nav {
-    align-items: flex-start;
-    padding: 15px 0;
-    flex-direction: column;
-  }
+.buy-btn {
+  display: inline-block;
+  background: var(--green);
+  color: black;
+  font-weight: bold;
+  padding: 13px 28px;
+  border-radius: 7px;
+}
 
-  nav {
-    gap: 13px;
+/* SUPPORT */
+
+.support {
+  text-align: center;
+  background: #0d131b;
+}
+
+.support p {
+  color: #aaa;
+  margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #05080d;
+  border-top: 1px solid #39ff1440;
+  padding: 25px;
+  text-align: center;
+  color: #888;
+}
+
+footer span {
+  color: var(--green);
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+  .features {
+    grid-template-columns: 1fr;
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    padding-top: 50px;
+    padding: 65px 6%;
   }
 
-  .cards {
-    grid-template-columns: 1fr;
+  .hero h1 {
+    font-size: 37px;
   }
 
-  .hero-box {
-    min-height: 220px;
+  header {
+    padding: 0 4%;
   }
 
-  .hero-box strong {
-    font-size: 75px;
+  .brand {
+    font-size: 17px;
+  }
+
+  .bundle-info h3 {
+    font-size: 23px;
   }
 }
 </style>
@@ -222,28 +352,45 @@ footer {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-<div class="wrap nav">
-<a class="logo" href="#home">SEO</a>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#games">Games</a>
-<a href="#plans">Subscriptions</a>
-<a href="#features">Features</a>
-<a href="#support">Support</a>
-</nav>
-
-<a class="btn" href="#plans">Get Started</a>
+<div class="logo-area">
+  <div class="logo">SEO</div>
+  <div class="brand">
+    SEO
+    <small>Shkar Engine Owning</small>
+  </div>
 </div>
+
+<button class="menu-btn" onclick="openMenu()">☰</button>
+
 </header>
+
+<!-- SIDE MENU -->
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+
+<button class="close-btn" onclick="closeMenu()">×</button>
+
+<h2>SEO MENU</h2>
+
+<a href="#home" onclick="closeMenu()">⌂ Home</a>
+<a href="#features" onclick="closeMenu()">⚙ Features</a>
+<a href="#premium" onclick="closeMenu()">♛ Premium</a>
+<a href="#support" onclick="closeMenu()">♧ Support</a>
+<a href="#contact" onclick="closeMenu()">✉ Contact</a>
+
+</aside>
+
+<!-- HOME -->
 
 <main>
 
-<div class="wrap hero" id="home">
-<div>
-<div class="tag">SHKAR ENGINE OWNING</div>
+<div class="hero" id="home">
 
 <h1>
 WELCOME TO<br>
@@ -251,168 +398,164 @@ WELCOME TO<br>
 </h1>
 
 <p>
-Your destination for gaming tools, product information,
-and flexible subscription options.
-Explore our marketplace and find the details you need.
+Discover our gaming software marketplace.
+Explore products, features, compatibility
+and premium subscription plans.
 </p>
 
-<a class="btn" href="#products">Explore Products</a>
-</div>
-
-<div class="hero-box">
-<div>
-<strong>SEO</strong>
-<small>PLAY SMARTER • EXPLORE MORE</small>
-</div>
-</div>
-</div>
-
-<section id="products">
-<div class="wrap">
-
-<div class="heading">
-<div class="tag">OUR MARKETPLACE</div>
-<h2>Featured Products</h2>
-<p>Explore product categories and review their features and compatibility.</p>
-</div>
-
-<div class="cards">
-
-<article class="card">
-<div class="symbol">◎</div>
-<h3>ESP Tools</h3>
-<p>Product information, supported features, compatibility, and subscription details.</p>
-</article>
-
-<article class="card">
-<div class="symbol">✦</div>
-<h3>Gaming Utilities</h3>
-<p>Discover gaming-related utilities and configuration tools for supported titles.</p>
-</article>
-
-<article class="card">
-<div class="symbol">⌘</div>
-<h3>More Tools</h3>
-<p>Browse additional products as the SEO marketplace grows.</p>
-</article>
+<a href="#premium" class="main-btn">
+EXPLORE PREMIUM
+</a>
 
 </div>
-</div>
-</section>
 
-<section id="games">
-<div class="wrap">
-
-<div class="heading">
-<div class="tag">GAME CATEGORIES</div>
-<h2>Explore Games</h2>
-<p>Check each product page for confirmed game compatibility.</p>
-</div>
-
-<div class="cards">
-
-<article class="card">
-<h3>Battle Royale</h3>
-<p>Products listed for supported battle royale games.</p>
-</article>
-
-<article class="card">
-<h3>FPS & Action</h3>
-<p>Tools and utilities listed for supported action games.</p>
-</article>
-
-<article class="card">
-<h3>Other Games</h3>
-<p>More game categories can be added here.</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<section id="plans">
-<div class="wrap">
-
-<div class="heading">
-<div class="tag">SUBSCRIPTIONS</div>
-<h2>Choose Your Plan</h2>
-<p>Replace sample prices with your actual prices and terms.</p>
-</div>
-
-<div class="cards">
-
-<article class="card">
-<h3>Monthly</h3>
-<div class="price">Set Price</div>
-<p>1-month access period.</p>
-</article>
-
-<article class="card">
-<h3>6 Months</h3>
-<div class="price">Set Price</div>
-<p>6-month access period.</p>
-</article>
-
-<article class="card">
-<h3>Yearly</h3>
-<div class="price">Set Price</div>
-<p>12-month access period.</p>
-</article>
-
-</div>
-</div>
-</section>
+<!-- FEATURES -->
 
 <section id="features">
-<div class="wrap">
 
-<div class="heading">
-<div class="tag">WHY SEO</div>
-<h2>Our Features</h2>
+<h2 class="section-title">
+OUR <span>FEATURES</span>
+</h2>
+
+<div class="features">
+
+<div class="feature">
+<h3>⚡ Performance</h3>
+<p>Explore gaming tools and performance-related features.</p>
 </div>
 
-<div class="cards">
+<div class="feature">
+<h3>◉ ESP Tools</h3>
+<p>Review available visual features and product specifications.</p>
+</div>
 
-<article class="card">
-<h3>Easy Navigation</h3>
-<p>Find information quickly.</p>
-</article>
-
-<article class="card">
-<h3>Clear Product Details</h3>
-<p>Review features, compatibility, and terms.</p>
-</article>
-
-<article class="card">
-<h3>Flexible Plans</h3>
-<p>Compare monthly and yearly options.</p>
-</article>
+<div class="feature">
+<h3>🛡 Security</h3>
+<p>Read product security information and compatibility details.</p>
+</div>
 
 </div>
-</div>
+
 </section>
 
-<section id="support">
-<div class="wrap heading">
-<div class="tag">SUPPORT</div>
-<h2>Need Help?</h2>
-<p>Add your official support email or contact link here.</p>
-<a class="btn" href="mailto:YOUR-EMAIL@example.com">
-Contact Support
-</a>
+<!-- PREMIUM -->
+
+<section id="premium">
+
+<h2 class="section-title">
+PREMIUM <span>BUNDLES</span>
+</h2>
+
+<div class="bundle">
+
+<img
+src="seo-banner.png"
+alt="SEO Gaming Premium Bundle"
+>
+
+<div class="bundle-info">
+
+<h3>SEO Ultimate Gaming Bundle</h3>
+
+<p>
+Discover the SEO gaming bundle with product information,
+feature details, supported game categories and subscription options.
+</p>
+
+<div class="price">
+$29.99
+<small>/ Bundle</small>
 </div>
+
+<a href="#contact" class="buy-btn">
+GET PREMIUM
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SUPPORT -->
+
+<section class="support" id="support">
+
+<h2 class="section-title">
+CUSTOMER <span>SUPPORT</span>
+</h2>
+
+<p>
+Need assistance? Our support section is here to help.
+</p>
+
+<a href="#contact" class="main-btn">
+CONTACT SUPPORT
+</a>
+
 </section>
 
 </main>
 
+<!-- CONTACT -->
+
+<section class="support" id="contact">
+
+<h2 class="section-title">
+CONTACT <span>SEO</span>
+</h2>
+
+<p>
+For questions about products and subscriptions,
+contact the SEO team.
+</p>
+
+</section>
+
+<!-- FOOTER -->
+
 <footer>
-<div class="wrap">
-© 2026 SEO — Shkar Engine Owning. All rights reserved.
-</div>
+
+<p>
+© 2026 <span>SEO – Shkar Engine Owning</span>
+</p>
+
+<p>All Rights Reserved.</p>
+
 </footer>
 
 <script>
-console.log("Welcome to SEO - Shkar Engine Owning!");
+
+function openMenu() {
+  document.getElementById("sidebar").classList.add("active");
+  document.getElementById("overlay").classList.add("active");
+}
+
+function closeMenu() {
+  document.getElementById("sidebar").classList.remove("active");
+  document.getElementById("overlay").classList.remove("active");
+}
+
+// Swipe navigation
+let touchStartX = 0;
+
+document.addEventListener("touchstart", function(e) {
+  touchStartX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener("touchend", function(e) {
+  let touchEndX = e.changedTouches[0].screenX;
+  let difference = touchEndX - touchStartX;
+
+  if (touchStartX < 35 && difference > 80) {
+    openMenu();
+  }
+
+  if (difference < -80) {
+    closeMenu();
+  }
+});
+
 </script>
 
 </body>
