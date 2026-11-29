@@ -7,13 +7,6 @@
 <title>SHEO - Shkar Engine Owning</title>
 
 <style>
-.hero-banner {
-herobanner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
 :root {
   --purple: #B45CFF;
   --light-purple: #D8A5FF;
@@ -28,6 +21,10 @@ herobanner img {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--bg);
   color: var(--white);
@@ -38,6 +35,8 @@ a {
   text-decoration: none;
   color: inherit;
 }
+
+/* HEADER */
 
 header {
   height: 75px;
@@ -69,6 +68,7 @@ header {
   justify-content: center;
   font-weight: bold;
   box-shadow: 0 0 15px var(--purple);
+  font-size: 12px;
 }
 
 .brand {
@@ -92,6 +92,8 @@ header {
   font-size: 25px;
   cursor: pointer;
 }
+
+/* MENU */
 
 .overlay {
   position: fixed;
@@ -147,34 +149,60 @@ header {
   background: none;
   border: none;
   font-size: 28px;
+  cursor: pointer;
 }
 
-.hero {
-  min-height: 430px;
-  padding: 80px 6%;
+/* HERO BANNER */
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8,7,16,.90),
+    rgba(8,7,16,.35),
+    rgba(8,7,16,.75)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  background: radial-gradient(circle, #35184F, #080710 70%);
+  padding: 25px;
 }
 
-.hero h1 {
+.hero-overlay h1 {
   font-size: clamp(35px, 6vw, 65px);
-  line-height: 1.15;
-  margin-bottom: 20px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+  text-shadow: 0 0 20px #000;
 }
 
-.hero h1 span {
+.hero-overlay h1 span {
   color: var(--purple);
-  text-shadow: 0 0 20px #B45CFF80;
 }
 
-.hero p {
-  color: #aaa;
-  max-width: 650px;
+.hero-overlay p {
+  color: #ddd;
   line-height: 1.8;
-  margin: auto;
+  font-size: 17px;
 }
 
-.main-btn, .buy-btn {
+.hero-btn {
   display: inline-block;
   background: var(--purple);
   color: #100819;
@@ -182,7 +210,15 @@ header {
   border-radius: 7px;
   font-weight: bold;
   margin-top: 25px;
+  transition: .3s;
 }
+
+.hero-btn:hover {
+  background: var(--light-purple);
+  transform: translateY(-3px);
+}
+
+/* SECTIONS */
 
 section {
   padding: 65px 6%;
@@ -198,6 +234,8 @@ section {
   color: var(--purple);
 }
 
+/* FEATURES */
+
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -210,6 +248,12 @@ section {
   padding: 25px;
   border-radius: 12px;
   text-align: center;
+  transition: .3s;
+}
+
+.feature:hover {
+  border-color: var(--purple);
+  transform: translateY(-5px);
 }
 
 .feature h3 {
@@ -221,6 +265,8 @@ section {
   color: #aaa;
   line-height: 1.7;
 }
+
+/* PREMIUM */
 
 .bundles {
   display: grid;
@@ -264,9 +310,17 @@ section {
 }
 
 .buy-btn {
+  display: inline-block;
+  background: var(--purple);
+  color: #100819;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-weight: bold;
   margin-top: 5px;
   width: 100%;
 }
+
+/* SUPPORT */
 
 .support {
   text-align: center;
@@ -278,29 +332,39 @@ section {
   margin-top: 15px;
 }
 
+/* FOOTER */
+
 footer {
   text-align: center;
   padding: 25px;
   background: #05040A;
   border-top: 1px solid var(--purple);
   color: #aaa;
+  line-height: 1.8;
 }
 
 footer span {
   color: var(--purple);
 }
 
+/* MOBILE */
+
 @media(max-width: 700px) {
-  .features, .bundles {
+  .features,
+  .bundles {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding: 65px 6%;
+  .hero-banner {
+    height: 350px;
   }
 
-  .hero h1 {
+  .hero-overlay h1 {
     font-size: 37px;
+  }
+
+  .hero-overlay p {
+    font-size: 14px;
   }
 }
 </style>
@@ -310,11 +374,13 @@ footer span {
 
 <header>
   <div class="logo-area">
-    <a href="index.html" class="logo">SHEO</a> <div class="brand">
+    <a href="index.html" class="logo">SHEO</a>
+    <div class="brand">
       SHEO
       <small>Shkar Engine Owning</small>
     </div>
   </div>
+
   <button class="menu-btn" onclick="openMenu()">☰</button>
 </header>
 
@@ -331,45 +397,45 @@ footer span {
 </aside>
 
 <main>
-<div class="hero-banner">
-    <img src="sheo-banner.jpg" alt="SHEO Gaming Banner">
-  
-    <div class="hero-overlay">
-  <img src="seo-banner.jpg" alt="SEO Gaming Banner">
+
+<!-- HOME -->
+
+<div id="home" class="hero-banner">
+  <img src="sheo-banner.jpg" alt="SHEO Gaming Banner">
+
+  <div class="hero-overlay">
+    <h1>WELCOME TO <span>SHEO</span></h1>
+    <p>ENTER THE NEXT LEVEL OF GAMING</p>
+    <a href="#premium" class="hero-btn">EXPLORE PREMIUM</a>
+  </div>
 </div>
-<div class="hero-overlay">
-        <h1>WELCOME TO SHEO</h1>
-        <p>ENTER THE NEXT LEVEL OF GAMING</p>
-        <a href="#premium" class="hero-btn">EXPLORE PREMIUM</a>
-    </div>
-</div>
-  <h1>WELCOME TO<br>
-    <span>SHKAR ENGINE OWNING</span>
-  </h1>
-  <p>
-    Discover our gaming marketplace.
-    Explore products, features and premium bundles.
-  </p>
-  <a href="#premium" class="main-btn">EXPLORE PREMIUM</a>
-</div>
+
+<!-- FEATURES -->
 
 <section id="features">
   <h2 class="section-title">OUR <span>FEATURES</span></h2>
+
   <div class="features">
+
     <div class="feature">
       <h3>Performance</h3>
       <p>Explore gaming tools and performance features.</p>
     </div>
+
     <div class="feature">
       <h3>ESP Tools</h3>
       <p>Review product features and compatibility.</p>
     </div>
+
     <div class="feature">
       <h3>Security</h3>
       <p>Explore product security information.</p>
     </div>
+
   </div>
 </section>
+
+<!-- PREMIUM -->
 
 <section id="premium">
   <h2 class="section-title">PREMIUM <span>BUNDLES</span></h2>
@@ -400,20 +466,24 @@ footer span {
   </div>
 </section>
 
+<!-- SUPPORT -->
+
 <section class="support" id="support">
   <h2 class="section-title">CUSTOMER <span>SUPPORT</span></h2>
   <p>Need assistance? We are here to help.</p>
 </section>
 
+<!-- CONTACT -->
+
 <section class="support" id="contact">
-  <h2 class="section-title">CONTACT <span>SEO</span></h2>
-  <p>Contact the SEO team for product information.</p>
+  <h2 class="section-title">CONTACT <span>SHEO</span></h2>
+  <p>Contact the SHEO team for product information.</p>
 </section>
 
 </main>
 
 <footer>
-  <p>© 2026 <span>SEO - Shkar Engine Owning</span></p>
+  <p>© 2026 <span>SHEO - Shkar Engine Owning</span></p>
   <p>All Rights Reserved.</p>
 </footer>
 
