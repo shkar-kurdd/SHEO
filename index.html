@@ -1,836 +1,123 @@
 
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHEO - Shkar Engine Owning</title>
+<!-- PAYMENT & REGISTRATION SYSTEM -->
+<section id="payment" class="payment-section">
+  <h2>Complete Your Payment</h2>
+  <p>Create an account first, then choose your payment method.</p>
+
+  <div id="registerBox" class="payment-box">
+    <h3>Create Your Account</h3>
+
+    <input type="text" id="customerName" placeholder="Full Name" required>
+    <input type="email" id="customerEmail" placeholder="Email Address" required>
+    <input type="password" id="customerPassword" placeholder="Create Password" required>
+
+    <button onclick="registerCustomer()">Create Account</button>
+  </div>
+
+  <div id="paymentBox" class="payment-box" style="display:none;">
+    <h3>Welcome!</h3>
+    <p>You can now choose your payment method.</p>
+
+    <div class="payment-options">
+      <button onclick="selectPayment('AsiaPay')">
+        AsiaPay
+      </button>
+
+      <button onclick="selectPayment('FastPay')">
+        FastPay
+      </button>
+    </div>
+
+    <p id="paymentMessage"></p>
+  </div>
+</section>
 
 <style>
-:root {
-  --purple:#B45CFF;
-  --light-purple:#D8A5FF;
-  --bg:#080710;
-  --card:#171222;
-  --white:#fff;
+.payment-section {
+  background: #080710;
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-a{text-decoration:none;color:inherit}
-
-header{
-  height:75px;background:#0D0A15;
-  border-bottom:1px solid var(--purple);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 5%;position:sticky;top:0;z-index:100;
-}
-.logo-area{display:flex;align-items:center;gap:10px}
-.logo{
-  width:48px;height:48px;border-radius:50%;
-  border:2px solid var(--purple);color:var(--light-purple);
-  display:flex;align-items:center;justify-content:center;
-  font-weight:bold;font-size:12px;box-shadow:0 0 15px var(--purple);
-}
-.brand{font-weight:bold;font-size:19px}
-.brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
-.header-actions{display:flex;align-items:center;gap:10px}
-.lang-select{
-  background:#171222;color:white;
-  border:1px solid var(--purple);border-radius:8px;
-  padding:10px 7px;font-size:13px;cursor:pointer;
-  max-width:150px;
-}
-.menu-btn{
-  background:none;color:var(--purple);
-  border:1px solid var(--purple);border-radius:8px;
-  padding:7px 13px;font-size:25px;cursor:pointer;
+.payment-section h2 {
+  color: #B45CFF;
+  font-size: 30px;
 }
 
-.overlay{
-  position:fixed;inset:0;background:#000b;
-  z-index:150;visibility:hidden;opacity:0;transition:.3s;
-}
-.overlay.active{visibility:visible;opacity:1}
-.sidebar{
-  position:fixed;left:0;top:0;height:100%;width:270px;
-  background:#110C1B;border-right:1px solid var(--purple);
-  padding:30px 22px;transform:translateX(-100%);
-  transition:.3s;z-index:200;
-}
-.sidebar.active{transform:translateX(0)}
-.sidebar h2{color:var(--purple);margin:35px 0}
-.sidebar a{
-  display:block;padding:17px 10px;
-  border-bottom:1px solid #ffffff18;
-}
-.sidebar a:hover{color:var(--light-purple)}
-.close-btn{
-  float:right;color:var(--purple);
-  background:none;border:none;font-size:28px;cursor:pointer;
+.payment-box {
+  background: #171222;
+  border: 1px solid #B45CFF;
+  border-radius: 15px;
+  padding: 25px;
+  max-width: 400px;
+  margin: 25px auto;
 }
 
-/* RTL */
-html[dir="rtl"] .sidebar{
-  left:auto;right:0;border-right:none;
-  border-left:1px solid var(--purple);
-  transform:translateX(100%);
-}
-html[dir="rtl"] .sidebar.active{transform:translateX(0)}
-html[dir="rtl"] .close-btn{float:left}
-
-/* HERO */
-.hero-banner{
-  position:relative;width:100%;aspect-ratio:3/2;
-  overflow:hidden;background:transparent;
-  border-bottom:1px solid var(--purple);
-}
-.hero-banner::before{
-  content:"";position:absolute;inset:0;
-  background-image:url("file_000000007a488210b385b010c24dbd3d.png");
-  background-position:center;
-  background-size:100% 100%;
-  background-repeat:no-repeat;
+.payment-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #B45CFF;
+  background: #080710;
+  color: white;
 }
 
-/* SECTIONS */
-section{padding:65px 6%}
-.section-title{text-align:center;font-size:32px;margin-bottom:35px}
-
-.section-title span{color:var(--purple)}
-
-.features{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-}
-.feature{
-  background:var(--card);border:1px solid #B45CFF50;
-  padding:25px;border-radius:12px;text-align:center;transition:.3s;
-}
-.feature:hover{border-color:var(--purple);transform:translateY(-5px)}
-.feature h3{color:var(--light-purple);margin-bottom:12px}
-.feature p{color:#aaa;line-height:1.7}
-
-.bundles{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:20px;max-width:1100px;margin:auto;
-}
-.bundle{
-  background:var(--card);border:1px solid var(--purple);
-  border-radius:15px;padding:30px 20px;text-align:center;
-  box-shadow:0 0 15px #B45CFF20;transition:.3s;
-}
-.bundle:hover{transform:translateY(-5px);box-shadow:0 0 25px #B45CFF60}
-.bundle h3{color:var(--light-purple);font-size:23px;margin-bottom:15px}
-.bundle p{color:#aaa;line-height:1.7}
-.price{color:var(--purple);font-size:34px;font-weight:bold;margin:22px 0}
-.buy-btn{
-  display:inline-block;background:var(--purple);color:#100819;
-  padding:13px 25px;border-radius:7px;font-weight:bold;
-  margin-top:5px;width:100%;transition:.3s;
-}
-.buy-btn:hover{background:var(--light-purple)}
-
-.support{text-align:center;background:#110C1B}
-.support p{color:#aaa;margin-top:15px;line-height:1.8}
-
-/* CONTACT INFORMATION */
-.contact-section{
-  background:#0D0A15;
-  border-top:1px solid #B45CFF40;
-  text-align:center;
-}
-.contact-section .section-title{margin-bottom:15px}
-.contact-intro{
-  color:#aaa;
-  line-height:1.8;
-  margin-bottom:30px;
-}
-.contact-details{
-  display:flex;
-  justify-content:center;
-  align-items:stretch;
-  flex-wrap:wrap;
-  gap:20px;
-  max-width:850px;
-  margin:0 auto;
-}
-.contact-card{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  text-align:left;
-  background:#171222;
-  border:1px solid #B45CFF50;
-  border-radius:13px;
-  padding:22px;
-  flex:1 1 300px;
-  min-width:0;
-  transition:.3s;
-}
-.contact-card:hover{
-  border-color:var(--purple);
-  transform:translateY(-5px);
-  box-shadow:0 0 20px #B45CFF30;
-}
-.contact-icon{
-  width:48px;
-  height:48px;
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:12px;
-  background:#B45CFF18;
-  color:var(--light-purple);
-  font-size:24px;
-}
-.contact-card h3{
-  color:var(--light-purple);
-  font-size:15px;
-  margin-bottom:9px;
-}
-.contact-card a{
-  color:#ddd;
-  font-size:13px;
-  overflow-wrap:anywhere;
-  transition:.2s;
-}
-.contact-card a:hover{color:var(--purple)}
-.contact-note{
-  color:#777;
-  font-size:12px;
-  margin-top:28px;
+.payment-box button {
+  background: #B45CFF;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 8px;
+  font-weight: bold;
 }
 
-/* RTL CONTACT */
-html[dir="rtl"] .contact-card{
-  text-align:right;
-}
-html[dir="rtl"] .contact-details{
-  direction:rtl;
+.payment-box button:hover {
+  background: #8f35d8;
 }
 
-footer{
-  text-align:center;padding:25px;background:#05040A;
-  border-top:1px solid var(--purple);color:#aaa;line-height:1.8;
+.payment-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-footer span{color:var(--purple)}
 
-@media(max-width:700px){
-  .features,.bundles{grid-template-columns:1fr}
-  .hero-banner{aspect-ratio:3/2}
-  section{padding:50px 5%}
-  .brand{font-size:16px}
-  .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
-  .header-actions{gap:7px}
-  .contact-card{flex-basis:100%}
+#paymentMessage {
+  color: #D8A5FF;
+  margin-top: 20px;
 }
 </style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo-area">
-    <a href="#home" class="logo">SHEO</a>
-    <div class="brand">
-      SHEO
-      <small>Shkar Engine Owning</small>
-    </div>
-  </div>
-
-  <div class="header-actions">
-    <select class="lang-select" id="language" onchange="changeLanguage(this.value)">
-      <option value="en">🇬🇧 English</option>
-      <option value="ku">🇹🇯 کوردی</option>
-      <option value="ar">🇮🇶 العربية</option>
-      <option value="es">🇪🇸 Español</option>
-      <option value="fr">🇫🇷 Français</option>
-      <option value="de">🇩🇪 Deutsch</option>
-      <option value="zh">🇨🇳 中文</option>
-      <option value="ja">🇯🇵 日本語</option>
-      <option value="ko">🇰🇷 한국어</option>
-      <option value="ru">🇷🇺 Русский</option>
-      <option value="tr">🇹🇷 Türkçe</option>
-      <option value="it">🇮🇹 Italiano</option>
-      <option value="pt">🇵🇹 Português</option>
-      <option value="hi">🇮🇳 हिन्दी</option>
-      <option value="bn">🇧🇩 বাংলা</option>
-    </select>
-
-    <button class="menu-btn" onclick="openMenu()">☰</button>
-  </div>
-</header>
-
-<div class="overlay" id="overlay" onclick="closeMenu()"></div>
-
-<aside class="sidebar" id="sidebar">
-  <button class="close-btn" onclick="closeMenu()">×</button>
-  <h2 data-i18n="menu">SHEO MENU</h2>
-  <a href="#home" onclick="closeMenu()" data-i18n="home">Home</a>
-  <a href="#features" onclick="closeMenu()" data-i18n="features">Features</a>
-  <a href="#premium" onclick="closeMenu()" data-i18n="premium">Premium</a>
-  <a href="#support" onclick="closeMenu()" data-i18n="support">Support</a>
-  <a href="#contact" onclick="closeMenu()" data-i18n="contact">Contact</a>
-</aside>
-
-<main>
-
-<div id="home" class="hero-banner"></div>
-
-<section id="features">
-  <h2 class="section-title">
-    <span data-i18n="our">OUR</span>
-    <span data-i18n="features2">FEATURES</span>
-  </h2>
-
-  <div class="features">
-    <div class="feature">
-      <h3 data-i18n="performance">Performance</h3>
-      <p data-i18n="performanceDesc">Explore gaming tools and performance features.</p>
-    </div>
-
-    <div class="feature">
-      <h3 data-i18n="esp">ESP Tools</h3>
-      <p data-i18n="espDesc">Review product features and compatibility.</p>
-    </div>
-
-    <div class="feature">
-      <h3 data-i18n="security">Security</h3>
-      <p data-i18n="securityDesc">Explore product security information.</p>
-    </div>
-  </div>
-</section>
-
-<section id="premium">
-  <h2 class="section-title">
-    <span data-i18n="premium2">PREMIUM</span>
-    <span data-i18n="bundles">BUNDLES</span>
-  </h2>
-
-  <div class="bundles">
-
-    <div class="bundle">
-      <h3 data-i18n="basic">Basic Bundle</h3>
-      <p data-i18n="basicDesc">Basic gaming package and product access.</p>
-      <div class="price">$19.99</div>
-      <a href="#contact" class="buy-btn" data-i18n="getPremium">GET PREMIUM</a>
-    </div>
-
-    <div class="bundle">
-      <h3 data-i18n="ultimate">Ultimate Bundle</h3>
-      <p data-i18n="ultimateDesc">Premium gaming package and extended access.</p>
-      <div class="price">$29.99</div>
-      <a href="#contact" class="buy-btn" data-i18n="getPremium">GET PREMIUM</a>
-    </div>
-
-    <div class="bundle">
-      <h3 data-i18n="elite">Elite Bundle</h3>
-      <p data-i18n="eliteDesc">Advanced gaming package and extended access.</p>
-      <div class="price">$59.99</div>
-      <a href="#contact" class="buy-btn" data-i18n="getPremium">GET PREMIUM</a>
-    </div>
-
-  </div>
-</section>
-
-<section class="support" id="support">
-  <h2 class="section-title">
-    <span data-i18n="customer">CUSTOMER</span>
-    <span data-i18n="support2">SUPPORT</span>
-  </h2>
-  <p data-i18n="supportDesc">Need assistance? We are here to help.</p>
-</section>
-
-<section class="contact-section" id="contact">
-  <h2 class="section-title">
-    <span data-i18n="contact2">CONTACT</span>
-    <span>SHEO</span>
-  </h2>
-
-  <p class="contact-intro" data-i18n="contactDesc">
-    Contact the SHEO team for product information.
-  </p>
-
-  <div class="contact-details">
-
-    <div class="contact-card">
-      <div class="contact-icon">✉</div>
-      <div>
-        <h3 data-i18n="emailTitle">Email Address</h3>
-        <a href="mailto:shkar.255193@stu.univsul.edu.iq">
-          shkar.255193@stu.univsul.edu.iq
-        </a>
-      </div>
-    </div>
-
-    <div class="contact-card">
-      <div class="contact-icon">☎</div>
-      <div>
-        <h3 data-i18n="phoneTitle">Phone Number</h3>
-        <a href="tel:+9647749109330">07749109330</a>
-      </div>
-    </div>
-
-  </div>
-
-  <p class="contact-note" data-i18n="contactNote">
-    Feel free to contact us anytime.
-  </p>
-</section>
-
-</main>
-
-<footer>
-  <p>© 2026 <span>SHEO - Shkar Engine Owning</span></p>
-  <p data-i18n="rights">All Rights Reserved.</p>
-</footer>
 
 <script>
+function registerCustomer() {
+  const name = document.getElementById("customerName").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const password = document.getElementById("customerPassword").value;
 
-const translations = {
+  if (!name || !email || !password) {
+    alert("Please complete all registration fields.");
+    return;
+  }
 
-en:{
-menu:"SHEO MENU",home:"Home",features:"Features",premium:"Premium",
-support:"Support",contact:"Contact",our:"OUR",features2:"FEATURES",
-performance:"Performance",
-performanceDesc:"Explore gaming tools and performance features.",
-esp:"ESP Tools",espDesc:"Review product features and compatibility.",
-security:"Security",securityDesc:"Explore product security information.",
-premium2:"PREMIUM",bundles:"BUNDLES",
-basic:"Basic Bundle",basicDesc:"Basic gaming package and product access.",
-ultimate:"Ultimate Bundle",ultimateDesc:"Premium gaming package and extended access.",
-elite:"Elite Bundle",eliteDesc:"Advanced gaming package and extended access.",
-getPremium:"GET PREMIUM",customer:"CUSTOMER",support2:"SUPPORT",
-supportDesc:"Need assistance? We are here to help.",
-contact2:"CONTACT",
-contactDesc:"Contact the SHEO team for product information.",
-emailTitle:"Email Address",phoneTitle:"Phone Number",
-contactNote:"Feel free to contact us anytime.",
-rights:"All Rights Reserved."
-},
+  if (password.length < 6) {
+    alert("Password must contain at least 6 characters.");
+    return;
+  }
 
-ku:{
-menu:"مێنیوی SHEO",home:"سەرەکی",
-features:"تایبەتمەندییەکان",premium:"پڕیمیۆم",
-support:"پشتگیری",contact:"پەیوەندی",
-our:"تایبەتمەندییەکانی",features2:"ئێمە",
-performance:"کارایی",
-performanceDesc:"ئامراز و تایبەتمەندییەکانی گەیمینگ ببینە.",
-esp:"ئامرازەکانی ESP",
-espDesc:"تایبەتمەندی و گونجاوی بەرهەمەکان بپشکنە.",
-security:"پاراستن",
-securityDesc:"زانیارییەکانی پاراستنی بەرهەمەکان ببینە.",
-premium2:"پاکێجەکانی",bundles:"پڕیمیۆم",
-basic:"پاکێجی بنەڕەتی",
-basicDesc:"پاکێجی بنەڕەتی گەیمینگ و دەستگەیشتن بە بەرهەم.",
-ultimate:"پاکێجی تەواو",
-ultimateDesc:"پاکێجی پڕیمیۆم و دەستگەیشتنی فراوانتر.",
-elite:"پاکێجی تایبەت",
-eliteDesc:"پاکێجی پێشکەوتووی گەیمینگ و دەستگەیشتنی زیاتر.",
-getPremium:"بەدەستهێنانی پڕیمیۆم",
-customer:"پشتگیری",support2:"کڕیار",
-supportDesc:"پێویستت بە یارمەتییە؟ ئێمە لێرەین بۆ یارمەتیدانت.",
-contact2:"پەیوەندی بە",
-contactDesc:"بۆ زانیاری زیاتر پەیوەندی بە تیمی SHEO بکە.",
-emailTitle:"ناونیشانی ئیمەیڵ",
-phoneTitle:"ژمارەی تەلەفۆن",
-contactNote:"هەر کاتێک بتەوێت دەتوانیت پەیوەندیمان پێوە بکەیت.",
-rights:"هەموو مافەکان پارێزراون."
-},
-
-ar:{
-menu:"قائمة SHEO",home:"الرئيسية",
-features:"المميزات",premium:"بريميوم",
-support:"الدعم",contact:"اتصل بنا",
-our:"مميزاتنا",features2:"وخصائصنا",
-performance:"الأداء",
-performanceDesc:"استكشف أدوات الألعاب وميزات الأداء.",
-esp:"أدوات ESP",espDesc:"تعرّف على ميزات المنتجات ومدى توافقها.",
-security:"الأمان",securityDesc:"استكشف معلومات أمان المنتجات.",
-premium2:"باقات",bundles:"بريميوم",
-basic:"الباقة الأساسية",
-basicDesc:"باقة ألعاب أساسية مع إمكانية الوصول إلى المنتج.",
-ultimate:"الباقة المتكاملة",
-ultimateDesc:"باقة ألعاب بريميوم مع إمكانية وصول موسعة.",
-elite:"الباقة المميزة",
-eliteDesc:"باقة ألعاب متقدمة مع إمكانية وصول إضافية.",
-getPremium:"احصل على بريميوم",
-customer:"خدمة",support2:"العملاء",
-supportDesc:"هل تحتاج إلى مساعدة؟ نحن هنا لمساعدتك.",
-contact2:"تواصل مع",
-contactDesc:"تواصل مع فريق SHEO للحصول على معلومات حول المنتجات.",
-emailTitle:"البريد الإلكتروني",
-phoneTitle:"رقم الهاتف",
-contactNote:"يمكنك التواصل معنا في أي وقت.",
-rights:"جميع الحقوق محفوظة."
-},
-
-es:{
-menu:"MENÚ SHEO",home:"Inicio",features:"Características",
-premium:"Premium",support:"Soporte",contact:"Contacto",
-our:"NUESTRAS",features2:"CARACTERÍSTICAS",
-performance:"Rendimiento",
-performanceDesc:"Explora herramientas de juego y funciones de rendimiento.",
-esp:"Herramientas ESP",
-espDesc:"Consulta las características y la compatibilidad del producto.",
-security:"Seguridad",
-securityDesc:"Explora información sobre la seguridad del producto.",
-premium2:"PAQUETES",bundles:"PREMIUM",
-basic:"Paquete básico",
-basicDesc:"Paquete básico de juegos y acceso al producto.",
-ultimate:"Paquete definitivo",
-ultimateDesc:"Paquete premium de juegos con acceso ampliado.",
-elite:"Paquete élite",
-eliteDesc:"Paquete avanzado de juegos con acceso adicional.",
-getPremium:"OBTENER PREMIUM",
-customer:"ATENCIÓN",support2:"AL CLIENTE",
-supportDesc:"¿Necesitas ayuda? Estamos aquí para ayudarte.",
-contact2:"CONTACTAR CON",
-contactDesc:"Contacta con el equipo SHEO para obtener información sobre los productos.",
-emailTitle:"Correo electrónico",phoneTitle:"Número de teléfono",
-contactNote:"Puedes contactarnos en cualquier momento.",
-rights:"Todos los derechos reservados."
-},
-
-fr:{
-menu:"MENU SHEO",home:"Accueil",features:"Fonctionnalités",
-premium:"Premium",support:"Assistance",contact:"Contact",
-our:"NOS",features2:"FONCTIONNALITÉS",
-performance:"Performance",
-performanceDesc:"Découvrez les outils de jeu et les fonctionnalités de performance.",
-esp:"Outils ESP",
-espDesc:"Découvrez les fonctionnalités et la compatibilité du produit.",
-security:"Sécurité",
-securityDesc:"Découvrez les informations sur la sécurité du produit.",
-premium2:"OFFRES",bundles:"PREMIUM",
-basic:"Pack de base",
-basicDesc:"Pack de jeu de base et accès au produit.",
-ultimate:"Pack ultime",
-ultimateDesc:"Pack de jeu premium avec accès étendu.",
-elite:"Pack élite",
-eliteDesc:"Pack de jeu avancé avec accès supplémentaire.",
-getPremium:"OBTENIR PREMIUM",
-customer:"SERVICE",support2:"CLIENT",
-supportDesc:"Besoin d'aide ? Nous sommes là pour vous aider.",
-contact2:"CONTACTER",
-contactDesc:"Contactez l'équipe SHEO pour obtenir des informations sur les produits.",
-emailTitle:"Adresse e-mail",phoneTitle:"Numéro de téléphone",
-contactNote:"N'hésitez pas à nous contacter à tout moment.",
-rights:"Tous droits réservés."
-},
-
-de:{
-menu:"SHEO MENÜ",home:"Startseite",features:"Funktionen",
-premium:"Premium",support:"Support",contact:"Kontakt",
-our:"UNSERE",features2:"FUNKTIONEN",
-performance:"Leistung",
-performanceDesc:"Entdecke Gaming-Tools und Leistungsfunktionen.",
-esp:"ESP-Tools",
-espDesc:"Informiere dich über Produkteigenschaften und Kompatibilität.",
-security:"Sicherheit",
-securityDesc:"Entdecke Informationen zur Produktsicherheit.",
-premium2:"PREMIUM",bundles:"PAKETE",
-basic:"Basispaket",
-basicDesc:"Basis-Gaming-Paket und Produktzugang.",
-ultimate:"Ultimate-Paket",
-ultimateDesc:"Premium-Gaming-Paket mit erweitertem Zugang.",
-elite:"Elite-Paket",
-eliteDesc:"Erweitertes Gaming-Paket mit zusätzlichem Zugang.",
-getPremium:"PREMIUM HOLEN",
-customer:"KUNDEN",support2:"SUPPORT",
-supportDesc:"Brauchst du Hilfe? Wir sind für dich da.",
-contact2:"KONTAKTIERE",
-contactDesc:"Kontaktiere das SHEO-Team für Produktinformationen.",
-emailTitle:"E-Mail-Adresse",phoneTitle:"Telefonnummer",
-contactNote:"Du kannst uns jederzeit kontaktieren.",
-rights:"Alle Rechte vorbehalten."
-},
-
-zh:{
-menu:"SHEO 菜单",home:"首页",features:"功能",
-premium:"高级版",support:"客户支持",contact:"联系我们",
-our:"我们的",features2:"功能",
-performance:"性能",
-performanceDesc:"探索游戏工具和性能功能。",
-esp:"ESP 工具",
-espDesc:"了解产品功能和兼容性。",
-security:"安全",
-securityDesc:"查看产品安全信息。",
-premium2:"高级",bundles:"套餐",
-basic:"基础套餐",
-basicDesc:"基础游戏套餐及产品访问权限。",
-ultimate:"终极套餐",
-ultimateDesc:"高级游戏套餐及扩展访问权限。",
-elite:"精英套餐",
-eliteDesc:"高级游戏套餐及额外访问权限。",
-getPremium:"获取高级版",
-customer:"客户",support2:"支持",
-supportDesc:"需要帮助吗？我们随时为您提供帮助。",
-contact2:"联系",
-contactDesc:"联系 SHEO 团队获取产品信息。",
-emailTitle:"电子邮箱",phoneTitle:"电话号码",
-contactNote:"欢迎随时联系我们。",
-rights:"版权所有。"
-},
-
-ja:{
-menu:"SHEO メニュー",home:"ホーム",features:"機能",
-premium:"プレミアム",support:"サポート",contact:"お問い合わせ",
-our:"私たちの",features2:"機能",
-performance:"パフォーマンス",
-performanceDesc:"ゲームツールとパフォーマンス機能をご覧ください。",
-esp:"ESP ツール",
-espDesc:"製品の機能と互換性をご確認ください。",
-security:"セキュリティ",
-securityDesc:"製品のセキュリティ情報をご覧ください。",
-premium2:"プレミアム",bundles:"パッケージ",
-basic:"ベーシックパッケージ",
-basicDesc:"基本的なゲームパッケージと製品へのアクセス。",
-ultimate:"アルティメットパッケージ",
-ultimateDesc:"拡張アクセス付きのプレミアムゲームパッケージ。",
-elite:"エリートパッケージ",
-eliteDesc:"追加アクセス付きの高度なゲームパッケージ。",
-getPremium:"プレミアムを入手",
-customer:"カスタマー",support2:"サポート",
-supportDesc:"お困りですか？私たちがお手伝いします。",
-contact2:"お問い合わせ",
-contactDesc:"製品情報についてはSHEOチームにお問い合わせください。",
-emailTitle:"メールアドレス",phoneTitle:"電話番号",
-contactNote:"いつでもお気軽にお問い合わせください。",
-rights:"全著作権所有。"
-},
-
-ko:{
-menu:"SHEO 메뉴",home:"홈",
-features:"기능",premium:"프리미엄",
-support:"고객 지원",contact:"문의하기",
-our:"주요",features2:"기능",
-performance:"성능",
-performanceDesc:"게임 도구와 성능 기능을 살펴보세요.",
-esp:"ESP 도구",
-espDesc:"제품 기능과 호환성을 확인하세요.",
-security:"보안",
-securityDesc:"제품 보안 정보를 확인하세요.",
-premium2:"프리미엄",bundles:"패키지",
-basic:"기본 패키지",
-basicDesc:"기본 게임 패키지 및 제품 이용 권한.",
-ultimate:"얼티밋 패키지",
-ultimateDesc:"확장된 이용 권한이 포함된 프리미엄 게임 패키지.",
-elite:"엘리트 패키지",
-eliteDesc:"추가 이용 권한이 포함된 고급 게임 패키지.",
-getPremium:"프리미엄 이용하기",
-customer:"고객",support2:"지원",
-supportDesc:"도움이 필요하신가요? 저희가 도와드리겠습니다.",
-contact2:"문의하기",
-contactDesc:"제품 정보는 SHEO 팀에 문의하세요.",
-emailTitle:"이메일 주소",phoneTitle:"전화번호",
-contactNote:"언제든지 편하게 연락해 주세요.",
-rights:"모든 권리 보유."
-},
-
-ru:{
-menu:"МЕНЮ SHEO",home:"Главная",
-features:"Возможности",premium:"Премиум",
-support:"Поддержка",contact:"Контакты",
-our:"НАШИ",features2:"ВОЗМОЖНОСТИ",
-performance:"Производительность",
-performanceDesc:"Изучите игровые инструменты и функции производительности.",
-esp:"Инструменты ESP",
-espDesc:"Ознакомьтесь с функциями и совместимостью продукта.",
-security:"Безопасность",
-securityDesc:"Изучите информацию о безопасности продукта.",
-premium2:"ПРЕМИУМ",bundles:"ПАКЕТЫ",
-basic:"Базовый пакет",
-basicDesc:"Базовый игровой пакет и доступ к продукту.",
-ultimate:"Ультимативный пакет",
-ultimateDesc:"Премиальный игровой пакет с расширенным доступом.",
-elite:"Элитный пакет",
-eliteDesc:"Продвинутый игровой пакет с дополнительным доступом.",
-getPremium:"ПОЛУЧИТЬ ПРЕМИУМ",
-customer:"КЛИЕНТСКАЯ",support2:"ПОДДЕРЖКА",
-supportDesc:"Нужна помощь? Мы готовы помочь.",
-contact2:"СВЯЗАТЬСЯ С",
-contactDesc:"Свяжитесь с командой SHEO для получения информации о продуктах.",
-emailTitle:"Электронная почта",phoneTitle:"Номер телефона",
-contactNote:"Вы можете связаться с нами в любое время.",
-rights:"Все права защищены."
-},
-
-tr:{
-menu:"SHEO MENÜ",home:"Ana Sayfa",
-features:"Özellikler",premium:"Premium",
-support:"Destek",contact:"İletişim",
-our:"ÖNE ÇIKAN",features2:"ÖZELLİKLER",
-performance:"Performans",
-performanceDesc:"Oyun araçlarını ve performans özelliklerini keşfedin.",
-esp:"ESP Araçları",
-espDesc:"Ürün özelliklerini ve uyumluluğunu inceleyin.",
-security:"Güvenlik",
-securityDesc:"Ürün güvenliği hakkında bilgi edinin.",
-premium2:"PREMIUM",bundles:"PAKETLER",
-basic:"Temel Paket",
-basicDesc:"Temel oyun paketi ve ürün erişimi.",
-ultimate:"Ultimate Paket",
-ultimateDesc:"Genişletilmiş erişime sahip premium oyun paketi.",
-elite:"Elite Paket",
-eliteDesc:"Ek erişim sunan gelişmiş oyun paketi.",
-getPremium:"PREMIUM AL",
-customer:"MÜŞTERİ",support2:"DESTEĞİ",
-supportDesc:"Yardıma mı ihtiyacınız var? Size yardımcı olmak için buradayız.",
-contact2:"İLETİŞİM",
-contactDesc:"Ürün bilgileri için SHEO ekibiyle iletişime geçin.",
-emailTitle:"E-posta adresi",phoneTitle:"Telefon numarası",
-contactNote:"İstediğiniz zaman bizimle iletişime geçebilirsiniz.",
-rights:"Tüm hakları saklıdır."
-},
-
-it:{
-menu:"MENU SHEO",home:"Home",
-features:"Funzionalità",premium:"Premium",
-support:"Assistenza",contact:"Contatti",
-our:"LE NOSTRE",features2:"FUNZIONALITÀ",
-performance:"Prestazioni",
-performanceDesc:"Scopri gli strumenti di gioco e le funzionalità delle prestazioni.",
-esp:"Strumenti ESP",
-espDesc:"Scopri le funzionalità e la compatibilità del prodotto.",
-security:"Sicurezza",
-securityDesc:"Esplora le informazioni sulla sicurezza del prodotto.",
-premium2:"PACCHETTI",bundles:"PREMIUM",
-basic:"Pacchetto base",
-basicDesc:"Pacchetto gaming base e accesso al prodotto.",
-ultimate:"Pacchetto Ultimate",
-ultimateDesc:"Pacchetto gaming premium con accesso esteso.",
-elite:"Pacchetto Elite",
-eliteDesc:"Pacchetto gaming avanzato con accesso aggiuntivo.",
-getPremium:"OTTIENI PREMIUM",
-customer:"ASSISTENZA",support2:"CLIENTI",
-supportDesc:"Hai bisogno di aiuto? Siamo qui per aiutarti.",
-contact2:"CONTATTA",
-contactDesc:"Contatta il team SHEO per informazioni sui prodotti.",
-emailTitle:"Indirizzo e-mail",phoneTitle:"Numero di telefono",
-contactNote:"Puoi contattarci in qualsiasi momento.",
-rights:"Tutti i diritti riservati."
-},
-
-pt:{
-menu:"MENU SHEO",home:"Início",
-features:"Recursos",premium:"Premium",
-support:"Suporte",contact:"Contato",
-our:"NOSSOS",features2:"RECURSOS",
-performance:"Desempenho",
-performanceDesc:"Explore ferramentas de jogos e recursos de desempenho.",
-esp:"Ferramentas ESP",
-espDesc:"Confira os recursos e a compatibilidade do produto.",
-security:"Segurança",
-securityDesc:"Explore informações sobre a segurança do produto.",
-premium2:"PACOTES",bundles:"PREMIUM",
-basic:"Pacote básico",
-basicDesc:"Pacote básico de jogos e acesso ao produto.",
-ultimate:"Pacote Ultimate",
-ultimateDesc:"Pacote premium de jogos com acesso ampliado.",
-elite:"Pacote Elite",
-eliteDesc:"Pacote avançado de jogos com acesso adicional.",
-getPremium:"OBTER PREMIUM",
-customer:"SUPORTE",support2:"AO CLIENTE",
-supportDesc:"Precisa de ajuda? Estamos aqui para ajudar.",
-contact2:"CONTATE",
-contactDesc:"Entre em contato com a equipe SHEO para obter informações sobre os produtos.",
-emailTitle:"Endereço de e-mail",phoneTitle:"Número de telefone",
-contactNote:"Entre em contato conosco a qualquer momento.",
-rights:"Todos os direitos reservados."
-},
-
-hi:{
-menu:"SHEO मेनू",home:"होम",
-features:"विशेषताएँ",premium:"प्रीमियम",
-support:"सहायता",contact:"संपर्क",
-our:"हमारी",features2:"विशेषताएँ",
-performance:"प्रदर्शन",
-performanceDesc:"गेमिंग टूल और प्रदर्शन सुविधाओं को देखें।",
-esp:"ESP टूल",
-espDesc:"उत्पाद की सुविधाओं और अनुकूलता की जानकारी प्राप्त करें।",
-security:"सुरक्षा",
-securityDesc:"उत्पाद की सुरक्षा संबंधी जानकारी देखें।",
-premium2:"प्रीमियम",bundles:"पैकेज",
-basic:"बेसिक पैकेज",
-basicDesc:"बेसिक गेमिंग पैकेज और उत्पाद तक पहुँच।",
-ultimate:"अल्टीमेट पैकेज",
-ultimateDesc:"अधिक पहुँच वाला प्रीमियम गेमिंग पैकेज।",
-elite:"एलीट पैकेज",
-eliteDesc:"अतिरिक्त पहुँच वाला उन्नत गेमिंग पैकेज।",
-getPremium:"प्रीमियम प्राप्त करें",
-customer:"ग्राहक",support2:"सहायता",
-supportDesc:"क्या आपको सहायता चाहिए? हम आपकी मदद के लिए यहाँ हैं।",
-contact2:"संपर्क करें",
-contactDesc:"उत्पाद की जानकारी के लिए SHEO टीम से संपर्क करें।",
-emailTitle:"ईमेल पता",phoneTitle:"फ़ोन नंबर",
-contactNote:"आप किसी भी समय हमसे संपर्क कर सकते हैं।",
-rights:"सर्वाधिकार सुरक्षित।"
-},
-
-bn:{
-menu:"SHEO মেনু",home:"হোম",
-features:"বৈশিষ্ট্য",premium:"প্রিমিয়াম",
-support:"সহায়তা",contact:"যোগাযোগ",
-our:"আমাদের",features2:"বৈশিষ্ট্য",
-performance:"পারফরম্যান্স",
-performanceDesc:"গেমিং টুল এবং পারফরম্যান্সের বৈশিষ্ট্য দেখুন।",
-esp:"ESP টুল",
-espDesc:"পণ্যের বৈশিষ্ট্য এবং সামঞ্জস্য সম্পর্কে জানুন।",
-security:"নিরাপত্তা",
-securityDesc:"পণ্যের নিরাপত্তা সম্পর্কিত তথ্য দেখুন।",
-premium2:"প্রিমিয়াম",bundles:"প্যাকেজ",
-basic:"বেসিক প্যাকেজ",
-basicDesc:"বেসিক গেমিং প্যাকেজ এবং পণ্যে প্রবেশাধিকার।",
-ultimate:"আল্টিমেট প্যাকেজ",
-ultimateDesc:"বর্ধিত প্রবেশাধিকারসহ প্রিমিয়াম গেমিং প্যাকেজ।",
-elite:"এলিট প্যাকেজ",
-eliteDesc:"অতিরিক্ত প্রবেশাধিকারসহ উন্নত গেমিং প্যাকেজ।",
-getPremium:"প্রিমিয়াম নিন",
-customer:"গ্রাহক",support2:"সহায়তা",
-supportDesc:"সাহায্য প্রয়োজন? আমরা আপনাকে সাহায্য করতে প্রস্তুত।",
-contact2:"যোগাযোগ করুন",
-contactDesc:"পণ্যের তথ্যের জন্য SHEO টিমের সাথে যোগাযোগ করুন।",
-emailTitle:"ইমেইল ঠিকানা",phoneTitle:"ফোন নম্বর",
-contactNote:"যেকোনো সময় আমাদের সাথে যোগাযোগ করতে পারেন।",
-rights:"সর্বস্বত্ব সংরক্ষিত।"
+  document.getElementById("registerBox").style.display = "none";
+  document.getElementById("paymentBox").style.display = "block";
 }
 
-};
-
-function changeLanguage(lang){
-  const t=translations[lang];
-  if(!t)return;
-
-  document.documentElement.lang=lang;
-  document.documentElement.dir=
-    (lang==="ku" || lang==="ar") ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.getAttribute("data-i18n");
-    if(t[key]) el.textContent=t[key];
-  });
-
-  localStorage.setItem("sheoLanguage",lang);
+function selectPayment(method) {
+  document.getElementById("paymentMessage").textContent =
+    "You selected " + method +
+    ". Please complete payment through your " + method +
+    " account.";
 }
-
-function openMenu(){
-  document.getElementById("sidebar").classList.add("active");
-  document.getElementById("overlay").classList.add("active");
-}
-
-function closeMenu(){
-  document.getElementById("sidebar").classList.remove("active");
-  document.getElementById("overlay").classList.remove("active");
-}
-
-const savedLanguage=localStorage.getItem("sheoLanguage")||"en";
-document.getElementById("language").value=savedLanguage;
-changeLanguage(savedLanguage);
-
 </script>
-
-</body>
-</html>
