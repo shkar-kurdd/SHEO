@@ -23,7 +23,10 @@
       display:flex;align-items:center;justify-content:space-between;
       padding:0 5%;position:sticky;top:0;z-index:100;
     }
-    .logo-area{display:flex;align-items:center;gap:10px}
+    .logo-area{
+      display:flex;align-items:center;gap:10px;
+      cursor:pointer;user-select:none;
+    }
     .logo{
       width:50px;height:50px;border-radius:50%;
       border:2px solid var(--purple);
@@ -607,7 +610,7 @@
 <body>
 
   <header>
-    <div class="logo-area">
+    <div class="logo-area" onclick="refreshToTop(event)" title="SHEO">
       <div class="logo">
         <img src="file_000000001a008210a027f25ac6be47bd.png" alt="SHEO Logo" />
       </div>
@@ -1065,6 +1068,13 @@
   <script>
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
+
+    function refreshToTop(event) {
+      if (event) event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      window.location.replace(`${window.location.pathname}${window.location.search}#home`);
+      window.location.reload();
+    }
 
     // Magical scroll fade & depth effect for Hero background
     (function setupMagicalHeroScroll() {
