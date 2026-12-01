@@ -1,21 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHEO - Shkar Engine Owning</title>
 
-<div class="bundle">
-  <h3 data-i18n="basic">Basic Bundle</h3>
-  <p data-i18n="basicDesc">Basic gaming package and product access.</p>
-  <div class="price">$19.99</div>
-  <a href="payment.html?package=Basic%20Bundle&price=19.99" class="buy-btn" data-i18n="getPremium">GET PREMIUM</a>
-</div>
+<style>
+:root {
+  --purple:#B45CFF;
+  --light-purple:#D8A5FF;
+  --bg:#080710;
+  --card:#171222;
+  --white:#fff;
+}
 
-<div class="bundle">
-  <h3 data-i18n="ultimate">Ultimate Bundle</h3>
-  <p data-i18n="ultimateDesc">Premium gaming package and extended access.</p>
-  <div class="price">$29.99</div>
-  <a href="payment.html?package=Ultimate%20Bundle&price=29.99" class="buy-btn" data-i18n="getPremium">GET PREMIUM</a>
-</div>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
 
-<div class="bundle">
-  <h3 data-i18n="elite">Elite Bundle</h3>
-  <p data-i18n="eliteDesc">Advanced gaming package and extended access.</p>
-  <div class="price">$59.99</div>
-  <a href="payment.html?package=Elite%20Bundle&price=59.99" class="buy-btn" data-i18n="getPremium">GET PREMIUM</a>
-</div>
+header{
+  height:75px;background:#0D0A15;
+  border-bottom:1px solid var(--purple);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;position:sticky;top:0;z-index:100;
+}
+.logo-area{display:flex;align-items:center;gap:10px}
+.logo{
+  width:48px;height:48px;border-radius:50%;
+  border:2px solid var(--purple);color:var(--light-purple);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;font-size:12px;box-shadow:0 0 15px var(--purple);
+}
+.brand{font-weight:bold;font-size:19px}
+.brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.lang-select{
+  background:#171222;color:white;
+  border:1px solid var(--purple);border-radius:8px;
+  padding:10px 7px;font-size:13px;cursor:pointer;
+  max-width:150px;
+}
+.menu-btn{
+  background:none;color:var(--purple);
+  border:1px solid var(--purple);border-radius:8px;
+  padding:7px 13px;font-size:25px;cursor:pointer;
+}
+
+.overlay{
+  position:fixed;inset:0;background:#000b;
+  z-index:150;visibility:hidden;opacity:0;transition:.3s;
+}
+.overlay.active{visibility:visible;opacity:1}
+.sidebar{
+  position:fixed;left:0;top:0;height:100%;width:270px;
+  background:#110C1B;border-right:1px solid var(--purple);
+  padding:30px 22px;transform:translateX(-100%);
+  transition:.3s;z-index:200;
+}
+.sidebar.active{transform:translateX(0)}
+.sidebar h2{color:var(--purple);margin:35px 0}
+.sidebar a{
+  display:block;padding:17px 10px;
+  border-bottom:1px solid #ffffff18;
+}
+.sidebar a:hover{color:var(--light-purple)}
+.close-btn{
+  float:right;color:var(--purple);
+  background:none;border:none;font-size:28px;cursor:pointer;
+}
+
+/* RTL */
+html[dir="rtl"] .sidebar{
+  left:auto;right:0;border-right:none;
+  border-left:1px solid var(--purple);
+  transform:translateX(100%);
+}
+html[dir="rtl"] .sidebar.active{transform:translateX(0)}
+html[dir="rtl"] .close-btn{float:left}
+
+/* HERO */
+.hero-banner{
+  position:relative;width:100%;aspect-ratio:3/2;
+  overflow:hidden;background:transparent;
+  border-bottom:1px solid var(--purple);
+}
+.hero-banner::before{
+  content:"";position:absolute;inset:0;
+  background-image:url("file_000000007a488210b385b010c24dbd3d.png");
+  background-position:center;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+
+/* SECTIONS */
+section{padding:65px 6%}
+.section-title{text-align:center;font-size:32px;margin-bottom:35px}
+
+.section-title span{color:var(--purple)}
+
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.feature{
+  background:var(--card);border:1px solid #B45CFF50;
+  padding:25px;border-radius:12px;text-align:center;transition:.3s;
+}
+.feature:hover{border-color:var(--purple);transform:translateY(-5px)}
+.feature h3{color:var(--light-purple);margin-bottom:12px}
+.feature p{color:#aaa;line-height:1.7}
+
+.bundles{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;max-width:1100px;margin:auto;
+}
+.bundle{
+  background:var(--card);border:1px solid var(--purple);
+  border-radius:15px;padding:30px 20px;text-align:center;
+  box-shadow:0 0 15px #B45CFF20;transition:.3s;
+}
+.bundle:hover{transform:translateY(-5px);box-shadow:0 0 25px #B45CFF60}
+.bundle h3{color:var(--light-purple);font-size:23px;margin-bottom:15px}
+.bundle p{color:#aaa;line-height:1.7}
+.price{color:var(--purple);font-size:34px;font-weight:bold;margin:22px 0}
+.buy-btn{
+  display:inline-block;background:var(--purple);color:#100819;
+  padding:13px 25px;border-radius:7px;font-weight:bold;
+  margin-top:5px;width:100%;transition:.3s;
+}
+.buy-btn:hover{background:var(--light-purple)}
+
+.support{text-align:center;background:#110C1B}
+.support p{color:#aaa;margin-top:15px;line-height:1.8}
+
+/* CONTACT INFORMATION */
+.contact-section{
+  background:#0D0A15;
+  border-top:1px solid #B45CFF40;
+  text-align:center;
+}
+.contact-section .section-title{margin-bottom:15px}
+.contact-intro{
+  color:#aaa;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+.contact-details{
+  display:flex;
+  justify-content:center;
+  align-items:stretch;
+  flex-wrap:wrap;
+  gap:20px;
+  max-width:850px;
+  margin:0 auto;
+}
+.contact-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  text-align:left;
+  background:#171222;
+  border:1px solid #B45CFF50;
+  border-radius:13px;
+  padding:22px;
+  flex:1 1 300px;
+  min-width:0;
+  transition:.3s;
+}
+.contact-card:hover{
+  border-color:var(--purple);
+  transform:translateY(-5px);
+  box-shadow:0 0 20px #B45CFF30;
+}
+.contact-icon{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  display:flex;
+  
