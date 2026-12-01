@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -156,23 +157,28 @@ header {
 .hero-banner {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  aspect-ratio: 3 / 2;
+  min-height: 0;
   overflow: hidden;
   background: transparent;
   border-bottom: 1px solid var(--purple);
-  isolation: isolate;
 }
 
 .hero-banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
   background-image: url("file_000000007a488210b385b010c24dbd3d.png");
-  background-position: center top;
-  background-size: contain;
+  background-position: center center;
+  background-size: 100% 100%;
   background-repeat: no-repeat;
   pointer-events: none;
+}
+
+/* The supplied banner already contains its own text and buttons. */
+.hero-banner .gaming-glow,
+.hero-banner .hero-overlay {
+  display: none;
 }
 
 .gaming-glow {
@@ -402,9 +408,9 @@ footer span {
     grid-template-columns: 1fr;
   }
 
-  .hero-banner,
-  .hero-overlay {
-    min-height: 100vh;
+  .hero-banner {
+    aspect-ratio: 3 / 2;
+    min-height: 0;
   }
 
   .hero-logo {
@@ -465,23 +471,7 @@ footer span {
 
 <div id="home" class="hero-banner">
 
-  <div class="gaming-glow"></div>
 
-  <div class="hero-overlay">
-
-    <p>ENTER THE NEXT LEVEL OF GAMING</p>
-
-    <div class="hero-line"></div>
-
-    <a href="#premium" class="hero-btn">
-      EXPLORE PREMIUM
-    </a>
-
-    <small class="hero-subtitle">
-      SHKAR ENGINE OWNING
-    </small>
-
-  </div>
 </div>
 
 <!-- FEATURES -->
