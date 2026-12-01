@@ -1,0 +1,244 @@
+<!-- SHEO DEMO PAYMENT MODAL -->  <div id="sheoPayment" class="sheo-pay-overlay">  
+  <div class="sheo-pay-modal">  
+    <button class="sheo-close" onclick="closeSheoPayment()">×</button>  <div class="sheo-step" id="sheoRegister">  
+  <h2>Create Your Account</h2>  
+  <p>Register to continue your premium purchase.</p>  
+  <input id="sheoName" placeholder="Full Name">  
+  <input id="sheoEmail" type="email" placeholder="Email Address">  
+  <input id="sheoPassword" type="password" placeholder="Password">  
+  <button class="sheo-main-btn" onclick="sheoRegisterUser()">Create Account</button>  
+  <p>Already registered? <a onclick="sheoShowLogin()">Login</a></p>  
+</div>  
+
+<div class="sheo-step" id="sheoLogin" style="display:none">  
+  <h2>Login</h2>  
+  <input id="sheoLoginEmail" type="email" placeholder="Email Address">  
+  <input id="sheoLoginPassword" type="password" placeholder="Password">  
+  <button class="sheo-main-btn" onclick="sheoLoginUser()">Login</button>  
+  <p>New customer? <a onclick="sheoShowRegister()">Create Account</a></p>  
+</div>  
+
+<div class="sheo-step" id="sheoMethods" style="display:none">  
+  <h2>Choose Payment Method</h2>  
+  <div class="sheo-order">  
+    <p id="sheoPackageName"></p>  
+    <h2 id="sheoPackagePrice"></h2>  
+  </div>  
+  <button class="sheo-method" onclick="sheoChooseMethod('AsiaPay')">  
+    AsiaPay  
+  </button>  
+  <button class="sheo-method" onclick="sheoChooseMethod('FastPay')">  
+    FastPay  
+  </button>  
+</div>  
+
+<div class="sheo-step" id="sheoCheckout" style="display:none">  
+  <h2 id="sheoMethodTitle">Payment</h2>  
+  <p id="sheoOrderDetails"></p>  
+  <div class="sheo-demo-label">DEMO PAYMENT ONLY</div>  
+  <input id="sheoTransaction" placeholder="Demo Transaction Reference">  
+  <button class="sheo-main-btn" onclick="sheoFinishPayment()">  
+    Confirm Payment  
+  </button>  
+</div>  
+
+<div class="sheo-step" id="sheoSuccess" style="display:none">  
+  <h2 class="sheo-success">✓ Payment Successful</h2>  
+  <p>Your demo order has been completed.</p>  
+  <p id="sheoReceipt"></p>  
+  <button class="sheo-main-btn" onclick="closeSheoPayment()">Done</button>  
+</div>
+
+  </div>  
+</div>  <style>  
+.sheo-pay-overlay {  
+  display:none;  
+  position:fixed;  
+  inset:0;  
+  background:rgba(0,0,0,.88);  
+  z-index:99999;  
+  justify-content:center;  
+  align-items:center;  
+  padding:15px;  
+  overflow-y:auto;  
+}  
+.sheo-pay-modal {  
+  position:relative;  
+  background:#171222;  
+  border:1px solid #B45CFF;  
+  border-radius:18px;  
+  padding:30px 22px;  
+  width:100%;  
+  max-width:430px;  
+  color:white;  
+  text-align:center;  
+  box-shadow:0 0 35px #B45CFF55;  
+  box-sizing:border-box;  
+}  
+.sheo-close {  
+  position:absolute;  
+  right:15px;  
+  top:10px;  
+  background:transparent;  
+  color:white;  
+  border:0;  
+  font-size:30px;  
+  cursor:pointer;  
+}  
+.sheo-step h2 {  
+  color:#D8A5FF;  
+  margin-bottom:12px;  
+}  
+.sheo-step p {color:#ccc}  
+.sheo-step input {  
+  display:block;  
+  width:100%;  
+  box-sizing:border-box;  
+  padding:13px;  
+  margin:12px 0;  
+  border:1px solid #70409c;  
+  border-radius:8px;  
+  background:#080710;  
+  color:white;  
+}  
+.sheo-main-btn,.sheo-method {  
+  width:100%;  
+  padding:13px;  
+  margin-top:12px;  
+  border:0;  
+  border-radius:8px;  
+  background:#B45CFF;  
+  color:white;  
+  font-weight:bold;  
+  cursor:pointer;  
+}  
+.sheo-method {  
+  background:#241735;  
+  border:1px solid #B45CFF;  
+  font-size:17px;  
+}  
+.sheo-method:hover,.sheo-main-btn:hover {  
+  background:#8f35d8;  
+}  
+.sheo-step a {  
+  color:#D8A5FF;  
+  cursor:pointer;  
+}  
+.sheo-order {  
+  background:#080710;  
+  padding:15px;  
+  border-radius:10px;  
+  margin:20px 0;  
+}  
+.sheo-order h2 {color:#B45CFF}  
+.sheo-demo-label {  
+  border:1px solid #ffcc66;  
+  color:#ffcc66;  
+  padding:9px;  
+  border-radius:7px;  
+  font-size:12px;  
+  margin:15px 0;  
+}  
+.sheo-success {color:#65e6a3!important}  
+</style>  <script>  
+let sheoSelectedPackage = "";  
+let sheoSelectedPrice = "";  
+let sheoSelectedMethod = "";  
+let sheoDemoAccount = null;  
+  
+function sheoOpenPayment(name, price) {  
+  sheoSelectedPackage = name;  
+  sheoSelectedPrice = price;  
+  
+  document.getElementById("sheoPackageName").textContent = name;  
+  document.getElementById("sheoPackagePrice").textContent = price;  
+  
+  document.getElementById("sheoPayment").style.display = "flex";  
+  sheoShowRegister();  
+}  
+  
+function sheoHideSteps() {  
+  document.querySelectorAll("#sheoPayment .sheo-step").forEach(step => {  
+    step.style.display = "none";  
+  });  
+}  
+  
+function sheoShowRegister() {  
+  sheoHideSteps();  
+  document.getElementById("sheoRegister").style.display = "block";  
+}  
+  
+function sheoShowLogin() {  
+  sheoHideSteps();  
+  document.getElementById("sheoLogin").style.display = "block";  
+}  
+  
+function sheoRegisterUser() {  
+  const name = document.getElementById("sheoName").value.trim();  
+  const email = document.getElementById("sheoEmail").value.trim();  
+  const password = document.getElementById("sheoPassword").value;  
+  
+  if (!name || !email || password.length < 6) {  
+    alert("Please fill in all fields. Password must be at least 6 characters.");  
+    return;  
+  }  
+  
+  sheoDemoAccount = {name, email, password};  
+  sheoShowMethods();  
+}  
+  
+function sheoLoginUser() {  
+  const email = document.getElementById("sheoLoginEmail").value.trim();  
+  const password = document.getElementById("sheoLoginPassword").value;  
+  
+  if (!sheoDemoAccount ||  
+      email !== sheoDemoAccount.email ||  
+      password !== sheoDemoAccount.password) {  
+    alert("Demo account not found. Please create an account first.");  
+    return;  
+  }  
+  
+  sheoShowMethods();  
+}  
+  
+function sheoShowMethods() {  
+  sheoHideSteps();  
+  document.getElementById("sheoMethods").style.display = "block";  
+}  
+  
+function sheoChooseMethod(method) {  
+  sheoSelectedMethod = method;  
+  
+  document.getElementById("sheoMethodTitle").textContent =  
+    method + " Payment";  
+  
+  document.getElementById("sheoOrderDetails").textContent =  
+    sheoSelectedPackage + " — " + sheoSelectedPrice +  
+    " | Method: " + method;  
+  
+  sheoHideSteps();  
+  document.getElementById("sheoCheckout").style.display = "block";  
+}  
+  
+function sheoFinishPayment() {  
+  const reference = document.getElementById("sheoTransaction").value.trim();  
+  
+  if (!reference) {  
+    alert("Please enter a demo transaction reference.");  
+    return;  
+  }  
+  
+  document.getElementById("sheoReceipt").textContent =  
+    "Package: " + sheoSelectedPackage +  
+    " | Price: " + sheoSelectedPrice +  
+    " | Method: " + sheoSelectedMethod +  
+    " | Demo reference: " + reference;  
+  
+  sheoHideSteps();  
+  document.getElementById("sheoSuccess").style.display = "block";  
+}  
+  
+function closeSheoPayment() {  
+  document.getElementById("sheoPayment").style.display = "none";  
+}  
+</script> 
