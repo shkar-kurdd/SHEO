@@ -25,10 +25,15 @@
     }
     .logo-area{display:flex;align-items:center;gap:10px}
     .logo{
-      width:48px;height:48px;border-radius:50%;
-      border:2px solid var(--purple);color:var(--light-purple);
-      display:flex;align-items:center;justify-content:center;
-      font-weight:bold;font-size:12px;box-shadow:0 0 15px var(--purple);
+      width:50px;height:50px;border-radius:50%;
+      border:2px solid var(--purple);
+      box-shadow:0 0 15px var(--purple);
+      overflow:hidden;flex-shrink:0;
+      background:#0D0A15;
+    }
+    .logo img{
+      width:100%;height:100%;
+      object-fit:cover;display:block;
     }
     .brand{font-weight:bold;font-size:19px}
     .brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
@@ -357,7 +362,9 @@
 
   <header>
     <div class="logo-area">
-      <div class="logo">SHEO</div>
+      <div class="logo">
+        <img src="file_000000001a008210a027f25ac6be47bd.png" alt="SHEO Logo" />
+      </div>
       <div class="brand">
         SHEO
         <small>Shkar Engine Owning</small>
