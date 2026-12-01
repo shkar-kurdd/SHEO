@@ -1,1 +1,166 @@
-<link rel="stylesheet" href="payment.css">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHEO - Secure Checkout</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">SHEO<span>.</span></a>
+    <a href="index.html" class="back-link">← Back to Website</a>
+  </header>
+
+  <main class="payment-container">
+    <div class="payment-card">
+
+      <div class="brand-icon">S</div>
+      <h1>SHEO Checkout</h1>
+      <p class="subtitle">Create your account and continue to checkout.</p>
+
+      <div class="demo-notice">
+        DEMO PAYMENT — NO REAL MONEY WILL BE CHARGED
+      </div>
+
+      <div class="order-box">
+        <div>
+          <span>Selected Package</span>
+          <strong id="packageName">Premium Package</strong>
+        </div>
+        <div class="price" id="packagePrice">$0.00</div>
+      </div>
+
+      <!-- REGISTER -->
+      <section class="step" id="registerStep">
+        <h2>Create Your Account</h2>
+        <p class="step-description">Register to continue your premium purchase.</p>
+
+        <form id="registerForm">
+          <label>Full Name</label>
+          <input type="text" id="registerName" placeholder="Enter your full name" required>
+
+          <label>Email Address</label>
+          <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+          <label>Password</label>
+          <input type="password" id="registerPassword" placeholder="Create a password" required minlength="4">
+
+          <button type="submit" class="main-button">Create Account</button>
+        </form>
+
+        <p class="switch-text">
+          Already have an account?
+          <button type="button" class="text-button" id="showLogin">Login</button>
+        </p>
+      </section>
+
+      <!-- LOGIN -->
+      <section class="step hidden" id="loginStep">
+        <h2>Welcome Back</h2>
+        <p class="step-description">Login to continue your purchase.</p>
+
+        <form id="loginForm">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+          <button type="submit" class="main-button">Login</button>
+        </form>
+
+        <p class="switch-text">
+          Don't have an account?
+          <button type="button" class="text-button" id="showRegister">Create Account</button>
+        </p>
+      </section>
+
+      <!-- PAYMENT METHODS -->
+      <section class="step hidden" id="methodsStep">
+        <h2>Choose Payment Method</h2>
+        <p class="step-description">Select your preferred demo payment method.</p>
+
+        <button type="button" class="method-button" data-method="AsiaPay">
+          <span class="method-logo">A</span>
+          <span>
+            <strong>AsiaPay</strong>
+            <small>Demo payment method</small>
+          </span>
+          <span class="method-arrow">›</span>
+        </button>
+
+        <button type="button" class="method-button" data-method="FastPay">
+          <span class="method-logo fast">F</span>
+          <span>
+            <strong>FastPay</strong>
+            <small>Demo payment method</small>
+          </span>
+          <span class="method-arrow">›</span>
+        </button>
+
+        <p class="selected-user" id="welcomeUser"></p>
+      </section>
+
+      <!-- CHECKOUT -->
+      <section class="step hidden" id="checkoutStep">
+        <h2>Confirm Your Order</h2>
+        <p class="step-description">Review your demo transaction.</p>
+
+        <div class="checkout-details">
+          <div><span>Account</span><strong id="checkoutUser">-</strong></div>
+          <div><span>Package</span><strong id="checkoutPackage">-</strong></div>
+          <div><span>Payment Method</span><strong id="checkoutMethod">-</strong></div>
+          <div><span>Total</span><strong id="checkoutPrice">-</strong></div>
+        </div>
+
+        <div class="demo-notice">
+          This is a simulated transaction. No real payment is processed.
+        </div>
+
+        <button type="button" class="main-button" id="payNow">
+          Confirm Demo Payment
+        </button>
+
+        <button type="button" class="cancel-button" id="changeMethod">
+          Change Payment Method
+        </button>
+      </section>
+
+      <!-- SUCCESS -->
+      <section class="step hidden" id="successStep">
+        <div class="success-icon">✓</div>
+        <h2>Payment Successful!</h2>
+        <p class="step-description">Your demo transaction has been completed.</p>
+
+        <div class="receipt">
+          <h3>SHEO RECEIPT</h3>
+          <div><span>Receipt Number</span><strong id="receiptNumber">-</strong></div>
+          <div><span>Customer</span><strong id="receiptName">-</strong></div>
+          <div><span>Package</span><strong id="receiptPackage">-</strong></div>
+          <div><span>Payment Method</span><strong id="receiptMethod">-</strong></div>
+          <div><span>Amount</span><strong id="receiptPrice">-</strong></div>
+          <div><span>Status</span><strong class="success-status">DEMO SUCCESS</strong></div>
+          <div><span>Date</span><strong id="receiptDate">-</strong></div>
+        </div>
+
+        <button type="button" class="main-button" id="printReceipt">
+          Print Receipt
+        </button>
+
+        <a href="index.html" class="home-button">Back to Home</a>
+      </section>
+
+      <p class="message" id="message"></p>
+
+    </div>
+  </main>
+
+  <footer>
+    © 2026 SHEO - Shkar Engine Owning
+  </footer>
+
+  <script src="payment.js"></script>
+</body>
+</html>
