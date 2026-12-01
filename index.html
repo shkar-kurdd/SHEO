@@ -376,6 +376,18 @@
     }
     .confirm-pay-btn:hover{background:var(--light-purple)}
 
+    .direct-send-row{
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
+    }
+    .secondary-send-btn{
+      width:100%;padding:11px 12px;background:#1C152B;
+      color:#e9d8ff;font-weight:bold;font-size:13px;
+      border:1px solid #B45CFF70;border-radius:8px;cursor:pointer;transition:.25s;
+    }
+    .secondary-send-btn:hover{
+      border-color:var(--light-purple);background:#281D3D;
+    }
+
     .payment-success{
       text-align:center;padding:20px 10px;display:none;
     }
@@ -869,7 +881,7 @@
       <div id="supportFormContainer">
         <div class="payment-header">
           <h2 data-i18n="askQuestionTitle">What question do you have?</h2>
-          <p data-i18n="askQuestionSubtitle">Send your question or feedback directly to our support team.</p>
+          <p data-i18n="askQuestionSubtitle">Send your question or feedback directly via Email or WhatsApp.</p>
         </div>
 
         <form class="payment-form" onsubmit="submitSupport(event)">
@@ -888,14 +900,18 @@
             <textarea id="supportMessage" required data-i18n-placeholder="questionPlaceholder" placeholder="Write your question or feedback here..."></textarea>
           </div>
 
-          <button type="submit" class="confirm-pay-btn" data-i18n="sendQuestionBtn">SEND QUESTION</button>
+          <button type="submit" class="confirm-pay-btn" data-i18n="sendViaEmailBtn">SEND VIA EMAIL</button>
+          <div class="direct-send-row">
+            <button type="button" class="secondary-send-btn" onclick="sendSupportWhatsApp()" data-i18n="sendViaWhatsappBtn">SEND VIA WHATSAPP</button>
+            <button type="button" class="secondary-send-btn" onclick="saveSupportFeedbackOnly()" data-i18n="saveFeedbackBtn">SAVE FEEDBACK</button>
+          </div>
         </form>
       </div>
 
       <div class="payment-success" id="supportSuccess">
         <div class="check-icon">✓</div>
         <h3 data-i18n="supportSentTitle">Sent Successfully!</h3>
-        <p id="supportSuccessText" data-i18n="supportSentMsg">Thank you! Your question or feedback has been received by our support team.</p>
+        <p id="supportSuccessText" data-i18n="supportSentMsg">Thank you! Your question or feedback has been prepared and received.</p>
         <button class="buy-btn" onclick="closeSupport()" data-i18n="doneBtn">DONE</button>
       </div>
     </div>
@@ -941,6 +957,9 @@
   </footer>
 
   <script>
+    const SUPPORT_EMAIL = "shkar.255193@stu.univsul.edu.iq";
+    const SUPPORT_WHATSAPP = "9647749109330";
+
     const bundleFeaturesData = {
       pubg: {
         en: [
@@ -1042,13 +1061,15 @@
         supportDesc:"Need assistance? We are here to help.",
         openSupportBtn:"What question do you have?",
         askQuestionTitle:"What question do you have?",
-        askQuestionSubtitle:"Send your question or feedback directly to our support team.",
+        askQuestionSubtitle:"Send your question or feedback directly via Email or WhatsApp.",
         supportContactInput:"Email or Phone Number (Optional)",
         yourQuestionLabel:"Your Question or Feedback",
         questionPlaceholder:"Write your question or feedback here...",
-        sendQuestionBtn:"SEND QUESTION",
+        sendViaEmailBtn:"SEND VIA EMAIL",
+        sendViaWhatsappBtn:"SEND VIA WHATSAPP",
+        saveFeedbackBtn:"SAVE FEEDBACK",
         supportSentTitle:"Sent Successfully!",
-        supportSentMsg:"Thank you! Your question or feedback has been received by our support team.",
+        supportSentMsg:"Thank you! Your question or feedback has been prepared and received.",
         contact2:"CONTACT", contactDesc:"Contact the SHEO team for product information.",
         emailTitle:"Email Address",phoneTitle:"Phone Number",
         contactNote:"Feel free to contact us anytime.", rights:"All Rights Reserved.",
@@ -1088,238 +1109,5 @@
         supportDesc:"پێویستت بە یارمەتییە؟ ئێمە لێرەین بۆ یارمەتیدانت.",
         openSupportBtn:"چ پرسیارێکت هەیە؟",
         askQuestionTitle:"چ پرسیارێکت هەیە؟",
-        askQuestionSubtitle:"پرسیار یان فیدباکەکەت ڕاستەوخۆ بۆ تیمی پشتگیری بنێرە.",
-        supportContactInput:"ئیمەیڵ یان ژمارەی مۆبایل (ئارەزوومەندانە)",
-        yourQuestionLabel:"پرسیار یان فیدباکەکەت",
-        questionPlaceholder:"پرسیار یان فیدباکەکەت لێرە بنووسە...",
-        sendQuestionBtn:"ناردنی پرسیار",
-        supportSentTitle:"بە سەرکەوتوویی نێردرا!",
-        supportSentMsg:"سوپاس! پرسیار یان فیدباکەکەت گەیشتە تیمی پشتگیری.",
-        contact2:"پەیوەندی بە", contactDesc:"بۆ زانیاری زیاتر پەیوەندی بە تیمی SHEO بکە.",
-        emailTitle:"ناونیشانی ئیمەیڵ", phoneTitle:"ژمارەی تەلەفۆن",
-        contactNote:"هەر کاتێک بتەوێت دەتوانیت پەیوەندیمان پێوە بکەیت.", rights:"هەموو مافەکان پارێزراون.",
-        payTitle:"تەواوکردنی پارەدان", paySubtitle:"دەتوانیت بە یەکێک لەم ڕێگایانەی خوارەوە پارە بدەیت:",
-        chooseMethod:"ڕێگای پارەدان هەڵبژێرە:", fullName:"ناوی تەواو",
-        walletPhone:"ژمارەی مۆبایل / جزدان (FastPay - FIB - ZainCash)", cardNumber:"ژمارەی کارت (Visa / MasterCard)",
-        expiry:"بەرواری بەسەرچوون", payEmail:"ئیمەیڵی PayPal یان ناونیشانی USDT",
-        payNow:"ئێستا پارە بدە", paySuccessTitle:"پارەدانەکە بە سەرکەوتوویی ئەنجامدرا!",
-        paySuccessMsg:"سوپاس! داواکارییەکەت وەرگیرا و پاکێجەکەت چالاک کرا.", doneBtn:"تەواو"
-      },
-      ar:{
-        menu:"قائمة SHEO",home:"الرئيسية", features:"المميزات",premium:"بريميوم",
-        support:"الدعم",contact:"اتصل بنا", our:"مميزاتنا",features2:"وخصائصنا",
-        performance:"الأداء", performanceDesc:"استكشف أدوات الألعاب وميزات الأداء.",
-        esp:"أدوات ESP",espDesc:"تعرّف على ميزات المنتجات ومدى توافقها.",
-        security:"الأمان",securityDesc:"استكشف معلومات أمان المنتجات.",
-        premium2:"باقات",bundles:"SHEO",
-        bundlesSubtitle:"تتوفر جميع الفئات الثلاث ($19.99 و $29.99 و $59.99) لكل لعبة!",
-        sheoFor:"SHEO لـ",
-        pubgTitle:"PUBG",
-        pubgDesc:"دعم كامل لأطوار الباتل رويال مع الرادار و ESP اللاعبين وتمييز الأدوات وتصويب سلس.",
-        fortniteTitle:"Fortnite",
-        fortniteDesc:"مؤثرات بصرية سريعة وتتبع للأهداف وأداء ثابت لمواجهات Fortnite السريعة.",
-        r6Title:"Rainbow Six Siege",
-        r6Desc:"ESP للعملاء وتنبيه للأدوات والتحكم بالارتداد لجولات Rainbow Six Siege التنافسية.",
-        warzoneTitle:"Warzone",
-        warzoneDesc:"باقة متكاملة لـ Warzone تشمل ESP الخصوم وعرض المسافة وثبات عالٍ للإطارات.",
-        tierBasic:"أساسية",
-        tierUltimate:"متكاملة",
-        tierElite:"مميزة",
-        purchaseBtn:"شراء",
-        featuresBtn:"المميزات",
-        tutorials1:"قوة الهاك",tutorials2:"داخل اللعب",
-        tut1Title:"القوة الحقيقية بعد تفعيل الهاك الخاص بنا",
-        tut1Desc:"شاهد كيف يسيطر الهاك الخاص بنا على المواجهات بدقة عالية واستجابة سريعة وتحكم كامل.",
-        customer:"خدمة",support2:"العملاء",
-        supportDesc:"هل تحتاج إلى مساعدة؟ نحن هنا لمساعدتك.",
-        openSupportBtn:"ما السؤال الذي لديك؟",
-        askQuestionTitle:"ما السؤال الذي لديك؟",
-        askQuestionSubtitle:"أرسل سؤالك أو ملاحظتك مباشرة إلى فريق الدعم.",
-        supportContactInput:"البريد الإلكتروني أو رقم الهاتف (اختياري)",
-        yourQuestionLabel:"سؤالك أو ملاحظتك",
-        questionPlaceholder:"اكتب سؤالك أو ملاحظتك هنا...",
-        sendQuestionBtn:"إرسال السؤال",
-        supportSentTitle:"تم الإرسال بنجاح!",
-        supportSentMsg:"شكراً لك! تم استلام سؤالك أو ملاحظتك من قِبل فريق الدعم.",
-        contact2:"تواصل مع", contactDesc:"تواصل مع فريق SHEO للحصول على معلومات حول المنتجات.",
-        emailTitle:"البريد الإلكتروني", phoneTitle:"رقم الهاتف",
-        contactNote:"يمكنك التواصل معنا في أي وقت.", rights:"جميع الحقوق محفوظة.",
-        payTitle:"إتمام عملية الدفع", paySubtitle:"يمكنك الدفع عبر إحدى الطرق المتاحة أدناه:",
-        chooseMethod:"اختر طريقة الدفع:", fullName:"الاسم الكامل",
-        walletPhone:"رقم الهاتف / المحفظة", cardNumber:"رقم البطاقة",
-        expiry:"تاريخ الانتهاء", payEmail:"بريد PayPal أو عنوان USDT",
-        payNow:"ادفع الآن", paySuccessTitle:"تم الدفع بنجاح!",
-        paySuccessMsg:"شكراً لك! تم استلام طلبك وتفعيل الباقة.", doneBtn:"تم"
-      },
-      es:{ menu:"MENÚ SHEO",home:"Inicio",features:"Características", premium:"Premium",support:"Soporte",contact:"Contacto", our:"NUESTRAS",features2:"CARACTERÍSTICAS", performance:"Rendimiento", performanceDesc:"Explora herramientas de juego y funciones de rendimiento.", esp:"Herramientas ESP", espDesc:"Consulta las características y la compatibilidad del producto.", security:"Seguridad", securityDesc:"Explora información sobre la seguridad del producto.", premium2:"PAQUETES",bundles:"SHEO", bundlesSubtitle:"¡Tres niveles ($19.99, $29.99 y $59.99) disponibles para cada juego!", sheoFor:"SHEO para", pubgTitle:"PUBG", pubgDesc:"Soporte completo de battle royale con radar, ESP de jugadores y control suave.", fortniteTitle:"Fortnite", fortniteDesc:"Visuales rápidos, seguimiento de objetivos y rendimiento fluido para Fortnite.", r6Title:"Rainbow Six Siege", r6Desc:"ESP de operadores, alertas de dispositivos y control de retroceso para Siege.", warzoneTitle:"Warzone", warzoneDesc:"Paquete completo de Warzone con ESP de enemigos, distancia y alta estabilidad.", tierBasic:"Básico", tierUltimate:"Ultimate", tierElite:"Élite", purchaseBtn:"COMPRAR", featuresBtn:"CARACTERÍSTICAS", tutorials1:"PODER DEL HACK",tutorials2:"EN EL JUEGO", tut1Title:"Poder Real Tras Activar Nuestro Hack", tut1Desc:"Mira cómo nuestro hack domina la partida con precisión, velocidad y control total.", customer:"ATENCIÓN",support2:"AL CLIENTE", supportDesc:"¿Necesitas ayuda? Estamos aquí para ayudarte.", openSupportBtn:"¿Qué pregunta tienes?", askQuestionTitle:"¿Qué pregunta tienes?", askQuestionSubtitle:"Envía tu pregunta o comentario directamente a nuestro equipo de soporte.", supportContactInput:"Correo o teléfono (Opcional)", yourQuestionLabel:"Tu pregunta o comentario", questionPlaceholder:"Escribe tu pregunta o comentario aquí...", sendQuestionBtn:"ENVIAR PREGUNTA", supportSentTitle:"¡Enviado con éxito!", supportSentMsg:"¡Gracias! Tu pregunta o comentario ha sido recibido por soporte.", contact2:"CONTACTAR CON", contactDesc:"Contacta con el equipo SHEO para obtener información sobre los productos.", emailTitle:"Correo electrónico",phoneTitle:"Número de teléfono", contactNote:"Puedes contactarnos en cualquier momento.", rights:"Todos los derechos reservados." },
-      fr:{ menu:"MENU SHEO",home:"Accueil",features:"Fonctionnalités", premium:"Premium",support:"Assistance",contact:"Contact", our:"NOS",features2:"FONCTIONNALITÉS", performance:"Performance", performanceDesc:"Découvrez les outils de jeu et les fonctionnalités de performance.", esp:"Outils ESP", espDesc:"Découvrez les fonctionnalités et la compatibilité du produit.", security:"Sécurité", securityDesc:"Découvrez les informations sur la sécurité du produit.", premium2:"PACKS",bundles:"SHEO", bundlesSubtitle:"Trois formules ($19.99, $29.99 et $59.99) disponibles pour chaque jeu !", sheoFor:"SHEO pour", pubgTitle:"PUBG", pubgDesc:"Support battle royale complet avec radar, ESP joueurs et visée fluide.", fortniteTitle:"Fortnite", fortniteDesc:"Visuels réactifs, suivi des cibles et performances fluides pour Fortnite.", r6Title:"Rainbow Six Siege", r6Desc:"ESP opérateurs, alertes gadgets et contrôle du recul pour Siege.", warzoneTitle:"Warzone", warzoneDesc:"Pack Warzone complet avec ESP ennemis, distance et grande stabilité.", tierBasic:"Basique", tierUltimate:"Ultimate", tierElite:"Élite", purchaseBtn:"ACHETER", featuresBtn:"FONCTIONS", tutorials1:"PUISSANCE DU HACK",tutorials2:"EN JEU", tut1Title:"Puissance Réelle Après Activation de Notre Hack", tut1Desc:"Découvrez comment notre hack domine la partie avec précision, rapidité et contrôle total.", customer:"SERVICE",support2:"CLIENT", supportDesc:"Besoin d'aide ? Nous sommes là pour vous aider.", openSupportBtn:"Quelle question avez-vous ?", askQuestionTitle:"Quelle question avez-vous ?", askQuestionSubtitle:"Envoyez votre question ou commentaire directement à notre équipe.", supportContactInput:"E-mail ou téléphone (Optionnel)", yourQuestionLabel:"Votre question ou commentaire", questionPlaceholder:"Écrivez votre question ou commentaire ici...", sendQuestionBtn:"ENVOYER", supportSentTitle:"Envoyé avec succès !", supportSentMsg:"Merci ! Votre message a bien été reçu par notre équipe.", contact2:"CONTACTER", contactDesc:"Contactez l'équipe SHEO pour obtenir des informations sur les produits.", emailTitle:"Adresse e-mail",phoneTitle:"Numéro de téléphone", contactNote:"N'hésitez pas à nous contacter à tout moment.", rights:"Tous droits réservés." },
-      de:{ menu:"SHEO MENÜ",home:"Startseite",features:"Funktionen", premium:"Premium",support:"Support",contact:"Kontakt", our:"UNSERE",features2:"FUNKTIONEN", performance:"Leistung", performanceDesc:"Entdecke Gaming-Tools und Leistungsfunktionen.", esp:"ESP-Tools", espDesc:"Informiere dich über Produkteigenschaften und Kompatibilität.", security:"Sicherheit", securityDesc:"Entdecke Informationen zur Produktsicherheit.", premium2:"SHEO",bundles:"PAKETE", bundlesSubtitle:"Drei Stufen ($19.99, $29.99 und $59.99) für jedes Spiel verfügbar!", sheoFor:"SHEO für", pubgTitle:"PUBG", pubgDesc:"Battle-Royale-Unterstützung mit Radar, Spieler-ESP und flüssiger Steuerung.", fortniteTitle:"Fortnite", fortniteDesc:"Reaktionsschnelle Optik, Zielverfolgung und stabile Leistung für Fortnite.", r6Title:"Rainbow Six Siege", r6Desc:"Operator-ESP, Gadget-Hinweise und Rückstoßkontrolle für Siege.", warzoneTitle:"Warzone", warzoneDesc:"Komplettes Warzone-Paket mit Gegner-ESP, Distanzanzeige und hohen FPS.", tierBasic:"Basic", tierUltimate:"Ultimate", tierElite:"Elite", purchaseBtn:"KAUFEN", featuresBtn:"FUNKTIONEN", tutorials1:"HACK-POWER",tutorials2:"IM SPIEL", tut1Title:"Echte Power Nach Aktivierung Unseres Hacks", tut1Desc:"Sieh, wie unser Hack die Runde mit Präzision, Tempo und voller Kontrolle dominiert.", customer:"KUNDEN",support2:"SUPPORT", supportDesc:"Brauchst du Hilfe? Wir sind für dich da.", openSupportBtn:"Welche Frage hast du?", askQuestionTitle:"Welche Frage hast du?", askQuestionSubtitle:"Sende deine Frage oder dein Feedback direkt an unser Team.", supportContactInput:"E-Mail oder Telefon (Optional)", yourQuestionLabel:"Deine Frage oder dein Feedback", questionPlaceholder:"Schreibe deine Frage oder dein Feedback hier...", sendQuestionBtn:"ABSENDEN", supportSentTitle:"Erfolgreich gesendet!", supportSentMsg:"Danke! Deine Nachricht ist beim Support eingegangen.", contact2:"KONTAKTIERE", contactDesc:"Kontaktiere das SHEO-Team für Produktinformationen.", emailTitle:"E-Mail-Adresse",phoneTitle:"Telefonnummer", contactNote:"Du kannst uns jederzeit kontaktieren.", rights:"Alle Rechte vorbehalten." },
-      zh:{ menu:"SHEO 菜单",home:"首页",features:"功能", premium:"高级版",support:"客户支持",contact:"联系我们", our:"我们的",features2:"功能", performance:"性能", performanceDesc:"探索游戏工具和性能功能。", esp:"ESP 工具", espDesc:"了解产品功能和兼容性。", security:"安全", securityDesc:"查看产品安全信息。", premium2:"SHEO",bundles:"套餐", bundlesSubtitle:"每款游戏均提供三种档位（$19.99、$29.99 和 $59.99）！", sheoFor:"SHEO 适用", pubgTitle:"PUBG", pubgDesc:"完整大逃杀支持，包含雷达、玩家 ESP、物资提示与流畅瞄准。", fortniteTitle:"Fortnite", fortniteDesc:"响应迅速的视觉显示、目标追踪与流畅的 Fortnite 性能。", r6Title:"Rainbow Six Siege", r6Desc:"干员 ESP、道具提示与后座控制，专为 Siege 对局打造。", warzoneTitle:"Warzone", warzoneDesc:"完整 Warzone 套餐，含敌人 ESP、距离显示与高帧率稳定性。", tierBasic:"基础版", tierUltimate:"终极版", tierElite:"精英版", purchaseBtn:"购买", featuresBtn:"功能详情", tutorials1:"外挂实力",tutorials2:"实战表现", tut1Title:"开启我们的外挂后的真实实力", tut1Desc:"看看我们的外挂如何以精准度、高速度和全面掌控主宰战局。", customer:"客户",support2:"支持", supportDesc:"需要帮助吗？我们随时为您提供帮助。", openSupportBtn:"你有什么问题？", askQuestionTitle:"你有什么问题？", askQuestionSubtitle:"将你的问题或反馈直接发送给支持团队。", supportContactInput:"邮箱或手机号（选填）", yourQuestionLabel:"你的问题或反馈", questionPlaceholder:"在此输入你的问题或反馈...", sendQuestionBtn:"发送问题", supportSentTitle:"发送成功！", supportSentMsg:"感谢！支持团队已收到你的问题或反馈。", contact2:"联系", contactDesc:"联系 SHEO 团队获取产品信息。", emailTitle:"电子邮箱",phoneTitle:"电话号码", contactNote:"欢迎随时联系我们。", rights:"版权所有。" },
-      ja:{ menu:"SHEO メニュー",home:"ホーム",features:"機能", premium:"プレミアム",support:"サポート",contact:"お問い合わせ", our:"私たちの",features2:"機能", performance:"パフォーマンス", performanceDesc:"ゲームツールとパフォーマンス機能をご覧ください。", esp:"ESP ツール", espDesc:"製品の機能と互換性をご確認ください。", security:"セキュリティ", securityDesc:"製品のセキュリティ情報をご覧ください。", premium2:"SHEO",bundles:"パッケージ", bundlesSubtitle:"各ゲームに3つのプラン（$19.99・$29.99・$59.99）を用意しています！", sheoFor:"SHEO 対応", pubgTitle:"PUBG", pubgDesc:"レーダー、プレイヤーESP、アイテム表示、スムーズなエイムに対応。", fortniteTitle:"Fortnite", fortniteDesc:"高速なFortniteマッチ向けの視覚表示とターゲット追尾。", r6Title:"Rainbow Six Siege", r6Desc:"オペレーターESP、ガジェット通知、リコイル制御に対応。", warzoneTitle:"Warzone", warzoneDesc:"敵ESP、距離表示、安定したフレームレートを備えたWarzone向けパッケージ。", tierBasic:"ベーシック", tierUltimate:"アルティメット", tierElite:"エリート", purchaseBtn:"購入する", featuresBtn:"機能一覧", tutorials1:"ハックの威力",tutorials2:"ゲーム内で", tut1Title:"ハック有効化後の圧倒的なパワー", tut1Desc:"高い精度とスピード、完全なコントロールで戦場を支配する様子をご覧ください。", customer:"カスタマー",support2:"サポート", supportDesc:"お困りですか？私たちがお手伝いします。", openSupportBtn:"どのようなご質問がありますか？", askQuestionTitle:"どのようなご質問がありますか？", askQuestionSubtitle:"質問やフィードバックを直接サポートへ送信してください。", supportContactInput:"メールまたは電話番号（任意）", yourQuestionLabel:"質問・フィードバック", questionPlaceholder:"ここに質問やフィードバックを入力してください...", sendQuestionBtn:"送信する", supportSentTitle:"送信完了！", supportSentMsg:"ありがとうございます！サポートチームが内容を受信しました。", contact2:"お問い合わせ", contactDesc:"製品情報についてはSHEOチームにお問い合わせください。", emailTitle:"メールアドレス",phoneTitle:"電話番号", contactNote:"いつでもお気軽にお問い合わせください。", rights:"全著作権所有。" },
-      ko:{ menu:"SHEO 메뉴",home:"홈", features:"기능",premium:"프리미엄", support:"고객 지원",contact:"문의하기", our:"주요",features2:"기능", performance:"성능", performanceDesc:"게임 도구와 성능 기능을 살펴보세요.", esp:"ESP 도구", espDesc:"제품 기능과 호환성을 확인하세요.", security:"보안", securityDesc:"제품 보안 정보를 확인하세요.", premium2:"SHEO",bundles:"패키지", bundlesSubtitle:"각 게임마다 3가지 등급($19.99, $29.99, $59.99)이 제공됩니다!", sheoFor:"SHEO 지원", pubgTitle:"PUBG", pubgDesc:"레이더, 플레이어 ESP, 아이템 표시 및 부드러운 에임 지원.", fortniteTitle:"Fortnite", fortniteDesc:"빠른 템포의 Fortnite 매치에 맞춘 시각 표시와 타겟 추적.", r6Title:"Rainbow Six Siege", r6Desc:"오퍼레이터 ESP, 장치 알림 및 반동 제어 기능 제공.", warzoneTitle:"Warzone", warzoneDesc:"적 ESP, 거리 표시 및 안정적인 프레임을 지원하는 Warzone 패키지.", tierBasic:"베이직", tierUltimate:"얼티밋", tierElite:"엘리트", purchaseBtn:"구매하기", featuresBtn:"세부 기능", tutorials1:"핵의 위력",tutorials2:"인게임", tut1Title:"핵 활성화 후 보여지는 실제 위력", tut1Desc:"정확도와 속도, 완벽한 컨트롤로 매치를 지배하는 모습을 확인해 보세요.", customer:"고객",support2:"지원", supportDesc:"도움이 필요하신가요? 저희가 도와드리겠습니다.", openSupportBtn:"어떤 질문이 있으신가요?", askQuestionTitle:"어떤 질문이 있으신가요?", askQuestionSubtitle:"질문이나 피드백을 지원 팀에 바로 보내주세요.", supportContactInput:"이메일 또는 전화번호 (선택)", yourQuestionLabel:"질문 또는 피드백", questionPlaceholder:"질문이나 피드백을 여기에 입력하세요...", sendQuestionBtn:"질문 보내기", supportSentTitle:"전송 완료!", supportSentMsg:"감사합니다! 질문이나 피드백이 접수되었습니다.", contact2:"문의하기", contactDesc:"제품 정보는 SHEO 팀에 문의하세요.", emailTitle:"이메일 주소",phoneTitle:"전화번호", contactNote:"언제든지 편하게 연락해 주세요.", rights:"모든 권리 보유." },
-      ru:{ menu:"МЕНЮ SHEO",home:"Главная", features:"Возможности",premium:"Премиум", support:"Поддержка",contact:"Контакты", our:"НАШИ",features2:"ВОЗМОЖНОСТИ", performance:"Производительность", performanceDesc:"Изучите игровые инструменты и функции производительности.", esp:"Инструменты ESP", espDesc:"Ознакомьтесь с функциями и совместимостью продукта.", security:"Безопасность", securityDesc:"Изучите информацию о безопасности продукта.", premium2:"ПАКЕТЫ",bundles:"SHEO", bundlesSubtitle:"Три тарифа ($19.99, $29.99 и $59.99) доступны для каждой игры!", sheoFor:"SHEO для", pubgTitle:"PUBG", pubgDesc:"Поддержка королевской битвы с радаром, ESP игроков и плавным наведением.", fortniteTitle:"Fortnite", fortniteDesc:"Быстрая визуализация, отслеживание целей и плавная работа в Fortnite.", r6Title:"Rainbow Six Siege", r6Desc:"ESP оперативников, оповещения об устройствах и контроль отдачи в Siege.", warzoneTitle:"Warzone", warzoneDesc:"Пакет для Warzone с ESP врагов, дистанцией и высокой стабильностью FPS.", tierBasic:"Базовый", tierUltimate:"Ультимативный", tierElite:"Элитный", purchaseBtn:"КУПИТЬ", featuresBtn:"ФУНКЦИИ", tutorials1:"СИЛА ЧИТА",tutorials2:"В ИГРЕ", tut1Title:"Реальная Сила После Активации Нашего Чита", tut1Desc:"Смотрите, как наш чит доминирует в матче благодаря точности, скорости и полному контролю.", customer:"КЛИЕНТСКАЯ",support2:"ПОДДЕРЖКА", supportDesc:"Нужна помощь? Мы готовы помочь.", openSupportBtn:"Какой у вас вопрос?", askQuestionTitle:"Какой у вас вопрос?", askQuestionSubtitle:"Отправьте ваш вопрос или отзыв напрямую в поддержку.", supportContactInput:"Email или телефон (Необязательно)", yourQuestionLabel:"Ваш вопрос или отзыв", questionPlaceholder:"Напишите ваш вопрос или отзыв здесь...", sendQuestionBtn:"ОТПРАВИТЬ", supportSentTitle:"Успешно отправлено!", supportSentMsg:"Спасибо! Ваш вопрос или отзыв получен командой поддержки.", contact2:"СВЯЗАТЬСЯ С", contactDesc:"Свяжитесь с командой SHEO для получения информации о продуктах.", emailTitle:"Электронная почта",phoneTitle:"Номер телефона", contactNote:"Вы можете связаться с нами в любое время.", rights:"Все права защищены." },
-      tr:{ menu:"SHEO MENÜ",home:"Ana Sayfa", features:"Özellikler",premium:"Premium", support:"Destek",contact:"İletişim", our:"ÖNE ÇIKAN",features2:"ÖZELLİKLER", performance:"Performans", performanceDesc:"Oyun araçlarını ve performans özelliklerini keşfedin.", esp:"ESP Araçları", espDesc:"Ürün özelliklerini ve uyumluluğunu inceleyin.", security:"Güvenlik", securityDesc:"Ürün güvenliği hakkında bilgi edinin.", premium2:"SHEO",bundles:"PAKETLERİ", bundlesSubtitle:"Her oyun için 3 paket seçeneği ($19.99, $29.99 ve $59.99) mevcuttur!", sheoFor:"SHEO -", pubgTitle:"PUBG", pubgDesc:"Radar, oyuncu ESP, ganimet vurgulama ve akıcı nişan desteği.", fortniteTitle:"Fortnite", fortniteDesc:"Hızlı Fortnite maçları için net görseller, hedef takibi ve akıcı performans.", r6Title:"Rainbow Six Siege", r6Desc:"Operatör ESP, cihaz uyarıları ve geri tepme kontrolü ile Siege desteği.", warzoneTitle:"Warzone", warzoneDesc:"Düşman ESP, mesafe göstergesi ve kararlı FPS sunan Warzone paketi.", tierBasic:"Temel", tierUltimate:"Ultimate", tierElite:"Elite", purchaseBtn:"SATIN AL", featuresBtn:"ÖZELLİKLER", tutorials1:"HİLENİN GÜCÜ",tutorials2:"OYUN İÇİNDE", tut1Title:"Hilemizi Aktif Ettikten Sonraki Gerçek Güç", tut1Desc:"Keskin isabet, hız ve tam kontrolle maçı nasıl domine ettiğimizi görün.", customer:"MÜŞTERİ",support2:"DESTEĞİ", supportDesc:"Yardıma mı ihtiyacınız var? Size yardımcı olmak için buradayız.", openSupportBtn:"Ne sorunuz var?", askQuestionTitle:"Ne sorunuz var?", askQuestionSubtitle:"Sorunuzu veya geri bildiriminizi doğrudan desteğe gönderin.", supportContactInput:"E-posta veya Telefon (İsteğe bağlı)", yourQuestionLabel:"Sorunuz veya Geri Bildiriminiz", questionPlaceholder:"Sorunuzu veya geri bildiriminizi buraya yazın...", sendQuestionBtn:"SORU GÖNDER", supportSentTitle:"Başarıyla Gönderildi!", supportSentMsg:"Teşekkürler! Sorunuz veya geri bildiriminiz destek ekibine ulaştı.", contact2:"İLETİŞİM", contactDesc:"Ürün bilgileri için SHEO ekibiyle iletişime geçin.", emailTitle:"E-posta adresi",phoneTitle:"Telefon numarası", contactNote:"İstediğiniz zaman bizimle iletişime geçebilirsiniz.", rights:"Tüm hakları saklıdır." },
-      it:{ menu:"MENU SHEO",home:"Home", features:"Funzionalità",premium:"Premium", support:"Assistenza",contact:"Contatti", our:"LE NOSTRE",features2:"FUNZIONALITÀ", performance:"Prestazioni", performanceDesc:"Scopri gli strumenti di gioco e le funzionalità delle prestazioni.", esp:"Strumenti ESP", espDesc:"Scopri le funzionalità e la compatibilità del prodotto.", security:"Sicurezza", securityDesc:"Esplora le informazioni sulla sicurezza del prodotto.", premium2:"PACCHETTI",bundles:"SHEO", bundlesSubtitle:"Tre livelli ($19.99, $29.99 e $59.99) disponibili per ogni gioco!", sheoFor:"SHEO per", pubgTitle:"PUBG", pubgDesc:"Supporto battle royale completo con radar, ESP giocatori e mira fluida.", fortniteTitle:"Fortnite", fortniteDesc:"Grafica reattiva, tracciamento bersagli e prestazioni fluide per Fortnite.", r6Title:"Rainbow Six Siege", r6Desc:"ESP operatori, avvisi gadget e controllo rinculo per Rainbow Six Siege.", warzoneTitle:"Warzone", warzoneDesc:"Pacchetto Warzone completo con ESP nemici, distanza e frame stabili.", tierBasic:"Base", tierUltimate:"Ultimate", tierElite:"Elite", purchaseBtn:"ACQUISTA", featuresBtn:"FUNZIONI", tutorials1:"POTENZA HACK",tutorials2:"IN GAME", tut1Title:"Vera Potenza Dopo Aver Attivato Il Nostro Hack", tut1Desc:"Guarda come il nostro hack domina il match con precisione, velocità e controllo totale.", customer:"ASSISTENZA",support2:"CLIENTI", supportDesc:"Hai bisogno di aiuto? Siamo qui per aiutarti.", openSupportBtn:"Che domanda hai?", askQuestionTitle:"Che domanda hai?", askQuestionSubtitle:"Invia la tua domanda o feedback direttamente al supporto.", supportContactInput:"Email o Telefono (Opzionale)", yourQuestionLabel:"La tua domanda o feedback", questionPlaceholder:"Scrivi qui la tua domanda o feedback...", sendQuestionBtn:"INVIA DOMANDA", supportSentTitle:"Inviato con successo!", supportSentMsg:"Grazie! La tua domanda o feedback è stata ricevuta dal supporto.", contact2:"CONTATTA", contactDesc:"Contatta il team SHEO per informazioni sui prodotti.", emailTitle:"Indirizzo e-mail",phoneTitle:"Numero di telefono", contactNote:"Puoi contattarci in qualsiasi momento.", rights:"Tutti i diritti riservati." },
-      pt:{ menu:"MENU SHEO",home:"Início", features:"Recursos",premium:"Premium", support:"Suporte",contact:"Contato", our:"NOSSOS",features2:"RECURSOS", performance:"Desempenho", performanceDesc:"Explore ferramentas de jogos e recursos de desempenho.", esp:"Ferramentas ESP", espDesc:"Confira os recursos e a compatibilidade do produto.", security:"Segurança", securityDesc:"Explore informações sobre a segurança do produto.", premium2:"PACOTES",bundles:"SHEO", bundlesSubtitle:"Três planos ($19.99, $29.99 e $59.99) disponíveis para cada jogo!", sheoFor:"SHEO para", pubgTitle:"PUBG", pubgDesc:"Suporte battle royale completo com radar, ESP de jogadores e mira fluida.", fortniteTitle:"Fortnite", fortniteDesc:"Visuais rápidos, rastreamento de alvos e desempenho fluido no Fortnite.", r6Title:"Rainbow Six Siege", r6Desc:"ESP de operadores, alertas de gadgets e controle de recuo no Siege.", warzoneTitle:"Warzone", warzoneDesc:"Pacote Warzone completo com ESP de inimigos, distância e alta estabilidade.", tierBasic:"Básico", tierUltimate:"Ultimate", tierElite:"Élite", purchaseBtn:"COMPRAR", featuresBtn:"RECURSOS", tutorials1:"PODER DO HACK",tutorials2:"NO JOGO", tut1Title:"Poder Real Após Ativar Nosso Hack", tut1Desc:"Veja como nosso hack domina a partida com precisão, velocidade e controle total.", customer:"SUPORTE",support2:"AO CLIENTE", supportDesc:"Precisa de ajuda? Estamos aqui para ajudar.", openSupportBtn:"Qual é a sua dúvida?", askQuestionTitle:"Qual é a sua dúvida?", askQuestionSubtitle:"Envie sua pergunta ou feedback diretamente para o suporte.", supportContactInput:"E-mail ou Telefone (Opcional)", yourQuestionLabel:"Sua pergunta ou feedback", questionPlaceholder:"Escreva sua pergunta ou feedback aqui...", sendQuestionBtn:"ENVIAR PERGUNTA", supportSentTitle:"Enviado com sucesso!", supportSentMsg:"Obrigado! Sua pergunta ou feedback foi recebida pela equipe.", contact2:"CONTATE", contactDesc:"Entre em contato com a equipe SHEO para obter informações sobre os produtos.", emailTitle:"Endereço de e-mail",phoneTitle:"Número de telefone", contactNote:"Entre em contato conosco a qualquer momento.", rights:"Todos os direitos reservados." },
-      hi:{ menu:"SHEO मेनू",home:"होम", features:"विशेषताएँ",premium:"प्रीमियम", support:"सहायता",contact:"संपर्क", our:"हमारी",features2:"विशेषताएँ", performance:"प्रदर्शन", performanceDesc:"गेमिंग टूल और प्रदर्शन सुविधाओं को देखें।", esp:"ESP टूल", espDesc:"उत्पाद की सुविधाओं और अनुकूलता की जानकारी प्राप्त करें।", security:"सुरक्षा", securityDesc:"उत्पाद की सुरक्षा संबंधी जानकारी देखें।", premium2:"SHEO",bundles:"पैकेज", bundlesSubtitle:"प्रत्येक गेम के लिए तीनों प्लान ($19.99, $29.99 और $59.99) उपलब्ध हैं!", sheoFor:"SHEO -", pubgTitle:"PUBG", pubgDesc:"रडार, प्लेयर ESP, लूट हाइलाइट्स और स्मूथ एमिंग के साथ बैटल रॉयल सपोर्ट।", fortniteTitle:"Fortnite", fortniteDesc:"तेज़ विज़ुअल्स, टारगेट ट्रैकिंग और स्मूथ Fortnite परफॉर्मेंस।", r6Title:"Rainbow Six Siege", r6Desc:"ऑपरेटर ESP, गैजेट अलर्ट और रिकॉइल कंट्रोल के साथ Siege सपोर्ट।", warzoneTitle:"Warzone", warzoneDesc:"एनिमी ESP, दूरी ट्रैकिंग और स्थिर फ़्रेम के साथ Warzone पैकेज।", tierBasic:"बेसिक", tierUltimate:"अल्टीमेट", tierElite:"एलीट", purchaseBtn:"खरीदें", featuresBtn:"विशेषताएँ", tutorials1:"हैक की ताकत",tutorials2:"गेम में", tut1Title:"हमारा हैक चालू करने के बाद असली ताकत", tut1Desc:"देखें कि हमारा हैक सटीकता, तेज़ प्रतिक्रिया और पूरे नियंत्रण के साथ मैच में कैसे हावी होता है।", customer:"ग्राहक",support2:"सहायता", supportDesc:"क्या आपको सहायता चाहिए? हम आपकी मदद के लिए यहाँ हैं।", openSupportBtn:"आपका क्या प्रश्न है?", askQuestionTitle:"आपका क्या प्रश्न है?", askQuestionSubtitle:"अपना प्रश्न या फ़ीडबैक सीधे हमारी सहायता टीम को भेजें।", supportContactInput:"ईमेल या फ़ोन नंबर (वैकल्पिक)", yourQuestionLabel:"आपका प्रश्न या फ़ीडबैक", questionPlaceholder:"यहाँ अपना प्रश्न या फ़ीडबैक लिखें...", sendQuestionBtn:"प्रश्न भेजें", supportSentTitle:"सफलतापूर्वक भेजा गया!", supportSentMsg:"धन्यवाद! आपका प्रश्न या फ़ीडबैक प्राप्त हो गया है।", contact2:"संपर्क करें", contactDesc:"उत्पाद की जानकारी के लिए SHEO टीम से संपर्क करें।", emailTitle:"ईमेल पता",phoneTitle:"फ़ोन नंबर", contactNote:"आप किसी भी समय हमसे संपर्क कर सकते हैं।", rights:"सर्वाधिकार सुरक्षित।" },
-      bn:{ menu:"SHEO মেনু",home:"হোম", features:"বৈশিষ্ট্য",premium:"প্রিমিয়াম", support:"সহায়তা",contact:"যোগাযোগ", our:"আমাদের",features2:"বৈশিষ্ট্য", performance:"পারফরম্যান্স", performanceDesc:"গেমিং টুল এবং পারফরম্যান্সের বৈশিষ্ট্য দেখুন।", esp:"ESP টুল", espDesc:"পণ্যের বৈশিষ্ট্য এবং সামঞ্জস্য সম্পর্কে জানুন।", security:"নিরাপত্তা", securityDesc:"পণ্যের নিরাপত্তা সম্পর্কিত তথ্য দেখুন।", premium2:"SHEO",bundles:"প্যাকেজ", bundlesSubtitle:"প্রতিটি গেমের জন্য ৩টি ধাপ ($19.99, $29.99 ও $59.99) উপলব্ধ!", sheoFor:"SHEO -", pubgTitle:"PUBG", pubgDesc:"রাডার, প্লেয়ার ESP, লুট হাইলাইট ও স্মুথ এমিংসহ ব্যাটল রয়্যাল সাপোর্ট।", fortniteTitle:"Fortnite", fortniteDesc:"দ্রুত ভিজ্যুয়াল, টার্গেট ট্র্যাকিং ও স্মুথ Fortnite পারফরম্যান্স।", r6Title:"Rainbow Six Siege", r6Desc:"অপারেটর ESP, গ্যাজেট অ্যালার্ট ও রিকয়েল কন্ট্রোলসহ Siege সাপোর্ট।", warzoneTitle:"Warzone", warzoneDesc:"এনিমি ESP, দূরত্ব ট্র্যাকিং ও স্থিতিশীল ফ্রেমসহ Warzone প্যাকেজ।", tierBasic:"বেসিক", tierUltimate:"আল্টিমেট", tierElite:"এলিট", purchaseBtn:"কিনুন", featuresBtn:"বৈশিষ্ট্য", tutorials1:"হ্যাকের শক্তি",tutorials2:"গেমে", tut1Title:"আমাদের হ্যাক চালু করার পর আসল শক্তি", tut1Desc:"দেখুন কীভাবে আমাদের হ্যাক নিখুঁত নিশানা, দ্রুত প্রতিক্রিয়া ও সম্পূর্ণ নিয়ন্ত্রণে ম্যাচ নিয়ন্ত্রণ করে।", customer:"গ্রাহক",support2:"সহায়তা", supportDesc:"সাহায্য প্রয়োজন? আমরা আপনাকে সাহায্য করতে প্রস্তুত।", openSupportBtn:"আপনার কী প্রশ্ন আছে?", askQuestionTitle:"আপনার কী প্রশ্ন আছে?", askQuestionSubtitle:"আপনার প্রশ্ন বা মতামত সরাসরি সাপোর্ট টিমে পাঠান।", supportContactInput:"ইমেইল বা ফোন নম্বর (ঐচ্ছিক)", yourQuestionLabel:"আপনার প্রশ্ন বা মতামত", questionPlaceholder:"এখানে আপনার প্রশ্ন বা মতামত লিখুন...", sendQuestionBtn:"প্রশ্ন পাঠান", supportSentTitle:"সফলভাবে পাঠানো হয়েছে!", supportSentMsg:"ধন্যবাদ! আপনার প্রশ্ন বা মতামত সাপোর্ট টিম পেয়েছে।", contact2:"যোগাযোগ করুন", contactDesc:"পণ্যের তথ্যের জন্য SHEO টিমের সাথে যোগাযোগ করুন।", emailTitle:"ইমেইল ঠিকানা",phoneTitle:"ফোন নম্বর", contactNote:"যেকোনো সময় আমাদের সাথে যোগাযোগ করতে পারেন।", rights:"সর্বস্বত্ব সংরক্ষিত।" }
-    };
-
-    let currentBundleKey = 'pubgTitle';
-    let currentTierKey = 'basic';
-    let currentBundlePrice = '$19.99';
-
-    function getFormattedPlanLabel(t) {
-      const gameName = t[currentBundleKey] || currentBundleKey;
-      const tierMap = { basic: "tierBasic", ultimate: "tierUltimate", elite: "tierElite" };
-      const tierLabel = t[tierMap[currentTierKey]] || currentTierKey;
-      return `${gameName} — ${tierLabel}`;
-    }
-
-    function openSupport() {
-      document.getElementById("supportFormContainer").style.display = "block";
-      document.getElementById("supportSuccess").style.display = "none";
-      document.getElementById("supportModal").classList.add("active");
-    }
-
-    function closeSupport() {
-      document.getElementById("supportModal").classList.remove("active");
-    }
-
-    function submitSupport(e) {
-      e.preventDefault();
-      document.getElementById("supportFormContainer").style.display = "none";
-      document.getElementById("supportSuccess").style.display = "block";
-      e.target.reset();
-    }
-
-    function openFeatures(gameKey) {
-      const lang = localStorage.getItem("sheoLanguage") || "en";
-      const t = translations[lang] || translations.en;
-      const titleMap = {
-        pubg: "pubgTitle",
-        fortnite: "fortniteTitle",
-        r6: "r6Title",
-        warzone: "warzoneTitle"
-      };
-      const titleKey = titleMap[gameKey] || "pubgTitle";
-
-      const gameData = bundleFeaturesData[gameKey] || bundleFeaturesData.pubg;
-      const items = gameData[lang] || gameData.en;
-
-      document.getElementById("featuresModalTitle").textContent = `${t[titleKey]} — ${t.featuresBtn}`;
-      const listEl = document.getElementById("featuresModalList");
-      listEl.innerHTML = "";
-      items.forEach(item => {
-        const li = document.createElement("li");
-        li.textContent = "• " + item;
-        listEl.appendChild(li);
-      });
-
-      const buyBtn = document.getElementById("featuresModalBuyBtn");
-      buyBtn.textContent = t.purchaseBtn;
-      buyBtn.onclick = () => {
-        closeFeatures();
-        openPayment(titleKey, "$19.99", "basic");
-      };
-
-      document.getElementById("featuresModal").classList.add("active");
-    }
-
-    function closeFeatures() {
-      document.getElementById("featuresModal").classList.remove("active");
-    }
-
-    function openPayment(bundleKey, price, tierKey = "basic") {
-      currentBundleKey = bundleKey;
-      currentBundlePrice = price;
-      currentTierKey = tierKey;
-      const lang = localStorage.getItem("sheoLanguage") || "en";
-      const t = translations[lang] || translations.en;
-
-      document.getElementById("selectedBundleName").textContent = getFormattedPlanLabel(t);
-      document.getElementById("selectedBundlePrice").textContent = price;
-      document.getElementById("paymentFormContainer").style.display = "block";
-      document.getElementById("paymentSuccess").style.display = "none";
-      document.getElementById("paymentModal").classList.add("active");
-    }
-
-    function closePayment() {
-      document.getElementById("paymentModal").classList.remove("active");
-    }
-
-    function selectMethod(el, type) {
-      document.querySelectorAll(".method-card").forEach(c => c.classList.remove("selected"));
-      el.classList.add("selected");
-
-      const phoneField = document.getElementById("phoneField");
-      const cardFields = document.getElementById("cardFields");
-      const emailField = document.getElementById("emailField");
-      const phoneInput = document.getElementById("payerPhone");
-      const cardInput = document.getElementById("cardNumberInput");
-      const emailInput = document.getElementById("payerEmail");
-
-      phoneField.style.display = "none";
-      cardFields.style.display = "none";
-      emailField.style.display = "none";
-      phoneInput.required = false;
-      cardInput.required = false;
-      emailInput.required = false;
-
-      if (type === "fastpay" || type === "wallet") {
-        phoneField.style.display = "block";
-        phoneInput.required = true;
-      } else if (type === "card") {
-        cardFields.style.display = "block";
-        cardInput.required = true;
-      } else if (type === "crypto") {
-        emailField.style.display = "block";
-        emailInput.required = true;
-      }
-    }
-
-    function submitPayment(e) {
-      e.preventDefault();
-      const lang = localStorage.getItem("sheoLanguage") || "en";
-      const t = translations[lang] || translations.en;
-      const planLabel = getFormattedPlanLabel(t);
-
-      document.getElementById("paySuccessText").textContent =
-        `${t.paySuccessMsg || translations.en.paySuccessMsg} (${planLabel} - ${currentBundlePrice})`;
-      document.getElementById("paymentFormContainer").style.display = "none";
-      document.getElementById("paymentSuccess").style.display = "block";
-    }
-
-    function changeLanguage(lang){
-      const t=translations[lang];
-      if(!t)return;
-      document.documentElement.lang=lang;
-      document.documentElement.dir= (lang==="ku" || lang==="ar") ? "rtl" : "ltr";
-      document.querySelectorAll("[data-i18n]").forEach(el=>{
-        const key=el.getAttribute("data-i18n");
-        if(t[key]) el.textContent=t[key];
-      });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-        const key=el.getAttribute("data-i18n-placeholder");
-        if(t[key]) el.placeholder=t[key];
-      });
-      document.getElementById("selectedBundleName").textContent = getFormattedPlanLabel(t);
-      localStorage.setItem("sheoLanguage",lang);
-    }
-
-    function openMenu(){
-      document.getElementById("sidebar").classList.add("active");
-      document.getElementById("overlay").classList.add("active");
-    }
-
-    function closeMenu(){
-      document.getElementById("sidebar").classList.remove("active");
-      document.getElementById("overlay").classList.remove("active");
-    }
-
-    const savedLanguage=localStorage.getItem("sheoLanguage")||"en";
-    document.getElementById("language").value=savedLanguage;
-    changeLanguage(savedLanguage);
-  </script>
-</body>
-</html>
+        askQuestionSubtitle:"پرسیار یان فیدباکەکەت ڕاستەوخۆ بە ئیمەیڵ یان واتسئاپ بنێرە.",
+        supportContactInput:"
