@@ -1,123 +1,212 @@
 
-<!-- PAYMENT & REGISTRATION SYSTEM -->
+<!-- SHEO DEMO PAYMENT SYSTEM -->
 <section id="payment" class="payment-section">
-  <h2>Complete Your Payment</h2>
-  <p>Create an account first, then choose your payment method.</p>
+  <h2>Secure Payment</h2>
+  <p>Register or login to continue with your payment.</p>
 
-  <div id="registerBox" class="payment-box">
-    <h3>Create Your Account</h3>
-
-    <input type="text" id="customerName" placeholder="Full Name" required>
-    <input type="email" id="customerEmail" placeholder="Email Address" required>
-    <input type="password" id="customerPassword" placeholder="Create Password" required>
-
-    <button onclick="registerCustomer()">Create Account</button>
+  <div class="pay-box" id="registerBox">
+    <h3>Create Account</h3>
+    <input id="regName" placeholder="Full Name">
+    <input id="regEmail" type="email" placeholder="Email Address">
+    <input id="regPass" type="password" placeholder="Password">
+    <button onclick="registerUser()">Create Account</button>
+    <p>Already have an account? <a onclick="showLogin()">Login</a></p>
   </div>
 
-  <div id="paymentBox" class="payment-box" style="display:none;">
-    <h3>Welcome!</h3>
-    <p>You can now choose your payment method.</p>
+  <div class="pay-box" id="loginBox" style="display:none">
+    <h3>Login</h3>
+    <input id="loginEmail" type="email" placeholder="Email">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="loginUser()">Login</button>
+    <p><a onclick="showRegister()">Create an account</a></p>
+  </div>
 
-    <div class="payment-options">
-      <button onclick="selectPayment('AsiaPay')">
-        AsiaPay
-      </button>
+  <div class="pay-box" id="packageBox" style="display:none">
+    <h3>Select Your Package</h3>
+    <select id="packageSelect">
+      <option value="19.99">Basic Premium - $19.99</option>
+      <option value="29.99">Pro Premium - $29.99</option>
+      <option value="59.99">Ultimate Premium - $59.99</option>
+    </select>
+    <button onclick="goToMethods()">Continue</button>
+  </div>
 
-      <button onclick="selectPayment('FastPay')">
-        FastPay
-      </button>
+  <div class="pay-box" id="methodBox" style="display:none">
+    <h3>Select Payment Method</h3>
+    <div class="methods">
+      <button onclick="chooseMethod('AsiaPay')">AsiaPay</button>
+      <button onclick="chooseMethod('FastPay')">FastPay</button>
     </div>
+  </div>
 
-    <p id="paymentMessage"></p>
+  <div class="pay-box" id="checkoutBox" style="display:none">
+    <h3 id="checkoutTitle">Payment</h3>
+    <p id="checkoutPackage"></p>
+    <p id="checkoutMethod"></p>
+    <div class="demo-label">DEMO PAYMENT — NOT REAL</div>
+    <input id="demoCard" placeholder="Demo Transaction ID">
+    <button onclick="completePayment()">Confirm Demo Payment</button>
+  </div>
+
+  <div class="pay-box success-box" id="successBox" style="display:none">
+    <h2>✓ Payment Successful</h2>
+    <p>Your demo payment has been completed successfully.</p>
+    <p id="receipt"></p>
+    <button onclick="location.reload()">Back to Home</button>
   </div>
 </section>
 
 <style>
 .payment-section {
-  background: #080710;
-  color: white;
-  padding: 60px 20px;
-  text-align: center;
+  background:#080710;
+  color:white;
+  padding:60px 20px;
+  text-align:center;
 }
-
 .payment-section h2 {
-  color: #B45CFF;
-  font-size: 30px;
+  color:#B45CFF;
+  font-size:30px;
 }
-
-.payment-box {
-  background: #171222;
-  border: 1px solid #B45CFF;
-  border-radius: 15px;
-  padding: 25px;
-  max-width: 400px;
-  margin: 25px auto;
+.pay-box {
+  max-width:400px;
+  margin:25px auto;
+  padding:25px;
+  background:#171222;
+  border:1px solid #B45CFF;
+  border-radius:16px;
+  box-shadow:0 0 18px #b45cff22;
 }
-
-.payment-box input {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  margin: 12px 0;
-  border-radius: 8px;
-  border: 1px solid #B45CFF;
-  background: #080710;
-  color: white;
+.pay-box h3 {color:#D8A5FF}
+.pay-box input,.pay-box select {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #B45CFF;
+  background:#080710;
+  color:white;
 }
-
-.payment-box button {
-  background: #B45CFF;
-  color: white;
-  border: none;
-  padding: 13px 22px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin: 8px;
-  font-weight: bold;
+.pay-box button {
+  background:#B45CFF;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:13px 22px;
+  margin:8px;
+  cursor:pointer;
+  font-weight:bold;
 }
-
-.payment-box button:hover {
-  background: #8f35d8;
+.pay-box button:hover {background:#8f35d8}
+.pay-box a {color:#D8A5FF;cursor:pointer}
+.methods {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
 }
-
-.payment-options {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+.demo-label {
+  color:#ffcc66;
+  border:1px solid #ffcc66;
+  border-radius:7px;
+  padding:10px;
+  margin:15px 0;
+  font-size:12px;
+  font-weight:bold;
 }
-
-#paymentMessage {
-  color: #D8A5FF;
-  margin-top: 20px;
-}
+.success-box h2 {color:#65e6a3}
 </style>
 
 <script>
-function registerCustomer() {
-  const name = document.getElementById("customerName").value.trim();
-  const email = document.getElementById("customerEmail").value.trim();
-  const password = document.getElementById("customerPassword").value;
+let demoUser = null;
+let selectedMethod = "";
+let selectedPrice = "";
 
-  if (!name || !email || !password) {
-    alert("Please complete all registration fields.");
-    return;
-  }
-
-  if (password.length < 6) {
-    alert("Password must contain at least 6 characters.");
-    return;
-  }
-
-  document.getElementById("registerBox").style.display = "none";
-  document.getElementById("paymentBox").style.display = "block";
+function hideAll() {
+  ["registerBox","loginBox","packageBox","methodBox",
+   "checkoutBox","successBox"].forEach(id => {
+    document.getElementById(id).style.display = "none";
+  });
 }
 
-function selectPayment(method) {
-  document.getElementById("paymentMessage").textContent =
-    "You selected " + method +
-    ". Please complete payment through your " + method +
-    " account.";
+function showRegister() {
+  hideAll();
+  document.getElementById("registerBox").style.display = "block";
+}
+
+function showLogin() {
+  hideAll();
+  document.getElementById("loginBox").style.display = "block";
+}
+
+function registerUser() {
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const pass = document.getElementById("regPass").value;
+
+  if (!name || !email || pass.length < 6) {
+    alert("Please enter your name, valid email and a password of at least 6 characters.");
+    return;
+  }
+
+  demoUser = {name, email, pass};
+  alert("Demo account created successfully!");
+  showPackages();
+}
+
+function loginUser() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const pass = document.getElementById("loginPass").value;
+
+  if (!demoUser || email !== demoUser.email || pass !== demoUser.pass) {
+    alert("Demo account not found. Please register first.");
+    return;
+  }
+  showPackages();
+}
+
+function showPackages() {
+  hideAll();
+  document.getElementById("packageBox").style.display = "block";
+}
+
+function goToMethods() {
+  selectedPrice = document.getElementById("packageSelect").value;
+  hideAll();
+  document.getElementById("methodBox").style.display = "block";
+}
+
+function chooseMethod(method) {
+  selectedMethod = method;
+  hideAll();
+
+  document.getElementById("checkoutTitle").textContent =
+    method + " Demo Checkout";
+
+  document.getElementById("checkoutPackage").textContent =
+    "Selected Package: $" + selectedPrice;
+
+  document.getElementById("checkoutMethod").textContent =
+    "Payment Method: " + method;
+
+  document.getElementById("checkoutBox").style.display = "block";
+}
+
+function completePayment() {
+  const transaction = document.getElementById("demoCard").value.trim();
+
+  if (!transaction) {
+    alert("Enter a demo transaction ID to continue.");
+    return;
+  }
+
+  hideAll();
+  document.getElementById("successBox").style.display = "block";
+
+  document.getElementById("receipt").textContent =
+    "Customer: " + demoUser.name +
+    " | Package: $" + selectedPrice +
+    " | Method: " + selectedMethod +
+    " | Demo ID: " + transaction;
 }
 </script>
