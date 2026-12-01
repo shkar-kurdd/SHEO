@@ -448,7 +448,7 @@
     .confirm-pay-btn{
       width:100%;padding:14px;background:var(--purple);
       color:#100819;font-weight:bold;font-size:15px;
-      border:none;border-radius:8px;cursor:pointer;margin-top:6px;transition:.3s;
+      border:none;border-radius:8px;cursor:pointer;margin-top:6px;transition:.2s;
     }
     .confirm-pay-btn:hover{background:var(--light-purple)}
     .confirm-pay-btn:disabled{opacity:.65;cursor:not-allowed}
@@ -1256,7 +1256,7 @@
         purchaseBtn:"کڕین",
         featuresBtn:"تایبەتمەندی",
         tutorials1:"هێزی هاکەکەمان",tutorials2:"لە ناو یاریدا",
-        tut1Title:"هێزی ڕاستەقینە دوای کاراکردنی هاکەکەمان",
+        tut1Title:"هێزی ڕاستەقەقینە دوای کاراکردنی هاکەکەمان",
         tut1Desc:"ببینە چۆن هاکەکەمان بە وردبینیی بەرز، خێرایی و کۆنترۆڵی تەواو یارییەکە دەبات بەڕێوە.",
         customer:"پشتگیری",support2:"کڕیار",
         supportDesc:"پێویستت بە یارمەتییە؟ ئێمە لێرەین بۆ یارمەتیدانت.",
@@ -1369,50 +1369,34 @@
       document.getElementById("supportModal").classList.remove("active");
     }
 
-    async function submitSupport(e) {
+    function submitSupport(e) {
       e.preventDefault();
       const lang = localStorage.getItem("sheoLanguage") || "en";
-      const t = translations[lang] || translations.en;
-
       const name = document.getElementById("supportName").value.trim();
       const contact = document.getElementById("supportContact").value.trim();
       const message = document.getElementById("supportMessage").value.trim();
-      const btn = document.getElementById("sendSupportBtn");
 
-      btn.disabled = true;
-      btn.textContent = t.sendingBtn || "SENDING...";
+      // Show success immediately (0s wait for user) and dispatch in background
+      document.getElementById("supportFormContainer").style.display = "none";
+      document.getElementById("supportSuccess").style.display = "block";
+      e.target.reset();
 
-      try {
-        const response = await fetch(FORMSUBMIT_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            _subject: `SHEO Question / Feedback from ${name}`,
-            _template: "table",
-            Name: name,
-            Contact: contact || "Not provided",
-            Language: lang,
-            Message: message
-          })
-        });
-
-        const result = await response.json();
-        if (response.ok && (result.success === "true" || result.success === true || result.message)) {
-          document.getElementById("supportFormContainer").style.display = "none";
-          document.getElementById("supportSuccess").style.display = "block";
-          e.target.reset();
-        } else {
-          alert(t.sendErrorMsg || translations.en.sendErrorMsg);
-        }
-      } catch (err) {
-        alert(t.sendErrorMsg || translations.en.sendErrorMsg);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = t.sendQuestionBtn || translations.en.sendQuestionBtn;
-      }
+      fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: `SHEO Question / Feedback from ${name}`,
+          _template: "table",
+          Name: name,
+          Contact: contact || "Not provided",
+          Language: lang,
+          Message: message
+        })
+      }).catch(() => {});
     }
 
     function openFeatures(gameKey) {
