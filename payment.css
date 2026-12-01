@@ -1,1 +1,412 @@
-<script src="payment.js"></script>
+:root {
+  --purple: #B45CFF;
+  --light-purple: #D8A5FF;
+  --bg: #080710;
+  --card: #171222;
+  --white: #ffffff;
+  --muted: #aaa3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #28123e 0%, transparent 45%),
+    var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+  color: white;
+  font-size: 27px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.back-link {
+  color: var(--light-purple);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.payment-container {
+  width: 100%;
+  padding: 45px 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.payment-card {
+  width: 100%;
+  max-width: 470px;
+  background: var(--card);
+  border: 1px solid #ffffff12;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 15px 60px #0008;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--purple), #7925c9);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+h1 {
+  text-align: center;
+  font-size: 27px;
+}
+
+.subtitle,
+.step-description {
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 9px;
+}
+
+.demo-notice {
+  margin: 22px 0;
+  padding: 12px;
+  border: 1px solid #b45cff55;
+  background: #b45cff12;
+  border-radius: 9px;
+  color: var(--light-purple);
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .5px;
+  line-height: 1.6;
+}
+
+.order-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 17px;
+  background: #ffffff08;
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.order-box span,
+.checkout-details span,
+.receipt span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.order-box strong {
+  font-size: 15px;
+}
+
+.price {
+  color: var(--light-purple);
+  font-size: 23px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.step h2 {
+  font-size: 20px;
+  text-align: center;
+}
+
+.step label {
+  display: block;
+  margin: 17px 0 8px;
+  color: #e8dff2;
+  font-size: 13px;
+}
+
+.step input {
+  width: 100%;
+  padding: 14px;
+  background: #0d0a15;
+  border: 1px solid #ffffff20;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.step input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 2px #b45cff20;
+}
+
+.main-button,
+.home-button {
+  width: 100%;
+  display: block;
+  padding: 14px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #963de5, var(--purple));
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.main-button:hover,
+.home-button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.switch-text {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.text-button {
+  background: none;
+  border: none;
+  color: var(--light-purple);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.method-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 15px;
+  padding: 15px;
+  background: #0d0a15;
+  border: 1px solid #ffffff18;
+  border-radius: 11px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.method-button:hover {
+  border-color: var(--purple);
+  background: #b45cff12;
+}
+
+.method-logo {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #b45cff;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.method-logo.fast {
+  background: #276de8;
+}
+
+.method-button strong,
+.method-button small {
+  display: block;
+}
+
+.method-button small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.method-arrow {
+  margin-left: auto;
+  color: var(--light-purple);
+  font-size: 25px;
+}
+
+.selected-user {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.checkout-details,
+.receipt {
+  margin-top: 22px;
+  padding: 17px;
+  background: #0d0a15;
+  border: 1px solid #ffffff12;
+  border-radius: 11px;
+}
+
+.checkout-details div,
+.receipt div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ffffff10;
+}
+
+.checkout-details div:last-child,
+.receipt div:last-child {
+  border-bottom: none;
+}
+
+.checkout-details strong,
+.receipt strong {
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.cancel-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid #ffffff20;
+  border-radius: 9px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #21b87520;
+  border: 2px solid #21b875;
+  color: #36e69a;
+  font-size: 40px;
+}
+
+#successStep h2 {
+  color: #42e6a0;
+}
+
+.receipt h3 {
+  text-align: center;
+  color: var(--light-purple);
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.success-status {
+  color: #42e6a0;
+}
+
+.home-button {
+  background: #ffffff12;
+  border: 1px solid #ffffff20;
+}
+
+.message {
+  margin-top: 15px;
+  text-align: center;
+  color: #ff7777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #777080;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .payment-card {
+    padding: 22px 18px;
+  }
+
+  .header {
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .header,
+  footer,
+  .brand-icon,
+  .subtitle,
+  .demo-notice,
+  #printReceipt,
+  .home-button {
+    display: none !important;
+  }
+
+  .payment-container {
+    padding: 0;
+  }
+
+  .payment-card {
+    max-width: 100%;
+    background: white;
+    color: black;
+    border: none;
+    box-shadow: none;
+  }
+
+  .receipt {
+    background: white;
+    border: 1px solid #ccc;
+  }
+
+  .receipt span {
+    color: #555;
+  }
+}
