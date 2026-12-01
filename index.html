@@ -130,6 +130,58 @@
     }
     .buy-btn:hover{background:var(--light-purple)}
 
+    /* TUTORIALS */
+    .tutorials-section{
+      background:#0B0812;
+      border-top:1px solid #B45CFF35;
+    }
+    .tutorials-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:22px;
+      max-width:780px;
+      margin:auto;
+    }
+    .tutorial-card{
+      background:var(--card);
+      border:1px solid #B45CFF50;
+      border-radius:14px;
+      padding:18px;
+      transition:.3s;
+    }
+    .tutorial-card:hover{
+      border-color:var(--purple);
+      transform:translateY(-4px);
+      box-shadow:0 0 20px #B45CFF25;
+    }
+    .video-box{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/9;
+      border-radius:10px;
+      overflow:hidden;
+      background:#05040A;
+      border:1px solid #B45CFF30;
+      margin-bottom:14px;
+    }
+    .video-box video{
+      width:100%;
+      height:100%;
+      border:none;
+      display:block;
+      background:#000;
+    }
+    .tutorial-card h3{
+      color:var(--light-purple);
+      font-size:18px;
+      margin-bottom:8px;
+    }
+    .tutorial-card p{
+      color:#aaa;
+      font-size:14px;
+      line-height:1.6;
+    }
+
     /* PAYMENT MODAL */
     .payment-modal{
       position:fixed;inset:0;background:rgba(5,4,10,0.88);
@@ -342,6 +394,7 @@
     <a href="#home" onclick="closeMenu()" data-i18n="home">Home</a>
     <a href="#features" onclick="closeMenu()" data-i18n="features">Features</a>
     <a href="#premium" onclick="closeMenu()" data-i18n="premium">Premium</a>
+    <a href="#tutorials" onclick="closeMenu()" data-i18n="tutorials2">Tutorials</a>
     <a href="#support" onclick="closeMenu()" data-i18n="support">Support</a>
     <a href="#contact" onclick="closeMenu()" data-i18n="contact">Contact</a>
   </aside>
@@ -388,6 +441,24 @@
         <p data-i18n="eliteDesc">Advanced gaming package and extended access.</p>
         <div class="price" onclick="openPayment('elite', '$59.99')">$59.99</div>
         <button class="buy-btn" onclick="openPayment('elite', '$59.99')" data-i18n="getPremium">GET PREMIUM</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORIAL VIDEO SECTION -->
+  <section class="tutorials-section" id="tutorials">
+    <h2 class="section-title"><span data-i18n="tutorials1">TUTORIAL</span> <span data-i18n="tutorials2">VIDEO</span></h2>
+
+    <div class="tutorials-grid">
+      <div class="tutorial-card">
+        <div class="video-box">
+          <video controls preload="metadata" playsinline>
+            <source src="I Tried The CRAZIEST Warzone Cheats EVER – Here_s What Happened_(480P).mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <h3 data-i18n="tut1Title">I Tried The CRAZIEST Warzone Cheats EVER</h3>
+        <p data-i18n="tut1Desc">Watch the full showcase and gameplay breakdown.</p>
       </div>
     </div>
   </section>
@@ -521,7 +592,11 @@
         basic:"Basic Bundle",basicDesc:"Basic gaming package and product access.",
         ultimate:"Ultimate Bundle",ultimateDesc:"Premium gaming package and extended access.",
         elite:"Elite Bundle",eliteDesc:"Advanced gaming package and extended access.",
-        getPremium:"GET PREMIUM",customer:"CUSTOMER",support2:"SUPPORT",
+        getPremium:"GET PREMIUM",
+        tutorials1:"TUTORIAL",tutorials2:"VIDEO",
+        tut1Title:"I Tried The CRAZIEST Warzone Cheats EVER",
+        tut1Desc:"Watch the full showcase and gameplay breakdown.",
+        customer:"CUSTOMER",support2:"SUPPORT",
         supportDesc:"Need assistance? We are here to help.",
         contact2:"CONTACT", contactDesc:"Contact the SHEO team for product information.",
         emailTitle:"Email Address",phoneTitle:"Phone Number",
@@ -543,7 +618,11 @@
         basic:"پاکێجی بنەڕەتی", basicDesc:"پاکێجی بنەڕەتی گەیمینگ و دەستگەیشتن بە بەرهەم.",
         ultimate:"پاکێجی تەواو", ultimateDesc:"پاکێجی پڕیمیۆم و دەستگەیشتنی فراوانتر.",
         elite:"پاکێجی تایبەت", eliteDesc:"پاکێجی پێشکەوتووی گەیمینگ و دەستگەیشتنی زیاتر.",
-        getPremium:"بەدەستهێنانی پڕیمیۆم", customer:"پشتگیری",support2:"کڕیار",
+        getPremium:"بەدەستهێنانی پڕیمیۆم",
+        tutorials1:"ڤیدیۆی",tutorials2:"فێرکاری",
+        tut1Title:"تاقیکردنەوەی ئامرازەکانی Warzone",
+        tut1Desc:"بینینی دیمەنی یاریکردن و شیکردنەوەی تایبەتمەندییەکان.",
+        customer:"پشتگیری",support2:"کڕیار",
         supportDesc:"پێویستت بە یارمەتییە؟ ئێمە لێرەین بۆ یارمەتیدانت.",
         contact2:"پەیوەندی بە", contactDesc:"بۆ زانیاری زیاتر پەیوەندی بە تیمی SHEO بکە.",
         emailTitle:"ناونیشانی ئیمەیڵ", phoneTitle:"ژمارەی تەلەفۆن",
@@ -565,7 +644,11 @@
         basic:"الباقة الأساسية", basicDesc:"باقة ألعاب أساسية مع إمكانية الوصول إلى المنتج.",
         ultimate:"الباقة المتكاملة", ultimateDesc:"باقة ألعاب بريميوم مع إمكانية وصول موسعة.",
         elite:"الباقة المميزة", eliteDesc:"باقة ألعاب متقدمة مع إمكانية وصول إضافية.",
-        getPremium:"احصل على بريميوم", customer:"خدمة",support2:"العملاء",
+        getPremium:"احصل على بريميوم",
+        tutorials1:"فيديو",tutorials2:"شرح",
+        tut1Title:"استعراض وتجربة أدوات Warzone",
+        tut1Desc:"شاهد العرض الكامل وتفاصيل أسلوب اللعب.",
+        customer:"خدمة",support2:"العملاء",
         supportDesc:"هل تحتاج إلى مساعدة؟ نحن هنا لمساعدتك.",
         contact2:"تواصل مع", contactDesc:"تواصل مع فريق SHEO للحصول على معلومات حول المنتجات.",
         emailTitle:"البريد الإلكتروني", phoneTitle:"رقم الهاتف",
@@ -587,7 +670,7 @@
       tr:{ menu:"SHEO MENÜ",home:"Ana Sayfa", features:"Özellikler",premium:"Premium", support:"Destek",contact:"İletişim", our:"ÖNE ÇIKAN",features2:"ÖZELLİKLER", performance:"Performans", performanceDesc:"Oyun araçlarını ve performans özelliklerini keşfedin.", esp:"ESP Araçları", espDesc:"Ürün özelliklerini ve uyumluluğunu inceleyin.", security:"Güvenlik", securityDesc:"Ürün güvenliği hakkında bilgi edinin.", premium2:"PREMIUM",bundles:"PAKETLER", basic:"Temel Paket", basicDesc:"Temel oyun paketi ve ürün erişimi.", ultimate:"Ultimate Paket", ultimateDesc:"Genişletilmiş erişime sahip premium oyun paketi.", elite:"Elite Paket", eliteDesc:"Ek erişim sunan gelişmiş oyun paketi.", getPremium:"PREMIUM AL", customer:"MÜŞTERİ",support2:"DESTEĞİ", supportDesc:"Yardıma mı ihtiyacınız var? Size yardımcı olmak için buradayız.", contact2:"İLETİŞİM", contactDesc:"Ürün bilgileri için SHEO ekibiyle iletişime geçin.", emailTitle:"E-posta adresi",phoneTitle:"Telefon numarası", contactNote:"İstediğiniz zaman bizimle iletişime geçebilirsiniz.", rights:"Tüm hakları saklıdır." },
       it:{ menu:"MENU SHEO",home:"Home", features:"Funzionalità",premium:"Premium", support:"Assistenza",contact:"Contatti", our:"LE NOSTRE",features2:"FUNZIONALITÀ", performance:"Prestazioni", performanceDesc:"Scopri gli strumenti di gioco e le funzionalità delle prestazioni.", esp:"Strumenti ESP", espDesc:"Scopri le funzionalità e la compatibilità del prodotto.", security:"Sicurezza", securityDesc:"Esplora le informazioni sulla sicurezza del prodotto.", premium2:"PACCHETTI",bundles:"PREMIUM", basic:"Pacchetto base", basicDesc:"Pacchetto gaming base e accesso al prodotto.", ultimate:"Pacchetto Ultimate", ultimateDesc:"Pacchetto gaming premium con accesso esteso.", elite:"Pacchetto Elite", eliteDesc:"Pacchetto gaming avanzato con accesso aggiuntivo.", getPremium:"OTTIENI PREMIUM", customer:"ASSISTENZA",support2:"CLIENTI", supportDesc:"Hai bisogno di aiuto? Siamo qui per aiutarti.", contact2:"CONTATTA", contactDesc:"Contatta il team SHEO per informazioni sui prodotti.", emailTitle:"Indirizzo e-mail",phoneTitle:"Numero di telefono", contactNote:"Puoi contattarci in qualsiasi momento.", rights:"Tutti i diritti riservati." },
       pt:{ menu:"MENU SHEO",home:"Início", features:"Recursos",premium:"Premium", support:"Suporte",contact:"Contato", our:"NOSSOS",features2:"RECURSOS", performance:"Desempenho", performanceDesc:"Explore ferramentas de jogos e recursos de desempenho.", esp:"Ferramentas ESP", espDesc:"Confira os recursos e a compatibilidade do produto.", security:"Segurança", securityDesc:"Explore informações sobre a segurança do produto.", premium2:"PACOTES",bundles:"PREMIUM", basic:"Pacote básico", basicDesc:"Pacote básico de jogos e acesso ao produto.", ultimate:"Pacote Ultimate", ultimateDesc:"Pacote premium de jogos com acesso ampliado.", elite:"Pacote Elite", eliteDesc:"Pacote avançado de jogos com acesso adicional.", getPremium:"OBTER PREMIUM", customer:"SUPORTE",support2:"AO CLIENTE", supportDesc:"Precisa de ajuda? Estamos aqui para ajudar.", contact2:"CONTATE", contactDesc:"Entre em contato com a equipe SHEO para obter informações sobre os produtos.", emailTitle:"Endereço de e-mail",phoneTitle:"Número de telefone", contactNote:"Entre em contato conosco a qualquer momento.", rights:"Todos os direitos reservados." },
-      hi:{ menu:"SHEO मेनू",home:"होम", features:"विशेषताएँ",premium:"प्रीमियम", support:"सहायता",contact:"संपर्क", our:"हमारी",features2:"विशेषताएँ", performance:"प्रदर्शन", performanceDesc:"गेमिंग टूल और प्रदर्शन सुविधाओं को देखें।", esp:"ESP टूल", espDesc:"उत्पाद की सुविधाओं और अनुकूलता की जानकारी प्राप्त करें।", security:"सुरक्षा", securityDesc:"उत्पाद की सुरक्षा संबंधी जानकारी देखें।", premium2:"प्रीमियम",bundles:"पैकेज", basic:"बेसिक पैकेज", basicDesc:"बेसिक गेमिंग पैकेज और उत्पाद तक पहुँच।", ultimate:"अल्टीमेट पैकेज", ultimateDesc:"अधिक पहुँच वाला प्रीमियम गेमिंग पैकेज।", elite:"एलीट पैकेज", eliteDesc:"अतिरिक्त पहुँच वाला उन्नत गेमिंग पैकेज।", getPremium:"प्रीमियम प्राप्त करें", customer:"ग्राहक",support2:"सहायता", supportDesc:"क्या आपको सहायता चाहिए? हम आपकी मदद के लिए यहाँ हैं।", contact2:"संपर्क करें", contactDesc:"उत्पाद की जानकारी के लिए SHEO टीम से संपर्क करें।", emailTitle:"ईमेल पता",phoneTitle:"फ़ोन नंबर", contactNote:"आप किसी भी समय हमसे संपर्क कर सकते हैं।", rights:"सर्वाधिकार सुरक्षित।" },
+      hi:{ menu:"SHEO मेनू",home:"होम", features:"विशेषताएँ",premium:"प्रीमियम", support:"सहायता",contact:"संपर्क", our:"हमारी",features2:"विशेषताएँ", performance:"प्रदर्शन", performanceDesc:"गेमिंग टूल और प्रदर्शन सुविधाओं को देखें।", esp:"ESP टूल", espDesc:"उत्पाद की सुविधाओं और अनुकूलता की जानकारी प्राप्त करें।", security:"सुरक्षा", securityDesc:"उत्पाद की सुरक्षा संबंधी जानकारी देखें।", premium2:"प्रीमियम",bundles:"पैकेज", basic:"बेसिक पैकेज", basicDesc:"बेसिक गेमिंग पैकेज और उत्पाद तक पहुँच।", ultimate:"अल्टीমেট पैकेज", ultimateDesc:"अधिक पहुँच वाला प्रीमियम गेमिंग पैकेज।", elite:"एलीट पैकेज", eliteDesc:"अतिरिक्त पहुँच वाला उन्नत गेमिंग पैकेज।", getPremium:"प्रीमियम प्राप्त करें", customer:"ग्राहक",support2:"सहायता", supportDesc:"क्या आपको सहायता चाहिए? हम आपकी मदद के लिए यहाँ हैं।", contact2:"संपर्क करें", contactDesc:"उत्पाद की जानकारी के लिए SHEO टीम से संपर्क करें।", emailTitle:"ईमेल पता",phoneTitle:"फ़ोन नंबर", contactNote:"आप किसी भी समय हमसे संपर्क कर सकते हैं।", rights:"सर्वाधिकार सुरक्षित।" },
       bn:{ menu:"SHEO মেনু",home:"হোম", features:"বৈশিষ্ট্য",premium:"প্রিমিয়াম", support:"সহায়তা",contact:"যোগাযোগ", our:"আমাদের",features2:"বৈশিষ্ট্য", performance:"পারফরম্যান্স", performanceDesc:"গেমিং টুল এবং পারফরম্যান্সের বৈশিষ্ট্য দেখুন।", esp:"ESP টুল", espDesc:"পণ্যের বৈশিষ্ট্য এবং সামঞ্জস্য সম্পর্কে জানুন।", security:"নিরাপত্তা", securityDesc:"পণ্যের নিরাপত্তা সম্পর্কিত তথ্য দেখুন।", premium2:"প্রিমিয়াম",bundles:"প্যাকেজ", basic:"বেসিক প্যাকেজ", basicDesc:"বেসিক গেমিং প্যাকেজ এবং পণ্যে প্রবেশাধিকার।", ultimate:"আল্টিমেট প্যাকেজ", ultimateDesc:"বর্ধিত প্রবেশাধিকারসহ প্রিমিয়াম গেমিং প্যাকেজ।", elite:"এলিট প্যাকেজ", eliteDesc:"অতিরিক্ত প্রবেশাধিকারসহ উন্নত গেমিং প্যাকেজ।", getPremium:"প্রিমিয়াম নিন", customer:"গ্রাহক",support2:"সহায়তা", supportDesc:"সাহায্য প্রয়োজন? আমরা আপনাকে সাহায্য করতে প্রস্তুত।", contact2:"যোগাযোগ করুন", contactDesc:"পণ্যের তথ্যের জন্য SHEO টিমের সাথে যোগাযোগ করুন।", emailTitle:"ইমেইল ঠিকানা",phoneTitle:"ফোন নম্বর", contactNote:"যেকোনো সময় আমাদের সাথে যোগাযোগ করতে পারেন।", rights:"সর্বস্বত্ব সংরক্ষিত।" }
     };
 
