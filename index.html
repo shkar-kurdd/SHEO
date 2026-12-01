@@ -380,13 +380,26 @@ section {
   font-family: inherit;
 }
 
+/* Checkout opens as a separate full-screen layer, not as a section below bundles. */
 #checkout {
   display: none;
-  min-height: 70vh;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow-y: auto;
+  padding: 28px 5%;
   background: radial-gradient(circle at top, #24143a 0%, #0b0812 55%, #080710 100%);
 }
-#checkout.active { display: block; }
-.checkout-wrap { max-width: 980px; margin: auto; }
+#checkout.active {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+body.checkout-open { overflow: hidden; }
+.checkout-wrap { width: 100%; max-width: 980px; margin: auto; }
 .checkout-top { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:28px; }
 .checkout-back { background:transparent; border:1px solid #68418a; color:#e7d4ff; border-radius:8px; padding:10px 14px; cursor:pointer; }
 .checkout-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
@@ -682,15 +695,19 @@ function openCheckout(name, price) {
   document.getElementById("checkoutPrice").textContent = "$" + price.toFixed(2);
   document.getElementById("checkoutAlert").classList.remove("show");
   document.getElementById("checkout").classList.add("active");
-  document.getElementById("premium").style.display = "none";
-  document.getElementById("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.body.classList.add("checkout-open");
+  // Always start at the top of the checkout screen; it overlays the store.
+  document.getElementById("checkout").scrollTop = 0;
 }
 
 function backToBundles() {
   document.getElementById("checkout").classList.remove("active");
-  document.getElementById("premium").style.display = "block";
-  document.getElementById("premium").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.body.classList.remove("checkout-open");
 }
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") backToBundles();
+});
 
 function submitCheckout() {
   const name = document.getElementById("customerName").value.trim();
