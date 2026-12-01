@@ -97,6 +97,7 @@ html[dir="rtl"] .close-btn{float:left}
 /* SECTIONS */
 section{padding:65px 6%}
 .section-title{text-align:center;font-size:32px;margin-bottom:35px}
+
 .section-title span{color:var(--purple)}
 
 .features{
@@ -133,6 +134,83 @@ section{padding:65px 6%}
 .support{text-align:center;background:#110C1B}
 .support p{color:#aaa;margin-top:15px;line-height:1.8}
 
+/* CONTACT INFORMATION */
+.contact-section{
+  background:#0D0A15;
+  border-top:1px solid #B45CFF40;
+  text-align:center;
+}
+.contact-section .section-title{margin-bottom:15px}
+.contact-intro{
+  color:#aaa;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+.contact-details{
+  display:flex;
+  justify-content:center;
+  align-items:stretch;
+  flex-wrap:wrap;
+  gap:20px;
+  max-width:850px;
+  margin:0 auto;
+}
+.contact-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  text-align:left;
+  background:#171222;
+  border:1px solid #B45CFF50;
+  border-radius:13px;
+  padding:22px;
+  flex:1 1 300px;
+  min-width:0;
+  transition:.3s;
+}
+.contact-card:hover{
+  border-color:var(--purple);
+  transform:translateY(-5px);
+  box-shadow:0 0 20px #B45CFF30;
+}
+.contact-icon{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:#B45CFF18;
+  color:var(--light-purple);
+  font-size:24px;
+}
+.contact-card h3{
+  color:var(--light-purple);
+  font-size:15px;
+  margin-bottom:9px;
+}
+.contact-card a{
+  color:#ddd;
+  font-size:13px;
+  overflow-wrap:anywhere;
+  transition:.2s;
+}
+.contact-card a:hover{color:var(--purple)}
+.contact-note{
+  color:#777;
+  font-size:12px;
+  margin-top:28px;
+}
+
+/* RTL CONTACT */
+html[dir="rtl"] .contact-card{
+  text-align:right;
+}
+html[dir="rtl"] .contact-details{
+  direction:rtl;
+}
+
 footer{
   text-align:center;padding:25px;background:#05040A;
   border-top:1px solid var(--purple);color:#aaa;line-height:1.8;
@@ -146,6 +224,7 @@ footer span{color:var(--purple)}
   .brand{font-size:16px}
   .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
   .header-actions{gap:7px}
+  .contact-card{flex-basis:100%}
 }
 </style>
 </head>
@@ -264,12 +343,41 @@ footer span{color:var(--purple)}
   <p data-i18n="supportDesc">Need assistance? We are here to help.</p>
 </section>
 
-<section class="support" id="contact">
+<section class="contact-section" id="contact">
   <h2 class="section-title">
     <span data-i18n="contact2">CONTACT</span>
     <span>SHEO</span>
   </h2>
-  <p data-i18n="contactDesc">Contact the SHEO team for product information.</p>
+
+  <p class="contact-intro" data-i18n="contactDesc">
+    Contact the SHEO team for product information.
+  </p>
+
+  <div class="contact-details">
+
+    <div class="contact-card">
+      <div class="contact-icon">✉</div>
+      <div>
+        <h3 data-i18n="emailTitle">Email Address</h3>
+        <a href="mailto:shkar.255193@stu.univsul.edu.iq">
+          shkar.255193@stu.univsul.edu.iq
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">☎</div>
+      <div>
+        <h3 data-i18n="phoneTitle">Phone Number</h3>
+        <a href="tel:+9647749109330">07749109330</a>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="contact-note" data-i18n="contactNote">
+    Feel free to contact us anytime.
+  </p>
 </section>
 
 </main>
@@ -298,6 +406,8 @@ getPremium:"GET PREMIUM",customer:"CUSTOMER",support2:"SUPPORT",
 supportDesc:"Need assistance? We are here to help.",
 contact2:"CONTACT",
 contactDesc:"Contact the SHEO team for product information.",
+emailTitle:"Email Address",phoneTitle:"Phone Number",
+contactNote:"Feel free to contact us anytime.",
 rights:"All Rights Reserved."
 },
 
@@ -324,6 +434,9 @@ customer:"پشتگیری",support2:"کڕیار",
 supportDesc:"پێویستت بە یارمەتییە؟ ئێمە لێرەین بۆ یارمەتیدانت.",
 contact2:"پەیوەندی بە",
 contactDesc:"بۆ زانیاری زیاتر پەیوەندی بە تیمی SHEO بکە.",
+emailTitle:"ناونیشانی ئیمەیڵ",
+phoneTitle:"ژمارەی تەلەفۆن",
+contactNote:"هەر کاتێک بتەوێت دەتوانیت پەیوەندیمان پێوە بکەیت.",
 rights:"هەموو مافەکان پارێزراون."
 },
 
@@ -348,6 +461,9 @@ customer:"خدمة",support2:"العملاء",
 supportDesc:"هل تحتاج إلى مساعدة؟ نحن هنا لمساعدتك.",
 contact2:"تواصل مع",
 contactDesc:"تواصل مع فريق SHEO للحصول على معلومات حول المنتجات.",
+emailTitle:"البريد الإلكتروني",
+phoneTitle:"رقم الهاتف",
+contactNote:"يمكنك التواصل معنا في أي وقت.",
 rights:"جميع الحقوق محفوظة."
 },
 
@@ -373,6 +489,8 @@ customer:"ATENCIÓN",support2:"AL CLIENTE",
 supportDesc:"¿Necesitas ayuda? Estamos aquí para ayudarte.",
 contact2:"CONTACTAR CON",
 contactDesc:"Contacta con el equipo SHEO para obtener información sobre los productos.",
+emailTitle:"Correo electrónico",phoneTitle:"Número de teléfono",
+contactNote:"Puedes contactarnos en cualquier momento.",
 rights:"Todos los derechos reservados."
 },
 
@@ -398,6 +516,8 @@ customer:"SERVICE",support2:"CLIENT",
 supportDesc:"Besoin d'aide ? Nous sommes là pour vous aider.",
 contact2:"CONTACTER",
 contactDesc:"Contactez l'équipe SHEO pour obtenir des informations sur les produits.",
+emailTitle:"Adresse e-mail",phoneTitle:"Numéro de téléphone",
+contactNote:"N'hésitez pas à nous contacter à tout moment.",
 rights:"Tous droits réservés."
 },
 
@@ -423,6 +543,8 @@ customer:"KUNDEN",support2:"SUPPORT",
 supportDesc:"Brauchst du Hilfe? Wir sind für dich da.",
 contact2:"KONTAKTIERE",
 contactDesc:"Kontaktiere das SHEO-Team für Produktinformationen.",
+emailTitle:"E-Mail-Adresse",phoneTitle:"Telefonnummer",
+contactNote:"Du kannst uns jederzeit kontaktieren.",
 rights:"Alle Rechte vorbehalten."
 },
 
@@ -448,6 +570,8 @@ customer:"客户",support2:"支持",
 supportDesc:"需要帮助吗？我们随时为您提供帮助。",
 contact2:"联系",
 contactDesc:"联系 SHEO 团队获取产品信息。",
+emailTitle:"电子邮箱",phoneTitle:"电话号码",
+contactNote:"欢迎随时联系我们。",
 rights:"版权所有。"
 },
 
@@ -473,6 +597,8 @@ customer:"カスタマー",support2:"サポート",
 supportDesc:"お困りですか？私たちがお手伝いします。",
 contact2:"お問い合わせ",
 contactDesc:"製品情報についてはSHEOチームにお問い合わせください。",
+emailTitle:"メールアドレス",phoneTitle:"電話番号",
+contactNote:"いつでもお気軽にお問い合わせください。",
 rights:"全著作権所有。"
 },
 
@@ -499,6 +625,8 @@ customer:"고객",support2:"지원",
 supportDesc:"도움이 필요하신가요? 저희가 도와드리겠습니다.",
 contact2:"문의하기",
 contactDesc:"제품 정보는 SHEO 팀에 문의하세요.",
+emailTitle:"이메일 주소",phoneTitle:"전화번호",
+contactNote:"언제든지 편하게 연락해 주세요.",
 rights:"모든 권리 보유."
 },
 
@@ -525,6 +653,8 @@ customer:"КЛИЕНТСКАЯ",support2:"ПОДДЕРЖКА",
 supportDesc:"Нужна помощь? Мы готовы помочь.",
 contact2:"СВЯЗАТЬСЯ С",
 contactDesc:"Свяжитесь с командой SHEO для получения информации о продуктах.",
+emailTitle:"Электронная почта",phoneTitle:"Номер телефона",
+contactNote:"Вы можете связаться с нами в любое время.",
 rights:"Все права защищены."
 },
 
@@ -551,6 +681,8 @@ customer:"MÜŞTERİ",support2:"DESTEĞİ",
 supportDesc:"Yardıma mı ihtiyacınız var? Size yardımcı olmak için buradayız.",
 contact2:"İLETİŞİM",
 contactDesc:"Ürün bilgileri için SHEO ekibiyle iletişime geçin.",
+emailTitle:"E-posta adresi",phoneTitle:"Telefon numarası",
+contactNote:"İstediğiniz zaman bizimle iletişime geçebilirsiniz.",
 rights:"Tüm hakları saklıdır."
 },
 
@@ -577,6 +709,8 @@ customer:"ASSISTENZA",support2:"CLIENTI",
 supportDesc:"Hai bisogno di aiuto? Siamo qui per aiutarti.",
 contact2:"CONTATTA",
 contactDesc:"Contatta il team SHEO per informazioni sui prodotti.",
+emailTitle:"Indirizzo e-mail",phoneTitle:"Numero di telefono",
+contactNote:"Puoi contattarci in qualsiasi momento.",
 rights:"Tutti i diritti riservati."
 },
 
@@ -603,6 +737,8 @@ customer:"SUPORTE",support2:"AO CLIENTE",
 supportDesc:"Precisa de ajuda? Estamos aqui para ajudar.",
 contact2:"CONTATE",
 contactDesc:"Entre em contato com a equipe SHEO para obter informações sobre os produtos.",
+emailTitle:"Endereço de e-mail",phoneTitle:"Número de telefone",
+contactNote:"Entre em contato conosco a qualquer momento.",
 rights:"Todos os direitos reservados."
 },
 
@@ -629,6 +765,8 @@ customer:"ग्राहक",support2:"सहायता",
 supportDesc:"क्या आपको सहायता चाहिए? हम आपकी मदद के लिए यहाँ हैं।",
 contact2:"संपर्क करें",
 contactDesc:"उत्पाद की जानकारी के लिए SHEO टीम से संपर्क करें।",
+emailTitle:"ईमेल पता",phoneTitle:"फ़ोन नंबर",
+contactNote:"आप किसी भी समय हमसे संपर्क कर सकते हैं।",
 rights:"सर्वाधिकार सुरक्षित।"
 },
 
@@ -655,6 +793,8 @@ customer:"গ্রাহক",support2:"সহায়তা",
 supportDesc:"সাহায্য প্রয়োজন? আমরা আপনাকে সাহায্য করতে প্রস্তুত।",
 contact2:"যোগাযোগ করুন",
 contactDesc:"পণ্যের তথ্যের জন্য SHEO টিমের সাথে যোগাযোগ করুন।",
+emailTitle:"ইমেইল ঠিকানা",phoneTitle:"ফোন নম্বর",
+contactNote:"যেকোনো সময় আমাদের সাথে যোগাযোগ করতে পারেন।",
 rights:"সর্বস্বত্ব সংরক্ষিত।"
 }
 
