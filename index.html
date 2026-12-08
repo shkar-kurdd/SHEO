@@ -84,6 +84,68 @@
     html[dir="rtl"] .sidebar.active{transform:translateX(0)}
     html[dir="rtl"] .close-btn{float:left}
 
+    /* TOP LOOP SHOWCASE DIRECTLY BELOW LOGO / HEADER */
+    .top-showcase{
+      padding:22px 5% 8px;
+      background:linear-gradient(180deg, #100B1C 0%, var(--bg) 100%);
+      border-bottom:1px solid rgba(180,92,255,0.25);
+    }
+    .showcase-stage{
+      position:relative;
+      max-width:920px;
+      margin:0 auto;
+      aspect-ratio:16/9;
+      border-radius:16px;
+      overflow:hidden;
+      background:#0D0A15;
+      border:1px solid rgba(180,92,255,0.55);
+      box-shadow:0 12px 32px rgba(180,92,255,0.18);
+    }
+    .showcase-slide{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      background:#0D0A15;
+      opacity:0;
+      transform:translateX(36px) scale(0.98);
+      transition:opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events:none;
+    }
+    .showcase-slide.active{
+      opacity:1;
+      transform:translateX(0) scale(1);
+      z-index:2;
+    }
+    .showcase-slide.prev{
+      opacity:0;
+      transform:translateX(-36px) scale(0.98);
+      z-index:1;
+    }
+    .showcase-dots{
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      margin-top:12px;
+      margin-bottom:8px;
+    }
+    .showcase-dot{
+      width:9px;
+      height:9px;
+      border-radius:999px;
+      background:rgba(216,165,255,0.28);
+      border:none;
+      cursor:pointer;
+      transition:all 0.25s ease;
+      padding:0;
+    }
+    .showcase-dot.active{
+      width:24px;
+      background:var(--purple);
+      box-shadow:0 0 10px var(--purple);
+    }
+
     /* HERO WITH SCROLL FADE & PARALLAX */
     .hero-banner{
       position:relative;width:100%;aspect-ratio:3/2;
@@ -652,6 +714,22 @@
     <a href="#contact" onclick="closeMenu()" data-i18n="contact">Contact</a>
   </aside>
 
+  <!-- TOP LOOP SHOWCASE RIGHT BELOW LOGO (4 -> 3 -> 2 -> 1) -->
+  <div class="top-showcase" id="topShowcase">
+    <div class="showcase-stage" id="showcaseStage">
+      <img class="showcase-slide active" src="file_000000004664821099b494111e4e1211.png" alt="SHEO Showcase 4" />
+      <img class="showcase-slide" src="file_00000000a7cc82108638e9c37a35a535.png" alt="SHEO Showcase 3" />
+      <img class="showcase-slide" src="1796732100845.jpg" alt="SHEO Showcase 2" />
+      <img class="showcase-slide" src="file_0000000053cc82109e44d87e756e0df2.png" alt="SHEO Showcase 1" />
+    </div>
+    <div class="showcase-dots" id="showcaseDots">
+      <button class="showcase-dot active" onclick="goToShowcaseSlide(0)" aria-label="Slide 4"></button>
+      <button class="showcase-dot" onclick="goToShowcaseSlide(1)" aria-label="Slide 3"></button>
+      <button class="showcase-dot" onclick="goToShowcaseSlide(2)" aria-label="Slide 2"></button>
+      <button class="showcase-dot" onclick="goToShowcaseSlide(3)" aria-label="Slide 1"></button>
+    </div>
+  </div>
+
   <div class="hero-banner" id="home">
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-vignette"></div>
@@ -1065,6 +1143,63 @@
   <script>
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
+
+    // Top loop carousel right below header/logo: Slide 4 -> Slide 3 -> Slide 2 -> Slide 1
+    (function setupTopShowcaseLoop() {
+      const slides = Array.from(document.querySelectorAll("#showcaseStage .showcase-slide"));
+      const dots = Array.from(document.querySelectorAll("#showcaseDots .showcase-dot"));
+      if (!slides.length) return;
+
+      let currentIndex = 0;
+      let timer = null;
+      const intervalMs = 2600;
+
+      function renderSlide(nextIndex) {
+        const normalized = ((nextIndex % slides.length) + slides.length) % slides.length;
+        if (normalized === currentIndex) return;
+
+        slides.forEach((slide, idx) => {
+          slide.classList.remove("active", "prev");
+          if (idx === currentIndex) {
+            slide.classList.add("prev");
+          }
+        });
+
+        slides[normalized].classList.add("active");
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === normalized);
+        });
+
+        currentIndex = normalized;
+      }
+
+      function startLoop() {
+        stopLoop();
+        timer = window.setInterval(() => {
+          renderSlide(currentIndex + 1);
+        }, intervalMs);
+      }
+
+      function stopLoop() {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      window.goToShowcaseSlide = function (idx) {
+        renderSlide(idx);
+        startLoop();
+      };
+
+      const stage = document.getElementById("showcaseStage");
+      if (stage) {
+        stage.addEventListener("mouseenter", stopLoop);
+        stage.addEventListener("mouseleave", startLoop);
+      }
+
+      startLoop();
+    })();
 
     // Magical scroll fade & depth effect for Hero background
     (function setupMagicalHeroScroll() {
