@@ -59,11 +59,11 @@
       position:absolute;
       top:14%;
       left:0;
-      width:1040px;
+      width:860px;
       max-width:none;
       height:auto;
       will-change:transform, opacity;
-      filter:drop-shadow(0 0 42px rgba(216, 165, 255, 0.58)) drop-shadow(0 20px 38px rgba(0, 0, 0, 0.85));
+      filter:drop-shadow(0 0 38px rgba(216, 165, 255, 0.55)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85));
     }
     #santaSleighRig svg{
       width:100%;
@@ -731,7 +731,7 @@
       .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
       .header-actions{gap:7px}
       .contact-card{flex-basis:100%}
-      #santaSleighRig{width:640px}
+      #santaSleighRig{width:530px}
     }
   </style>
 </head>
@@ -1323,7 +1323,7 @@
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
 
-    // One-time Santa & Sleigh flyover after 1 second leaving golden popping "Ho" -> "Ho" -> "Ho" behind
+    // One-time Santa & Sleigh flyover after 1 second leaving sequential "Ho" pops behind
     (function setupOneTimeSantaFlyover() {
       const layer = document.getElementById("santaFlyLayer");
       const rig = document.getElementById("santaSleighRig");
@@ -1393,7 +1393,7 @@
 
         layer.style.display = "block";
         const viewportW = window.innerWidth;
-        const rigW = rig.offsetWidth || (viewportW < 768 ? 640 : 1040);
+        const rigW = rig.offsetWidth || (viewportW < 768 ? 530 : 860);
         const startX = -rigW - 60;
         const endX = viewportW + 100;
         const baseTop = Math.max(80, Math.min(window.innerHeight * 0.14, 190));
@@ -1432,9 +1432,9 @@
             if (!trig.fired && t >= trig.t) {
               trig.fired = true;
               const isMobile = window.innerWidth < 768;
-              const trailX = currentX - (isMobile ? 10 : 25);
-              const trailY = baseTop + waveY + (isMobile ? 105 : 155);
-              const fontSize = isMobile ? 30 : 44;
+              const trailX = currentX - (isMobile ? 8 : 20);
+              const trailY = baseTop + waveY + (isMobile ? 88 : 130);
+              const fontSize = isMobile ? 28 : 40;
               spawnGoldenHoPop(trailX, trailY, fontSize);
             }
           }
@@ -1850,7 +1850,7 @@
         purchaseBtn:"کڕین",
         featuresBtn:"تایبەتمەندی",
         tutorials1:"هێزی هاکەکەمان",tutorials2:"لە ناو یاریدا",
-        tut1Title:"هێزی ڕاستەقەقینە دوای کاراکردنی هاکەکەمان",
+        tut1Title:"هێزی ڕاستەقینە دوای کاراکردنی هاکەکەمان",
         tut1Desc:"ببینە چۆن هاکەکەمان بە وردبینیی بەرز، خێرایی و کۆنترۆڵی تەواو یارییەکە دەبات بەڕێوە.",
         customer:"پشتگیری",support2:"کڕیار",
         supportDesc:"پێویستت بە یارمەتییە؟ ئێمە لێرەین بۆ یارمەتیدانت.",
