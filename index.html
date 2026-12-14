@@ -97,7 +97,7 @@
       display:flex;align-items:center;justify-content:space-between;
       padding:0 5%;position:sticky;top:0;z-index:100;
     }
-    .logo-area{display:flex;align-items:center;gap:10px}
+    .logo-area{display:flex;align-items:center;gap:10px;cursor:pointer}
     .logo{
       width:50px;height:50px;border-radius:50%;
       border:2px solid var(--purple);
@@ -843,7 +843,7 @@
   </div>
 
   <header>
-    <div class="logo-area">
+    <a href="#home" class="logo-area" onclick="resetToOfficialHome(event)">
       <div class="logo">
         <img src="file_000000001a008210a027f25ac6be47bd.png" alt="SHEO Logo" />
       </div>
@@ -851,7 +851,7 @@
         SHEO
         <small>Shkar Engine Owning</small>
       </div>
-    </div>
+    </a>
 
     <div class="header-actions">
       <select id="language" class="lang-select" onchange="changeLanguage(this.value)">
@@ -1344,6 +1344,8 @@
       } catch (_) {}
     }
 
+    let replaySantaFlyover = null;
+
     // One-time Santa & Sleigh flyover after 1 second leaving "Ho Ho Ho" trail behind
     (function setupOneTimeSantaFlyover() {
       const layer = document.getElementById("santaFlyLayer");
@@ -1351,7 +1353,15 @@
       if (!layer || !rig) return;
 
       let hasPlayedOnce = false;
+      let isRunning = false;
       const trailWords = [];
+
+      function clearTrailWords() {
+        while (trailWords.length > 0) {
+          const item = trailWords.pop();
+          if (item && item.el) item.el.remove();
+        }
+      }
 
       function spawnHoHoHo(x, y, sizePx) {
         const el = document.createElement("div");
@@ -1393,10 +1403,12 @@
         }
       }
 
-      function startFlyover() {
-        if (hasPlayedOnce) return;
+      function startFlyover(forceReplay = false) {
+        if (!forceReplay && hasPlayedOnce) return;
         hasPlayedOnce = true;
 
+        clearTrailWords();
+        isRunning = true;
         layer.style.display = "block";
         const viewportW = window.innerWidth;
         const rigW = rig.offsetWidth || (viewportW < 768 ? 490 : 820);
@@ -1404,12 +1416,14 @@
         const endX = viewportW + 100;
         const baseTop = Math.max(80, Math.min(window.innerHeight * 0.14, 190));
         rig.style.top = `${baseTop}px`;
+        rig.style.opacity = "0";
 
         const duration = 4000;
         const startTime = performance.now();
         let lastHoSpawn = 0;
 
         function step(now) {
+          if (!isRunning) return;
           const elapsed = now - startTime;
           const t = Math.min(Math.max(elapsed / duration, 0), 1);
 
@@ -1445,6 +1459,7 @@
             }
             window.requestAnimationFrame(step);
           } else {
+            isRunning = false;
             layer.style.display = "none";
           }
         }
@@ -1452,8 +1467,38 @@
         window.requestAnimationFrame(step);
       }
 
-      window.setTimeout(startFlyover, 1000);
+      replaySantaFlyover = function () {
+        isRunning = false;
+        window.requestAnimationFrame(() => startFlyover(true));
+      };
+
+      window.setTimeout(() => startFlyover(false), 1000);
     })();
+
+    // Return to official Home at top and replay fresh entrance animation when clicking the logo
+    function resetToOfficialHome(e) {
+      if (e) e.preventDefault();
+      closeMenu();
+      closePayment();
+      closeFeatures();
+      closeSupport();
+
+      const htmlEl = document.documentElement;
+      const prevScrollBehavior = htmlEl.style.scrollBehavior;
+      htmlEl.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      if (window.location.hash !== "#home") {
+        history.replaceState(null, "", "#home");
+      }
+      htmlEl.style.scrollBehavior = prevScrollBehavior;
+
+      if (typeof window.goToShowcaseSlide === "function") {
+        window.goToShowcaseSlide(0);
+      }
+      if (typeof replaySantaFlyover === "function") {
+        replaySantaFlyover();
+      }
+    }
 
     // Festive Snowflake Effect across the website (real crystal snowflakes, not plain dots)
     (function setupChristmasSnowfall() {
