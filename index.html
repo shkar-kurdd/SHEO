@@ -111,17 +111,18 @@
       );
     }
 
-    /* FULL-WIDTH INFINITY SHOWCASE BELOW BANNER (NO SIDE GAPS, SMOOTH MOTION) */
+    /* FULL-WIDTH INFINITY SHOWCASE BELOW BANNER (NO CROPPING, SMOOTH MOTION) */
     .below-banner-showcase{
       width:100%;
       background:#080710;
       border-bottom:1px solid rgba(180,92,255,0.35);
-      padding-bottom:16px;
+      padding:14px 0 18px;
     }
     .showcase-stage{
       position:relative;
       width:100%;
       aspect-ratio:16/9;
+      max-height:520px;
       overflow:hidden;
       background:#080710;
     }
@@ -136,8 +137,9 @@
       flex:0 0 100%;
       width:100%;
       height:100%;
-      object-fit:cover;
+      object-fit:contain;
       object-position:center;
+      background:#080710;
       display:block;
       user-select:none;
     }
@@ -648,6 +650,7 @@
       .features,.bundles{grid-template-columns:1fr}
       .trust-strip{grid-template-columns:repeat(2,1fr)}
       .hero-banner{aspect-ratio:3/2}
+      .showcase-stage{max-height:320px}
       section{padding:50px 5%}
       .brand{font-size:16px}
       .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
@@ -709,22 +712,22 @@
     <div class="hero-vignette"></div>
   </div>
 
-  <!-- FULL-WIDTH INFINITY SHOWCASE BELOW BANNER (4 -> 3 -> 2 -> 1 -> ∞) -->
+  <!-- FULL-WIDTH INFINITY SHOWCASE BELOW BANNER (1 -> 2 -> 3 -> 4 -> ∞) -->
   <div class="below-banner-showcase" id="belowBannerShowcase">
     <div class="showcase-stage" id="showcaseStage" dir="ltr">
       <div class="showcase-track" id="showcaseTrack">
-        <img class="showcase-slide" src="file_000000004664821099b494111e4e1211.png" alt="SHEO Showcase 4" />
-        <img class="showcase-slide" src="file_00000000a7cc82108638e9c37a35a535.png" alt="SHEO Showcase 3" />
-        <img class="showcase-slide" src="1796732100845.jpg" alt="SHEO Showcase 2" />
-        <img class="showcase-slide" src="file_0000000053cc82109e44d87e756e0df2.png" alt="SHEO Showcase 1" />
-        <img class="showcase-slide" src="file_000000004664821099b494111e4e1211.png" alt="SHEO Showcase 4 Loop" />
+        <img class="showcase-slide" src="file_00000000ef288210b6b15b556a6da637.png" alt="SHEO Showcase 1" />
+        <img class="showcase-slide" src="file_0000000012c8821099911b748beb6308.png" alt="SHEO Showcase 2" />
+        <img class="showcase-slide" src="SHEO_40_Off_Landscape.jpg" alt="SHEO Showcase 3" />
+        <img class="showcase-slide" src="file_000000006a6c821099fb92fccc296135.png" alt="SHEO Showcase 4" />
+        <img class="showcase-slide" src="file_00000000ef288210b6b15b556a6da637.png" alt="SHEO Showcase 1 Loop" />
       </div>
     </div>
     <div class="showcase-dots" id="showcaseDots" dir="ltr">
-      <button class="showcase-dot active" onclick="goToShowcaseSlide(0)" aria-label="Slide 4"></button>
-      <button class="showcase-dot" onclick="goToShowcaseSlide(1)" aria-label="Slide 3"></button>
-      <button class="showcase-dot" onclick="goToShowcaseSlide(2)" aria-label="Slide 2"></button>
-      <button class="showcase-dot" onclick="goToShowcaseSlide(3)" aria-label="Slide 1"></button>
+      <button class="showcase-dot active" onclick="goToShowcaseSlide(0)" aria-label="Slide 1"></button>
+      <button class="showcase-dot" onclick="goToShowcaseSlide(1)" aria-label="Slide 2"></button>
+      <button class="showcase-dot" onclick="goToShowcaseSlide(2)" aria-label="Slide 3"></button>
+      <button class="showcase-dot" onclick="goToShowcaseSlide(3)" aria-label="Slide 4"></button>
     </div>
   </div>
 
@@ -1137,13 +1140,13 @@
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
 
-    // Smooth Infinity Loop carousel below banner: Slide 4 -> Slide 3 -> Slide 2 -> Slide 1 -> Slide 4
+    // Smooth Infinity Loop carousel below banner: Slide 1 -> Slide 2 -> Slide 3 -> Slide 4 -> Slide 1
     (function setupBelowBannerInfinityLoop() {
       const track = document.getElementById("showcaseTrack");
       const dots = Array.from(document.querySelectorAll("#showcaseDots .showcase-dot"));
       if (!track) return;
 
-      const realCount = 4; // 0:img4, 1:img3, 2:img2, 3:img1; index 4 is clone of img4
+      const realCount = 4; // 0:img1, 1:img2, 2:img3, 3:img4; index 4 is clone of img1
       let stepIndex = 0;
       let isResetting = false;
       const intervalMs = 3000;
