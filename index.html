@@ -1298,7 +1298,7 @@
       window.setTimeout(startFlyover, 1000);
     })();
 
-    // Festive Christmas Snowfall Effect across the website
+    // Festive Snowflake Effect across the website (real crystal snowflakes, not plain dots)
     (function setupChristmasSnowfall() {
       const canvas = document.getElementById("snowCanvas");
       if (!canvas) return;
@@ -1311,25 +1311,75 @@
       let tick = 0;
 
       function getFlakeCount() {
-        if (window.innerWidth < 600) return 55;
-        if (window.innerWidth < 1100) return 90;
-        return 125;
+        if (window.innerWidth < 600) return 42;
+        if (window.innerWidth < 1100) return 68;
+        return 92;
       }
 
       function createFlake(randomY = true) {
-        const radius = Math.random() * 2.8 + 1.1;
-        const isPurpleTinted = Math.random() < 0.24;
+        const size = Math.random() * 5.2 + 3.4; // crystal radius in px
+        const isPurpleTinted = Math.random() < 0.25;
         return {
           x: Math.random() * width,
-          y: randomY ? Math.random() * height : -radius * 3 - Math.random() * 40,
-          r: radius,
-          speedY: radius * (0.42 + Math.random() * 0.45),
-          swayAmp: Math.random() * 0.9 + 0.35,
-          swaySpeed: Math.random() * 0.018 + 0.008,
+          y: randomY ? Math.random() * height : -size * 3 - Math.random() * 50,
+          r: size,
+          speedY: size * (0.14 + Math.random() * 0.11),
+          swayAmp: Math.random() * 0.75 + 0.25,
+          swaySpeed: Math.random() * 0.016 + 0.007,
           phase: Math.random() * Math.PI * 2,
-          alpha: Math.min(0.88, 0.28 + radius * 0.16),
-          tint: isPurpleTinted ? "216, 165, 255" : "255, 255, 255"
+          angle: Math.random() * Math.PI * 2,
+          spinSpeed: (Math.random() - 0.5) * 0.018,
+          alpha: Math.min(0.85, 0.36 + size * 0.07),
+          tint: isPurpleTinted ? "216, 165, 255" : "255, 255, 255",
+          branches: Math.random() < 0.55 ? 6 : 4
         };
+      }
+
+      function drawSnowflakeShape(f) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.angle);
+
+        const strokeColor = `rgba(${f.tint}, ${f.alpha.toFixed(3)})`;
+        ctx.strokeStyle = strokeColor;
+        ctx.lineCap = "round";
+        ctx.lineWidth = Math.max(0.85, f.r * 0.22);
+
+        const arms = f.branches;
+        const step = (Math.PI * 2) / arms;
+
+        for (let a = 0; a < arms; a++) {
+          ctx.save();
+          ctx.rotate(a * step);
+
+          // Main crystal branch
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -f.r);
+          ctx.stroke();
+
+          // Small side twigs on larger flakes
+          if (f.r >= 4.2) {
+            const twigPos = -f.r * 0.58;
+            const twigLen = f.r * 0.34;
+            ctx.beginPath();
+            ctx.moveTo(0, twigPos);
+            ctx.lineTo(-twigLen * 0.75, twigPos - twigLen * 0.65);
+            ctx.moveTo(0, twigPos);
+            ctx.lineTo(twigLen * 0.75, twigPos - twigLen * 0.65);
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+
+        // Tiny soft center core
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(0.9, f.r * 0.18), 0, Math.PI * 2);
+        ctx.fillStyle = strokeColor;
+        ctx.fill();
+
+        ctx.restore();
       }
 
       function resizeCanvas() {
@@ -1360,18 +1410,16 @@
           const f = flakes[i];
           f.y += f.speedY;
           f.x += Math.sin(tick * f.swaySpeed + f.phase) * f.swayAmp;
+          f.angle += f.spinSpeed;
 
-          if (f.y - f.r > height) {
+          if (f.y - f.r * 2 > height) {
             flakes[i] = createFlake(false);
             continue;
           }
-          if (f.x < -12) f.x = width + 12;
-          if (f.x > width + 12) f.x = -12;
+          if (f.x < -20) f.x = width + 20;
+          if (f.x > width + 20) f.x = -20;
 
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${f.tint}, ${f.alpha.toFixed(3)})`;
-          ctx.fill();
+          drawSnowflakeShape(f);
         }
 
         window.requestAnimationFrame(drawSnow);
