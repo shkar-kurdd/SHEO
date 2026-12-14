@@ -38,6 +38,22 @@
       overflow:hidden;
       display:none;
     }
+    .santa-hoho-trail{
+      position:absolute;
+      font-family:Georgia, 'Times New Roman', serif;
+      font-weight:bold;
+      font-style:italic;
+      letter-spacing:1.5px;
+      color:#FFF3FF;
+      text-shadow:
+        0 0 12px rgba(216, 165, 255, 0.85),
+        0 0 24px rgba(180, 92, 255, 0.55),
+        0 4px 12px rgba(0, 0, 0, 0.75);
+      pointer-events:none;
+      user-select:none;
+      will-change:transform, opacity;
+      white-space:nowrap;
+    }
     #santaSleighRig{
       position:absolute;
       top:18%;
@@ -763,31 +779,22 @@
         <path d="M168 112 C215 102, 265 90, 315 78" stroke="#E9D8FD" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
         <path d="M172 117 C218 109, 268 97, 318 84" stroke="#C8A2FF" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
 
-        <!-- Realistic / Stylized Mature Reindeer -->
+        <!-- Mature Reindeer -->
         <g transform="translate(302, 34)">
-          <!-- Antlers -->
           <path d="M74 26 L68 10 M68 17 L60 13 M66 14 L64 7 M71 13 L74 6" stroke="#C7A27C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M82 25 L90 8 M90 16 L98 12 M92 13 L95 6 M87 12 L84 5" stroke="#C7A27C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Far Legs -->
           <path d="M26 52 L17 73 L12 77 M46 52 L54 71 L59 74" stroke="#3D2214" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Torso -->
           <path d="M14 42 C16 31, 38 28, 56 34 C64 37, 68 44, 62 51 C53 57, 24 56, 14 42 Z" fill="url(#stagCoatGrad)"/>
-          <!-- Soft Underbelly Highlight -->
           <path d="M22 50 C34 54, 48 53, 56 49" stroke="#C99E7A" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
 
-          <!-- Neck & Sculpted Head -->
           <path d="M53 38 L70 21 L86 24 L89 31 L76 36 L65 46 Z" fill="url(#stagCoatGrad)"/>
-          <!-- Ear -->
           <path d="M72 22 L64 16 L68 25 Z" fill="#4A2B1A"/>
-          <!-- Eye -->
           <circle cx="78" cy="26" r="1.8" fill="#120A18"/>
           <circle cx="78.6" cy="25.4" r="0.6" fill="#FFFFFF"/>
-          <!-- Nose -->
           <circle cx="89.5" cy="29.5" r="3.4" fill="url(#noseGlow)"/>
 
-          <!-- Near Striding Legs -->
           <g class="reindeer-limb-a">
             <path d="M24 44 L15 66 L10 70" stroke="#5C3520" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
@@ -795,48 +802,35 @@
             <path d="M46 44 L58 64 L64 67" stroke="#5C3520" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
 
-          <!-- Tail -->
           <path d="M15 41 L7 38 L12 45 Z" fill="#7A4C32"/>
         </g>
 
         <!-- Ornate Sleigh & Santa -->
         <g transform="translate(36, 48)">
-          <!-- Runner -->
           <path d="M10 82 L144 82 C158 82, 166 72, 163 58" stroke="url(#goldRunnerGrad)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
           <path d="M32 66 L32 82 M116 66 L116 82" stroke="url(#goldRunnerGrad)" stroke-width="3.8" stroke-linecap="round"/>
 
-          <!-- Sack Behind Santa -->
           <path d="M24 38 C16 20, 32 8, 50 13 C64 8, 76 18, 70 38 Z" fill="#6D28D9" stroke="#A78BFA" stroke-width="1.2"/>
           <path d="M40 12 L54 12 L52 17 L42 17 Z" fill="#FBBF24"/>
 
-          <!-- Sleigh Hull -->
           <path d="M16 38 C12 56, 26 68, 48 68 L112 68 C134 68, 145 54, 140 38 L126 38 C122 52, 112 58, 96 58 L46 58 C30 58, 22 50, 20 38 Z" fill="url(#sleighBodyGrad)" stroke="#FDA4AF" stroke-width="1.3"/>
-          <!-- Gold Trim Line -->
           <path d="M22 43 C32 54, 112 54, 126 43" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" fill="none"/>
 
-          <!-- Santa Claus (Mature, Detailed Illustration) -->
           <g transform="translate(68, -6)">
-            <!-- Coat Body -->
             <path d="M10 44 C10 27, 40 27, 40 44 Z" fill="url(#coatGrad)"/>
-            <!-- Fur Trim Bottom & Front -->
             <rect x="9" y="40" width="32" height="5" rx="2.5" fill="#F8FAFC"/>
             <path d="M25 29 L25 41" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
-            <!-- Leather Belt & Buckle -->
             <rect x="11" y="34.5" width="28" height="4" fill="#1E162B"/>
             <rect x="22" y="33.5" width="6" height="6" rx="1" stroke="#FBBF24" stroke-width="1.6" fill="none"/>
 
-            <!-- Head -->
             <circle cx="25" cy="18" r="7.5" fill="#F1C29B"/>
-            <!-- Subtle Cheek & Brow -->
             <path d="M19.5 15.5 Q22 14 24 15.5 M26 15.5 Q28 14 30.5 15.5" stroke="#5C3A28" stroke-width="1.3" stroke-linecap="round" fill="none"/>
             <circle cx="22" cy="17.5" r="1.2" fill="#1F162E"/>
             <circle cx="28" cy="17.5" r="1.2" fill="#1F162E"/>
 
-            <!-- Full White Beard & Mustache -->
             <path d="M17.5 19.5 C16.5 28.5, 33.5 28.5, 32.5 19.5 C30 22, 20 22, 17.5 19.5 Z" fill="#FFFFFF"/>
             <path d="M20.5 20.5 Q25 19 29.5 20.5" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 
-            <!-- Santa Hat -->
             <path d="M17 13.5 C17 3, 35 2, 41 11 L35 13.5 C31 8, 21 8, 17 13.5 Z" fill="url(#coatGrad)"/>
             <rect x="16" y="11.5" width="19" height="4.2" rx="2.1" fill="#F8FAFC"/>
             <circle cx="42" cy="11.5" r="3.6" fill="#FFFFFF"/>
@@ -1325,13 +1319,54 @@
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
 
-    // One-time Santa & Sleigh flyover after 1 second when opening the website
+    // One-time Santa & Sleigh flyover after 1 second leaving "Ho Ho Ho" trail behind
     (function setupOneTimeSantaFlyover() {
       const layer = document.getElementById("santaFlyLayer");
       const rig = document.getElementById("santaSleighRig");
       if (!layer || !rig) return;
 
       let hasPlayedOnce = false;
+      const trailWords = [];
+
+      function spawnHoHoHo(x, y, sizePx) {
+        const el = document.createElement("div");
+        el.className = "santa-hoho-trail";
+        el.textContent = "Ho Ho Ho";
+        el.style.fontSize = `${sizePx}px`;
+        layer.appendChild(el);
+
+        trailWords.push({
+          el,
+          x,
+          y,
+          vy: -14 - Math.random() * 10,
+          createdAt: performance.now(),
+          lifeMs: 1450
+        });
+      }
+
+      function updateTrailWords(now) {
+        for (let i = trailWords.length - 1; i >= 0; i--) {
+          const item = trailWords[i];
+          const age = now - item.createdAt;
+          const p = Math.min(Math.max(age / item.lifeMs, 0), 1);
+
+          if (p >= 1) {
+            item.el.remove();
+            trailWords.splice(i, 1);
+            continue;
+          }
+
+          const driftY = item.vy * p;
+          const scale = 0.9 + p * 0.22;
+          const opacity = p < 0.18
+            ? (p / 0.18) * 0.95
+            : Math.pow(1 - (p - 0.18) / 0.82, 1.45) * 0.95;
+
+          item.el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${(item.y + driftY).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          item.el.style.opacity = Math.max(0, opacity).toFixed(3);
+        }
+      }
 
       function startFlyover() {
         if (hasPlayedOnce) return;
@@ -1345,8 +1380,9 @@
         const baseTop = Math.max(85, Math.min(window.innerHeight * 0.18, 220));
         rig.style.top = `${baseTop}px`;
 
-        const duration = 3800; // Smooth large flyover from one side to the other
+        const duration = 3800;
         const startTime = performance.now();
+        let lastHoSpawn = 0;
 
         function step(now) {
           const elapsed = now - startTime;
@@ -1367,11 +1403,24 @@
           rig.style.transform = `translate3d(${currentX.toFixed(1)}px, ${waveY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
           rig.style.opacity = opacity.toFixed(3);
 
-          if (t < 1) {
+          // Spawn "Ho Ho Ho" behind the sleigh while crossing the visible screen
+          if (t > 0.06 && t < 0.88 && now - lastHoSpawn > 540) {
+            lastHoSpawn = now;
+            const trailX = currentX - 30;
+            const trailY = baseTop + waveY + (window.innerWidth < 768 ? 58 : 88);
+            const fontSize = window.innerWidth < 768 ? 22 : 30;
+            spawnHoHoHo(trailX, trailY, fontSize);
+          }
+
+          updateTrailWords(now);
+
+          if (t < 1 || trailWords.length > 0) {
+            if (t >= 1) {
+              rig.style.opacity = "0";
+            }
             window.requestAnimationFrame(step);
           } else {
             layer.style.display = "none";
-            rig.style.opacity = "0";
           }
         }
 
