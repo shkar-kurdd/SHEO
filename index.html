@@ -38,17 +38,18 @@
       overflow:hidden;
       display:none;
     }
-    .santa-hoho-trail{
+    .santa-ho-pop{
       position:absolute;
-      font-family:Georgia, 'Times New Roman', serif;
-      font-weight:bold;
+      font-family:'Trebuchet MS', Georgia, serif;
+      font-weight:900;
       font-style:italic;
-      letter-spacing:1.5px;
-      color:#FFF3FF;
+      letter-spacing:1px;
+      color:#FFE45E;
+      -webkit-text-stroke:1.3px rgba(120, 68, 0, 0.78);
       text-shadow:
-        0 0 14px rgba(216, 165, 255, 0.92),
-        0 0 28px rgba(180, 92, 255, 0.65),
-        0 4px 14px rgba(0, 0, 0, 0.85);
+        0 0 14px rgba(255, 215, 0, 0.95),
+        0 0 28px rgba(255, 185, 15, 0.78),
+        0 5px 16px rgba(0, 0, 0, 0.9);
       pointer-events:none;
       user-select:none;
       will-change:transform, opacity;
@@ -58,16 +59,17 @@
       position:absolute;
       top:14%;
       left:0;
-      width:920px;
+      width:1040px;
       max-width:none;
       height:auto;
       will-change:transform, opacity;
-      filter:drop-shadow(0 0 36px rgba(216, 165, 255, 0.55)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.8));
+      filter:drop-shadow(0 0 42px rgba(216, 165, 255, 0.58)) drop-shadow(0 20px 38px rgba(0, 0, 0, 0.85));
     }
     #santaSleighRig svg{
       width:100%;
       height:auto;
       display:block;
+      shape-rendering:geometricPrecision;
     }
 
     @keyframes reindeerStride {
@@ -79,11 +81,11 @@
       50% { opacity: 1; }
     }
     .reindeer-limb-a {
-      transform-origin: 40px 72px;
+      transform-origin: 140px 260px;
       animation: reindeerStride 0.55s ease-in-out infinite;
     }
     .reindeer-limb-b {
-      transform-origin: 76px 72px;
+      transform-origin: 266px 260px;
       animation: reindeerStride 0.55s ease-in-out infinite reverse;
     }
     .sleigh-aura {
@@ -184,7 +186,7 @@
       );
     }
 
-    /* FULL-WIDTH INFINITY SHOWCASE BELOW BANNER (NO CROPPING, SMOOTH MOTION) */
+    /* FULL-WIDTH INFINITY SHOWCASE BELOW BANNER */
     .below-banner-showcase{
       width:100%;
       background:#080710;
@@ -729,7 +731,7 @@
       .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
       .header-actions{gap:7px}
       .contact-card{flex-basis:100%}
-      #santaSleighRig{width:560px}
+      #santaSleighRig{width:640px}
     }
   </style>
 </head>
@@ -737,104 +739,105 @@
 
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- ONE-TIME SANTA SLEIGH FLYOVER AFTER 1 SECOND -->
+  <!-- ONE-TIME SANTA SLEIGH FLYOVER AFTER 1 SECOND (4K VIEWBOX 3840x1600) -->
   <div id="santaFlyLayer" aria-hidden="true">
     <div id="santaSleighRig">
-      <svg viewBox="0 0 760 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 3840 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="sleighGlowGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#E2B8FF" stop-opacity="0.48"/>
-            <stop offset="65%" stop-color="#9D4EDD" stop-opacity="0.16"/>
+          <radialGradient id="sleighGlowGrad4K" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E2B8FF" stop-opacity="0.52"/>
+            <stop offset="65%" stop-color="#9D4EDD" stop-opacity="0.18"/>
             <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="sleighBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#D91E36"/>
-            <stop offset="55%" stop-color="#9E1124"/>
-            <stop offset="100%" stop-color="#590713"/>
+          <linearGradient id="sleighBodyGrad4K" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E11D48"/>
+            <stop offset="50%" stop-color="#9E1124"/>
+            <stop offset="100%" stop-color="#4A0410"/>
           </linearGradient>
-          <linearGradient id="goldRunnerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="goldRunnerGrad4K" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#B8860B"/>
-            <stop offset="50%" stop-color="#FFD700"/>
+            <stop offset="50%" stop-color="#FFE14D"/>
             <stop offset="100%" stop-color="#F5C84C"/>
           </linearGradient>
-          <linearGradient id="coatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#E11D48"/>
-            <stop offset="100%" stop-color="#881337"/>
+          <linearGradient id="coatGrad4K" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F43F5E"/>
+            <stop offset="60%" stop-color="#BE123C"/>
+            <stop offset="100%" stop-color="#700B24"/>
           </linearGradient>
-          <linearGradient id="stagCoatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#8C583A"/>
-            <stop offset="60%" stop-color="#5E3722"/>
-            <stop offset="100%" stop-color="#3B2012"/>
+          <linearGradient id="stagCoatGrad4K" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9A6343"/>
+            <stop offset="58%" stop-color="#5E3722"/>
+            <stop offset="100%" stop-color="#2F180D"/>
           </linearGradient>
-          <radialGradient id="noseGlow" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#FF9EB5"/>
+          <radialGradient id="noseGlow4K" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FFB3C6"/>
             <stop offset="55%" stop-color="#FF1E56"/>
-            <stop offset="100%" stop-color="#99002B"/>
+            <stop offset="100%" stop-color="#880024"/>
           </radialGradient>
         </defs>
 
         <!-- Atmospheric Glow -->
-        <ellipse class="sleigh-aura" cx="390" cy="158" rx="330" ry="102" fill="url(#sleighGlowGrad)"/>
+        <ellipse class="sleigh-aura" cx="1960" cy="820" rx="1680" ry="520" fill="url(#sleighGlowGrad4K)"/>
 
         <!-- Reins -->
-        <path d="M276 184 C355 166, 438 148, 520 128" stroke="#E9D8FD" stroke-width="3" stroke-linecap="round" opacity="0.82"/>
-        <path d="M282 192 C360 178, 442 158, 525 138" stroke="#C8A2FF" stroke-width="2" stroke-linecap="round" opacity="0.58"/>
+        <path d="M1390 950 C1790 855, 2210 760, 2630 660" stroke="#F3E8FF" stroke-width="15" stroke-linecap="round" opacity="0.86"/>
+        <path d="M1420 990 C1820 920, 2230 815, 2655 710" stroke="#D8A5FF" stroke-width="10" stroke-linecap="round" opacity="0.62"/>
 
-        <!-- Large Mature Reindeer -->
-        <g transform="translate(502, 54)">
-          <path d="M122 42 L112 16 M112 28 L98 21 M109 23 L105 11 M117 21 L122 10" stroke="#C7A27C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M135 41 L148 13 M148 26 L161 20 M151 21 L156 10 M143 20 L138 8" stroke="#C7A27C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- High-Resolution Reindeer -->
+        <g transform="translate(2540, 270)">
+          <path d="M620 215 L570 82 M570 142 L498 108 M555 118 L535 55 M595 108 L620 50" stroke="#D4B28C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M685 210 L750 68 M750 132 L818 102 M765 108 L790 50 M725 102 L700 40" stroke="#D4B28C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <path d="M43 85 L28 120 L20 126 M76 85 L89 116 L97 121" stroke="#3D2214" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M218 435 L140 615 L100 645 M385 435 L452 595 L492 620" stroke="#361D10" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <path d="M23 69 C26 51, 62 46, 92 56 C105 61, 112 72, 102 84 C87 93, 40 92, 23 69 Z" fill="url(#stagCoatGrad)"/>
-          <path d="M36 82 C56 88, 79 87, 92 80" stroke="#C99E7A" stroke-width="3.6" stroke-linecap="round" opacity="0.65"/>
+          <path d="M118 355 C132 262, 315 236, 468 288 C535 312, 570 368, 518 430 C442 475, 202 470, 118 355 Z" fill="url(#stagCoatGrad4K)"/>
+          <path d="M182 420 C285 450, 400 445, 468 410" stroke="#D7AD8A" stroke-width="18" stroke-linecap="round" opacity="0.68"/>
 
-          <path d="M87 62 L115 34 L141 39 L146 51 L125 59 L107 75 Z" fill="url(#stagCoatGrad)"/>
-          <path d="M118 36 L105 26 L112 41 Z" fill="#4A2B1A"/>
-          <circle cx="128" cy="43" r="3" fill="#120A18"/>
-          <circle cx="129" cy="42" r="1" fill="#FFFFFF"/>
-          <circle cx="147" cy="48.5" r="5.6" fill="url(#noseGlow)"/>
+          <path d="M442 318 L585 175 L715 200 L740 262 L635 302 L545 385 Z" fill="url(#stagCoatGrad4K)"/>
+          <path d="M598 185 L532 134 L568 210 Z" fill="#4A2B1A"/>
+          <circle cx="650" cy="220" r="15" fill="#120A18"/>
+          <circle cx="655" cy="215" r="5" fill="#FFFFFF"/>
+          <circle cx="745" cy="248" r="28" fill="url(#noseGlow4K)"/>
 
           <g class="reindeer-limb-a">
-            <path d="M40 72 L25 108 L17 115" stroke="#5C3520" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M202 368 L128 552 L88 588" stroke="#693D26" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
           <g class="reindeer-limb-b">
-            <path d="M76 72 L95 105 L105 110" stroke="#5C3520" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M385 368 L482 538 L532 564" stroke="#693D26" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
 
-          <path d="M25 67 L12 62 L20 74 Z" fill="#7A4C32"/>
+          <path d="M128 345 L62 320 L102 380 Z" fill="#825236"/>
         </g>
 
-        <!-- Large Ornate Sleigh & Santa -->
-        <g transform="translate(56, 76)">
-          <path d="M16 135 L236 135 C259 135, 272 118, 267 95" stroke="url(#goldRunnerGrad)" stroke-width="7.4" stroke-linecap="round" fill="none"/>
-          <path d="M52 108 L52 135 M190 108 L190 135" stroke="url(#goldRunnerGrad)" stroke-width="6.2" stroke-linecap="round"/>
+        <!-- High-Resolution Sleigh & Santa -->
+        <g transform="translate(280, 390)">
+          <path d="M80 695 L1190 695 C1305 695, 1370 610, 1345 495" stroke="url(#goldRunnerGrad4K)" stroke-width="36" stroke-linecap="round" fill="none"/>
+          <path d="M262 560 L262 695 M960 560 L960 695" stroke="url(#goldRunnerGrad4K)" stroke-width="30" stroke-linecap="round"/>
 
-          <path d="M39 62 C26 33, 52 13, 82 21 C105 13, 125 30, 115 62 Z" fill="#6D28D9" stroke="#A78BFA" stroke-width="2"/>
-          <path d="M66 20 L89 20 L85 28 L69 28 Z" fill="#FBBF24"/>
+          <path d="M198 318 C132 168, 262 66, 415 106 C530 66, 632 152, 582 318 Z" fill="#7C3AED" stroke="#C4B5FD" stroke-width="10"/>
+          <path d="M335 102 L450 102 L430 142 L350 142 Z" fill="#FBBF24"/>
 
-          <path d="M26 62 C20 92, 43 112, 79 112 L184 112 C220 112, 238 89, 230 62 L207 62 C200 85, 184 95, 158 95 L75 95 C49 95, 36 82, 33 62 Z" fill="url(#sleighBodyGrad)" stroke="#FDA4AF" stroke-width="2.1"/>
-          <path d="M36 70 C52 88, 184 88, 207 70" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M132 318 C102 470, 218 572, 400 572 L930 572 C1112 572, 1202 455, 1162 318 L1045 318 C1010 435, 930 485, 800 485 L380 485 C250 485, 182 420, 168 318 Z" fill="url(#sleighBodyGrad4K)" stroke="#FDA4AF" stroke-width="10"/>
+          <path d="M182 358 C262 450, 930 450, 1045 358" stroke="#FBBF24" stroke-width="20" stroke-linecap="round" fill="none"/>
 
-          <g transform="translate(112, -10)">
-            <path d="M16 72 C16 44, 66 44, 66 72 Z" fill="url(#coatGrad)"/>
-            <rect x="15" y="65" width="52" height="8" rx="4" fill="#F8FAFC"/>
-            <path d="M41 47 L41 67" stroke="#F8FAFC" stroke-width="5.8" stroke-linecap="round"/>
-            <rect x="18" y="56" width="46" height="6.5" fill="#1E162B"/>
-            <rect x="36" y="54.5" width="10" height="10" rx="1.6" stroke="#FBBF24" stroke-width="2.6" fill="none"/>
+          <g transform="translate(565, -50)">
+            <path d="M80 368 C80 225, 335 225, 335 368 Z" fill="url(#coatGrad4K)"/>
+            <rect x="75" y="332" width="265" height="40" rx="20" fill="#F8FAFC"/>
+            <path d="M208 240 L208 342" stroke="#F8FAFC" stroke-width="28" stroke-linecap="round"/>
+            <rect x="92" y="286" width="232" height="32" fill="#1E162B"/>
+            <rect x="182" y="278" width="52" height="52" rx="8" stroke="#FBBF24" stroke-width="13" fill="none"/>
 
-            <circle cx="41" cy="29.5" r="12.3" fill="#F1C29B"/>
-            <path d="M32 25.5 Q36 23 39.5 25.5 M42.5 25.5 Q46 23 50 25.5" stroke="#5C3A28" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-            <circle cx="36" cy="28.5" r="2" fill="#1F162E"/>
-            <circle cx="46" cy="28.5" r="2" fill="#1F162E"/>
+            <circle cx="208" cy="150" r="62" fill="#F5C9A6"/>
+            <path d="M162 130 Q182 118 200 130 M216 130 Q234 118 254 130" stroke="#5C3A28" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <circle cx="182" cy="145" r="10" fill="#1F162E"/>
+            <circle cx="234" cy="145" r="10" fill="#1F162E"/>
 
-            <path d="M28.5 32 C27 46.5, 55 46.5, 53.5 32 C49 36, 33 36, 28.5 32 Z" fill="#FFFFFF"/>
-            <path d="M33.5 33.5 Q41 31 48.5 33.5" stroke="#E2E8F0" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <path d="M145 162 C138 236, 278 236, 271 162 C248 182, 168 182, 145 162 Z" fill="#FFFFFF"/>
+            <path d="M170 170 Q208 158 246 170" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round" fill="none"/>
 
-            <path d="M28 22 C28 5, 57 3, 67 18 L57 22 C51 13, 34 13, 28 22 Z" fill="url(#coatGrad)"/>
-            <rect x="26" y="19" width="31" height="7" rx="3.5" fill="#F8FAFC"/>
-            <circle cx="69" cy="19" r="6" fill="#FFFFFF"/>
+            <path d="M142 112 C142 26, 288 16, 338 92 L288 112 C258 66, 172 66, 142 112 Z" fill="url(#coatGrad4K)"/>
+            <rect x="132" y="96" width="156" height="36" rx="18" fill="#F8FAFC"/>
+            <circle cx="348" cy="96" r="30" fill="#FFFFFF"/>
           </g>
         </g>
       </svg>
@@ -892,7 +895,7 @@
     <div class="hero-vignette"></div>
   </div>
 
-  <!-- FULL-WIDTH INFINITY SHOWCASE BELOW BANNER (1 -> 2 -> 3 -> 4 -> ∞) -->
+  <!-- FULL-WIDTH INFINITY SHOWCASE BELOW BANNER -->
   <div class="below-banner-showcase" id="belowBannerShowcase">
     <div class="showcase-stage" id="showcaseStage" dir="ltr">
       <div class="showcase-track" id="showcaseTrack">
@@ -1320,52 +1323,67 @@
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
 
-    // One-time Santa & Sleigh flyover after 1 second leaving "Ho Ho Ho" trail behind
+    // One-time Santa & Sleigh flyover after 1 second leaving golden popping "Ho" -> "Ho" -> "Ho" behind
     (function setupOneTimeSantaFlyover() {
       const layer = document.getElementById("santaFlyLayer");
       const rig = document.getElementById("santaSleighRig");
       if (!layer || !rig) return;
 
       let hasPlayedOnce = false;
-      const trailWords = [];
+      const hoPops = [];
 
-      function spawnHoHoHo(x, y, sizePx) {
+      function spawnGoldenHoPop(x, y, sizePx) {
         const el = document.createElement("div");
-        el.className = "santa-hoho-trail";
-        el.textContent = "Ho Ho Ho";
+        el.className = "santa-ho-pop";
+        el.textContent = "Ho";
         el.style.fontSize = `${sizePx}px`;
         layer.appendChild(el);
 
-        trailWords.push({
+        hoPops.push({
           el,
           x,
           y,
-          vy: -16 - Math.random() * 12,
           createdAt: performance.now(),
-          lifeMs: 1500
+          popDurationMs: 180,
+          holdDurationMs: 420,
+          fadeDurationMs: 550
         });
       }
 
-      function updateTrailWords(now) {
-        for (let i = trailWords.length - 1; i >= 0; i--) {
-          const item = trailWords[i];
+      function updateGoldenHoPops(now) {
+        for (let i = hoPops.length - 1; i >= 0; i--) {
+          const item = hoPops[i];
           const age = now - item.createdAt;
-          const p = Math.min(Math.max(age / item.lifeMs, 0), 1);
+          const totalMs = item.popDurationMs + item.holdDurationMs + item.fadeDurationMs;
 
-          if (p >= 1) {
+          if (age >= totalMs) {
             item.el.remove();
-            trailWords.splice(i, 1);
+            hoPops.splice(i, 1);
             continue;
           }
 
-          const driftY = item.vy * p;
-          const scale = 0.92 + p * 0.24;
-          const opacity = p < 0.18
-            ? (p / 0.18) * 0.96
-            : Math.pow(1 - (p - 0.18) / 0.82, 1.45) * 0.96;
+          let scale = 1.06;
+          let opacity = 1;
+          let driftY = 0;
+
+          if (age < item.popDurationMs) {
+            const p = age / item.popDurationMs;
+            scale = 0.55 + 0.72 * Math.sin(Math.min(p * 1.25, 1) * (Math.PI / 2));
+            opacity = Math.min(1, p * 2.4);
+          } else if (age < item.popDurationMs + item.holdDurationMs) {
+            const p = (age - item.popDurationMs) / item.holdDurationMs;
+            scale = 1.27 - 0.19 * p;
+            opacity = 1;
+            driftY = -4 * p;
+          } else {
+            const p = (age - item.popDurationMs - item.holdDurationMs) / item.fadeDurationMs;
+            scale = 1.08 + 0.1 * p;
+            opacity = Math.max(0, 1 - Math.pow(p, 1.4));
+            driftY = -4 - 14 * p;
+          }
 
           item.el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${(item.y + driftY).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-          item.el.style.opacity = Math.max(0, opacity).toFixed(3);
+          item.el.style.opacity = opacity.toFixed(3);
         }
       }
 
@@ -1375,7 +1393,7 @@
 
         layer.style.display = "block";
         const viewportW = window.innerWidth;
-        const rigW = rig.offsetWidth || (viewportW < 768 ? 560 : 920);
+        const rigW = rig.offsetWidth || (viewportW < 768 ? 640 : 1040);
         const startX = -rigW - 60;
         const endX = viewportW + 100;
         const baseTop = Math.max(80, Math.min(window.innerHeight * 0.14, 190));
@@ -1383,7 +1401,12 @@
 
         const duration = 4000;
         const startTime = performance.now();
-        let lastHoSpawn = 0;
+
+        const popTriggers = [
+          { t: 0.20, fired: false },
+          { t: 0.40, fired: false },
+          { t: 0.60, fired: false }
+        ];
 
         function step(now) {
           const elapsed = now - startTime;
@@ -1404,18 +1427,21 @@
           rig.style.transform = `translate3d(${currentX.toFixed(1)}px, ${waveY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
           rig.style.opacity = opacity.toFixed(3);
 
-          // Spawn "Ho Ho Ho" behind the sleigh while crossing the visible screen
-          if (t > 0.06 && t < 0.88 && now - lastHoSpawn > 520) {
-            lastHoSpawn = now;
-            const trailX = currentX - 20;
-            const trailY = baseTop + waveY + (window.innerWidth < 768 ? 95 : 148);
-            const fontSize = window.innerWidth < 768 ? 26 : 38;
-            spawnHoHoHo(trailX, trailY, fontSize);
+          for (let idx = 0; idx < popTriggers.length; idx++) {
+            const trig = popTriggers[idx];
+            if (!trig.fired && t >= trig.t) {
+              trig.fired = true;
+              const isMobile = window.innerWidth < 768;
+              const trailX = currentX - (isMobile ? 10 : 25);
+              const trailY = baseTop + waveY + (isMobile ? 105 : 155);
+              const fontSize = isMobile ? 30 : 44;
+              spawnGoldenHoPop(trailX, trailY, fontSize);
+            }
           }
 
-          updateTrailWords(now);
+          updateGoldenHoPops(now);
 
-          if (t < 1 || trailWords.length > 0) {
+          if (t < 1 || hoPops.length > 0) {
             if (t >= 1) {
               rig.style.opacity = "0";
             }
@@ -1431,7 +1457,7 @@
       window.setTimeout(startFlyover, 1000);
     })();
 
-    // Festive Snowflake Effect across the website (real crystal snowflakes, not plain dots)
+    // High-DPR / 4K-aware Snowflake Canvas
     (function setupChristmasSnowfall() {
       const canvas = document.getElementById("snowCanvas");
       if (!canvas) return;
@@ -1444,27 +1470,27 @@
       let tick = 0;
 
       function getFlakeCount() {
-        if (window.innerWidth < 600) return 42;
-        if (window.innerWidth < 1100) return 68;
-        return 92;
+        if (window.innerWidth < 600) return 44;
+        if (window.innerWidth < 1100) return 70;
+        return 96;
       }
 
       function createFlake(randomY = true) {
-        const size = Math.random() * 5.2 + 3.4;
+        const size = Math.random() * 4.5 + 5.2;
         const isPurpleTinted = Math.random() < 0.25;
         return {
           x: Math.random() * width,
           y: randomY ? Math.random() * height : -size * 3 - Math.random() * 50,
           r: size,
-          speedY: size * (0.14 + Math.random() * 0.11),
-          swayAmp: Math.random() * 0.75 + 0.25,
-          swaySpeed: Math.random() * 0.016 + 0.007,
+          speedY: size * (0.12 + Math.random() * 0.09),
+          swayAmp: Math.random() * 0.85 + 0.3,
+          swaySpeed: Math.random() * 0.015 + 0.007,
           phase: Math.random() * Math.PI * 2,
           angle: Math.random() * Math.PI * 2,
-          spinSpeed: (Math.random() - 0.5) * 0.018,
-          alpha: Math.min(0.85, 0.36 + size * 0.07),
+          spinSpeed: (Math.random() - 0.5) * 0.016,
+          alpha: Math.min(0.9, 0.44 + size * 0.045),
           tint: isPurpleTinted ? "216, 165, 255" : "255, 255, 255",
-          branches: Math.random() < 0.55 ? 6 : 4
+          branches: Math.random() < 0.65 ? 6 : 8
         };
       }
 
@@ -1476,7 +1502,7 @@
         const strokeColor = `rgba(${f.tint}, ${f.alpha.toFixed(3)})`;
         ctx.strokeStyle = strokeColor;
         ctx.lineCap = "round";
-        ctx.lineWidth = Math.max(0.85, f.r * 0.22);
+        ctx.lineWidth = Math.max(1.25, f.r * 0.23);
 
         const arms = f.branches;
         const step = (Math.PI * 2) / arms;
@@ -1490,14 +1516,23 @@
           ctx.lineTo(0, -f.r);
           ctx.stroke();
 
-          if (f.r >= 4.2) {
-            const twigPos = -f.r * 0.58;
-            const twigLen = f.r * 0.34;
+          const twigPos1 = -f.r * 0.56;
+          const twigLen1 = f.r * 0.36;
+          ctx.beginPath();
+          ctx.moveTo(0, twigPos1);
+          ctx.lineTo(-twigLen1 * 0.78, twigPos1 - twigLen1 * 0.65);
+          ctx.moveTo(0, twigPos1);
+          ctx.lineTo(twigLen1 * 0.78, twigPos1 - twigLen1 * 0.65);
+          ctx.stroke();
+
+          if (f.r >= 6.8) {
+            const twigPos2 = -f.r * 0.3;
+            const twigLen2 = f.r * 0.24;
             ctx.beginPath();
-            ctx.moveTo(0, twigPos);
-            ctx.lineTo(-twigLen * 0.75, twigPos - twigLen * 0.65);
-            ctx.moveTo(0, twigPos);
-            ctx.lineTo(twigLen * 0.75, twigPos - twigLen * 0.65);
+            ctx.moveTo(0, twigPos2);
+            ctx.lineTo(-twigLen2 * 0.75, twigPos2 - twigLen2 * 0.65);
+            ctx.moveTo(0, twigPos2);
+            ctx.lineTo(twigLen2 * 0.75, twigPos2 - twigLen2 * 0.65);
             ctx.stroke();
           }
 
@@ -1505,7 +1540,7 @@
         }
 
         ctx.beginPath();
-        ctx.arc(0, 0, Math.max(0.9, f.r * 0.18), 0, Math.PI * 2);
+        ctx.arc(0, 0, Math.max(1.3, f.r * 0.18), 0, Math.PI * 2);
         ctx.fillStyle = strokeColor;
         ctx.fill();
 
@@ -1513,7 +1548,7 @@
       }
 
       function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = Math.floor(width * dpr);
@@ -1542,12 +1577,12 @@
           f.x += Math.sin(tick * f.swaySpeed + f.phase) * f.swayAmp;
           f.angle += f.spinSpeed;
 
-          if (f.y - f.r * 2 > height) {
+          if (f.y - f.r * 2.5 > height) {
             flakes[i] = createFlake(false);
             continue;
           }
-          if (f.x < -20) f.x = width + 20;
-          if (f.x > width + 20) f.x = -20;
+          if (f.x < -25) f.x = width + 25;
+          if (f.x > width + 25) f.x = -25;
 
           drawSnowflakeShape(f);
         }
