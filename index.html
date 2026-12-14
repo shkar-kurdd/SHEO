@@ -1508,33 +1508,54 @@
       document.getElementById("supportModal").classList.remove("active");
     }
 
-    function submitSupport(e) {
+    async function submitSupport(e) {
       e.preventDefault();
       const lang = localStorage.getItem("sheoLanguage") || "en";
+      const t = translations[lang] || translations.en;
       const name = document.getElementById("supportName").value.trim();
       const contact = document.getElementById("supportContact").value.trim();
       const message = document.getElementById("supportMessage").value.trim();
+      const sendBtn = document.getElementById("sendSupportBtn");
 
-      document.getElementById("supportFormContainer").style.display = "none";
-      document.getElementById("supportSuccess").style.display = "block";
-      e.target.reset();
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = t.sendingBtn || "SENDING...";
+      }
 
-      fetch(FORMSUBMIT_ENDPOINT, {
-        method: "POST",
-        keepalive: true,
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `SHEO Question / Feedback from ${name}`,
-          _template: "table",
-          Name: name,
-          Contact: contact || "Not provided",
-          Language: lang,
-          Message: message
-        })
-      }).catch(() => {});
+      try {
+        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `SHEO Question / Feedback from ${name}`,
+            _template: "table",
+            _captcha: "false",
+            Name: name,
+            Contact: contact || "Not provided",
+            Language: lang,
+            Message: message
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false || data.success === "false") {
+          throw new Error(data.message || "Request failed");
+        }
+
+        document.getElementById("supportFormContainer").style.display = "none";
+        document.getElementById("supportSuccess").style.display = "block";
+        e.target.reset();
+      } catch (err) {
+        alert((t.sendErrorMsg || "Could not send right now. Please check your connection or email directly.") + " (" + err.message + ")");
+      } finally {
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = t.sendQuestionBtn || "SEND QUESTION";
+        }
+      }
     }
 
     function openFeatures(gameKey) {
@@ -1622,11 +1643,12 @@
       }
     }
 
-    function submitPayment(e) {
+    async function submitPayment(e) {
       e.preventDefault();
       const lang = localStorage.getItem("sheoLanguage") || "en";
       const t = translations[lang] || translations.en;
       const planLabel = getFormattedPlanLabel(t);
+      const submitBtn = e.target.querySelector(".confirm-pay-btn");
 
       const payerName = document.getElementById("payerName")?.value.trim() || "Unknown";
       const payerPhone = document.getElementById("payerPhone")?.value.trim() || "";
@@ -1636,30 +1658,49 @@
       const paymentMethod = selectedMethodEl ? selectedMethodEl.textContent.trim().split("\n")[0] : "Selected Method";
       const buyerInfo = payerPhone || payerEmail || (cardNumber ? `Card ending ${cardNumber.slice(-4)}` : "Not provided");
 
-      document.getElementById("paySuccessText").textContent =
-        `${t.paySuccessMsg || translations.en.paySuccessMsg} (${planLabel} - ${currentBundlePrice})`;
-      document.getElementById("paymentFormContainer").style.display = "none";
-      document.getElementById("paymentSuccess").style.display = "block";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.sendingBtn || "SENDING...";
+      }
 
-      fetch(FORMSUBMIT_ENDPOINT, {
-        method: "POST",
-        keepalive: true,
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `SHEO Bundle Purchase: ${payerName} bought ${planLabel} (${currentBundlePrice})`,
-          _template: "table",
-          Notification: `${payerName} bought ${planLabel}`,
-          Buyer_Name: payerName,
-          Bundle: planLabel,
-          Price: currentBundlePrice,
-          Payment_Method: paymentMethod,
-          Contact_Or_Wallet: buyerInfo,
-          Language: lang
-        })
-      }).catch(() => {});
+      try {
+        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `SHEO Bundle Purchase: ${payerName} bought ${planLabel} (${currentBundlePrice})`,
+            _template: "table",
+            _captcha: "false",
+            Notification: `${payerName} bought ${planLabel}`,
+            Buyer_Name: payerName,
+            Bundle: planLabel,
+            Price: currentBundlePrice,
+            Payment_Method: paymentMethod,
+            Contact_Or_Wallet: buyerInfo,
+            Language: lang
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false || data.success === "false") {
+          throw new Error(data.message || "Request failed");
+        }
+
+        document.getElementById("paySuccessText").textContent =
+          `${t.paySuccessMsg || translations.en.paySuccessMsg} (${planLabel} - ${currentBundlePrice})`;
+        document.getElementById("paymentFormContainer").style.display = "none";
+        document.getElementById("paymentSuccess").style.display = "block";
+      } catch (err) {
+        alert((t.sendErrorMsg || "Could not send right now. Please check your connection or email directly.") + " (" + err.message + ")");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t.payNow || "PAY NOW";
+        }
+      }
     }
 
     function changeLanguage(lang){
