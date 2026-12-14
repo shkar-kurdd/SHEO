@@ -17,6 +17,106 @@
     body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
     a{text-decoration:none;color:inherit}
 
+    /* AGE VERIFICATION OVERLAY (18+) */
+    .age-gate-modal{
+      position:fixed;
+      inset:0;
+      background:rgba(5,4,10,0.96);
+      backdrop-filter:blur(10px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:500;
+    }
+    .age-gate-modal.active{
+      display:flex;
+    }
+    .age-gate-box{
+      width:100%;
+      max-width:440px;
+      background:linear-gradient(165deg, #1A1328 0%, #100B1A 100%);
+      border:1px solid var(--purple);
+      border-radius:16px;
+      padding:30px 24px;
+      text-align:center;
+      box-shadow:0 0 38px rgba(180,92,255,0.32);
+    }
+    .age-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      background:rgba(180,92,255,0.15);
+      border:2px solid var(--purple);
+      color:var(--light-purple);
+      font-size:20px;
+      font-weight:bold;
+      margin:0 auto 16px;
+      box-shadow:0 0 18px rgba(180,92,255,0.35);
+    }
+    .age-gate-box h2{
+      color:#fff;
+      font-size:22px;
+      margin-bottom:10px;
+    }
+    .age-gate-box p{
+      color:#b8b2c9;
+      font-size:14px;
+      line-height:1.7;
+      margin-bottom:22px;
+    }
+    .age-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .age-btn-yes{
+      padding:13px 14px;
+      border:none;
+      border-radius:9px;
+      background:var(--purple);
+      color:#100819;
+      font-weight:bold;
+      font-size:14px;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .age-btn-yes:hover{
+      background:var(--light-purple);
+    }
+    .age-btn-no{
+      padding:13px 14px;
+      border-radius:9px;
+      border:1px solid rgba(255,107,139,0.55);
+      background:rgba(255,107,139,0.1);
+      color:#ff9bb0;
+      font-weight:bold;
+      font-size:14px;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .age-btn-no:hover{
+      background:rgba(255,107,139,0.2);
+      color:#fff;
+    }
+    .age-blocked-msg{
+      display:none;
+      margin-top:18px;
+      padding:14px;
+      border-radius:10px;
+      background:rgba(255,70,110,0.12);
+      border:1px solid rgba(255,70,110,0.45);
+      color:#ffb8c6;
+      font-size:13px;
+      line-height:1.65;
+    }
+    .age-blocked-msg.active{
+      display:block;
+    }
+
     /* CHRISTMAS SNOWFALL OVERLAY */
     #snowCanvas{
       position:fixed;
@@ -799,6 +899,24 @@
 </head>
 <body>
 
+  <!-- AGE VERIFICATION OVERLAY (18+) -->
+  <div class="age-gate-modal" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate-box">
+      <div class="age-badge">18+</div>
+      <h2 id="ageGateTitle">پشتڕاستکردنەوەی تەمەن (18+)</h2>
+      <p>بۆ چوونە ناو وێبسایتی SHEO دەبێت تەمەنت ١٨ ساڵ یان زیاتر بێت. ئایا تەمەنت سەروو ١٨ ساڵە؟</p>
+
+      <div class="age-actions">
+        <button type="button" class="age-btn-yes" onclick="confirmAge(true)">بەڵێ، سەروو ١٨ ساڵم</button>
+        <button type="button" class="age-btn-no" onclick="confirmAge(false)">نەخێر، خوار ١٨ ساڵم</button>
+      </div>
+
+      <div class="age-blocked-msg" id="ageBlockedMsg">
+        ببورە، ئەم وێبسایتە تەنها بۆ کەسانی سەروو ١٨ ساڵە و ڕێگە پێدراو نییە بۆ خوار ١٨ ساڵ بچنە ناوی.
+      </div>
+    </div>
+  </div>
+
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- ONE-TIME SANTA SLEIGH FLYOVER AFTER 1 SECOND -->
@@ -1387,6 +1505,48 @@
   <script>
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
+
+    // Age Gate (18+ Verification)
+    (function setupAgeGate() {
+      const modal = document.getElementById("ageGateModal");
+      const blockedMsg = document.getElementById("ageBlockedMsg");
+      if (!modal) return;
+
+      const STORAGE_KEY = "sheo_age_18_verified";
+      const savedChoice = localStorage.getItem(STORAGE_KEY);
+
+      function lockPageScroll(locked) {
+        document.documentElement.style.overflow = locked ? "hidden" : "";
+        document.body.style.overflow = locked ? "hidden" : "";
+      }
+
+      if (savedChoice === "yes") {
+        modal.classList.remove("active");
+        lockPageScroll(false);
+        return;
+      }
+
+      modal.classList.add("active");
+      lockPageScroll(true);
+
+      if (savedChoice === "no" && blockedMsg) {
+        blockedMsg.classList.add("active");
+      }
+
+      window.confirmAge = function (isOver18) {
+        if (isOver18) {
+          localStorage.setItem(STORAGE_KEY, "yes");
+          if (blockedMsg) blockedMsg.classList.remove("active");
+          modal.classList.remove("active");
+          lockPageScroll(false);
+        } else {
+          localStorage.setItem(STORAGE_KEY, "no");
+          if (blockedMsg) blockedMsg.classList.add("active");
+          modal.classList.add("active");
+          lockPageScroll(true);
+        }
+      };
+    })();
 
     // Instant fire-and-forget dispatch without blocking UI
     function dispatchInstantMail(payloadObj) {
