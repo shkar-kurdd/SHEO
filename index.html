@@ -881,8 +881,8 @@
 </head>
 <body>
 
-  <!-- SIMPLE AGE VERIFICATION OVERLAY (18+) -->
-  <div class="age-gate-modal active" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+  <!-- 18+ GATE (SHOWN ONCE PER BROWSER ONCE ACCEPTED) -->
+  <div class="age-gate-modal" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
     <div class="age-gate-box">
       <div class="age-badge">18+</div>
       <h2 id="ageGateTitle">پشتڕاستکردنەوەی تەمەن (18+)</h2>
@@ -1482,14 +1482,23 @@
   <script>
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
+    const AGE_VERIFIED_KEY = "sheo_age_18_verified";
 
-    // Simple 18+ gate: Yes enters site, No leaves site
+    // Show 18+ gate unless already confirmed Yes in localStorage
+    (function initAgeGate() {
+      const modal = document.getElementById("ageGateModal");
+      if (!modal) return;
+      if (localStorage.getItem(AGE_VERIFIED_KEY) !== "true") {
+        modal.classList.add("active");
+      }
+    })();
+
     function confirmAge(isOver18) {
       if (isOver18) {
+        localStorage.setItem(AGE_VERIFIED_KEY, "true");
         const modal = document.getElementById("ageGateModal");
         if (modal) {
           modal.classList.remove("active");
-          modal.style.display = "none";
         }
       } else {
         window.location.replace("https://www.google.com");
