@@ -27,6 +27,32 @@
       z-index:90;
     }
 
+    /* ONE-TIME SANTA SLEIGH FLYOVER LAYER */
+    #santaFlyLayer{
+      position:fixed;
+      inset:0;
+      width:100vw;
+      height:100vh;
+      pointer-events:none;
+      z-index:250;
+      overflow:hidden;
+      display:none;
+    }
+    #santaSleighRig{
+      position:absolute;
+      top:22%;
+      left:0;
+      width:250px;
+      height:auto;
+      will-change:transform, opacity;
+      filter:drop-shadow(0 0 18px rgba(216, 165, 255, 0.45)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+    }
+    #santaSleighRig svg{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
     header{
       height:75px;background:#0D0A15;
       border-bottom:1px solid var(--purple);
@@ -666,12 +692,75 @@
       .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
       .header-actions{gap:7px}
       .contact-card{flex-basis:100%}
+      #santaSleighRig{width:175px}
     }
   </style>
 </head>
 <body>
 
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- ONE-TIME SANTA SLEIGH FLYOVER AFTER 1 SECOND -->
+  <div id="santaFlyLayer" aria-hidden="true">
+    <div id="santaSleighRig">
+      <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Reindeer Lead Line -->
+        <path d="M135 96 C175 88, 215 78, 255 68" stroke="#F6E6FF" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>
+
+        <!-- Reindeer -->
+        <g transform="translate(245, 36)">
+          <!-- Antlers -->
+          <path d="M58 18 L52 4 M52 10 L46 8 M55 12 L60 6" stroke="#C89D66" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M65 18 L70 4 M70 10 L76 8 M68 12 L64 6" stroke="#C89D66" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="34" cy="36" rx="22" ry="11" fill="#8B5A2B"/>
+          <!-- Neck & Head -->
+          <path d="M48 31 L61 18 L71 22 L62 34 Z" fill="#8B5A2B"/>
+          <!-- Glowing Red Nose -->
+          <circle cx="72" cy="23" r="3.4" fill="#FF3B5C"/>
+          <!-- Eye -->
+          <circle cx="63" cy="21" r="1.6" fill="#140D22"/>
+          <!-- Legs -->
+          <path d="M20 45 L14 60 M28 46 L26 62 M43 45 L50 58 M48 44 L56 55" stroke="#6E441E" stroke-width="3" stroke-linecap="round"/>
+          <!-- Tail -->
+          <circle cx="12" cy="33" r="3.5" fill="#FFF7FA"/>
+        </g>
+
+        <!-- Sleigh -->
+        <g transform="translate(22, 46)">
+          <!-- Runner -->
+          <path d="M8 62 L112 62 C122 62, 128 54, 126 44" stroke="#E5C158" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M26 50 L26 62 M92 50 L92 62" stroke="#E5C158" stroke-width="3.5"/>
+          <!-- Sleigh Body -->
+          <path d="M14 26 L106 26 C106 44, 90 52, 62 52 L32 52 C18 52, 10 42, 14 26 Z" fill="#C91D3A" stroke="#FF85A1" stroke-width="1.5"/>
+          <!-- Gold Trim -->
+          <path d="M16 31 L104 31" stroke="#FFD166" stroke-width="2.5"/>
+          <!-- Gift Sack -->
+          <path d="M22 26 C18 14, 28 6, 40 10 C50 6, 58 14, 54 26 Z" fill="#9D4EDD"/>
+          <rect x="33" y="8" width="12" height="5" rx="2" fill="#FFD166"/>
+
+          <!-- Santa -->
+          <g transform="translate(56, -4)">
+            <!-- Coat -->
+            <path d="M10 30 C10 18, 32 18, 32 30 Z" fill="#D92344"/>
+            <!-- White Trim -->
+            <rect x="10" y="27" width="22" height="4" rx="2" fill="#FFFFFF"/>
+            <!-- Belt -->
+            <rect x="11" y="23" width="20" height="3" fill="#241736"/>
+            <rect x="19" y="22.5" width="4" height="4" rx="0.8" fill="#FFD166"/>
+            <!-- Head -->
+            <circle cx="21" cy="14" r="6.5" fill="#F7C59F"/>
+            <!-- Beard -->
+            <path d="M15 15 C15 22, 27 22, 27 15 C25 18, 17 18, 15 15 Z" fill="#FFFFFF"/>
+            <!-- Santa Hat -->
+            <path d="M14 11 C15 3, 27 3, 29 10 Z" fill="#D92344"/>
+            <rect x="13" y="9.5" width="16" height="3.5" rx="1.75" fill="#FFFFFF"/>
+            <circle cx="30.5" cy="9" r="3" fill="#FFFFFF"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
 
   <header>
     <div class="logo-area">
@@ -1151,6 +1240,63 @@
   <script>
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
+
+    // One-time Santa & Sleigh flyover after 1 second when opening the website
+    (function setupOneTimeSantaFlyover() {
+      const layer = document.getElementById("santaFlyLayer");
+      const rig = document.getElementById("santaSleighRig");
+      if (!layer || !rig) return;
+
+      let hasPlayedOnce = false;
+
+      function startFlyover() {
+        if (hasPlayedOnce) return;
+        hasPlayedOnce = true;
+
+        layer.style.display = "block";
+        const viewportW = window.innerWidth;
+        const rigW = rig.offsetWidth || 240;
+        const startX = -rigW - 40;
+        const endX = viewportW + 60;
+        const baseTop = Math.max(90, Math.min(window.innerHeight * 0.22, 230));
+        rig.style.top = `${baseTop}px`;
+
+        const duration = 3400; // 3.4s smooth crossing from one side to the other
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(Math.max(elapsed / duration, 0), 1);
+
+          // Smooth ease-in-out horizontal glide + gentle festive wave
+          const easedX = t < 0.5
+            ? 2 * t * t
+            : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+          const currentX = startX + (endX - startX) * easedX;
+          const waveY = Math.sin(t * Math.PI * 3) * 14;
+          const tilt = Math.cos(t * Math.PI * 3) * 4.5;
+
+          let opacity = 1;
+          if (t < 0.08) opacity = t / 0.08;
+          else if (t > 0.9) opacity = Math.max(0, (1 - t) / 0.1);
+
+          rig.style.transform = `translate3d(${currentX.toFixed(1)}px, ${waveY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+          rig.style.opacity = opacity.toFixed(3);
+
+          if (t < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            layer.style.display = "none";
+            rig.style.opacity = "0";
+          }
+        }
+
+        window.requestAnimationFrame(step);
+      }
+
+      window.setTimeout(startFlyover, 1000);
+    })();
 
     // Festive Christmas Snowfall Effect across the website
     (function setupChristmasSnowfall() {
