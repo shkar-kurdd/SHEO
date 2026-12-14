@@ -92,16 +92,36 @@
     }
 
     header{
-      height:75px;background:#0D0A15;
+      min-height:75px;
+      background:#0D0A15;
       border-bottom:1px solid var(--purple);
-      display:flex;align-items:center;justify-content:space-between;
-      padding:0 5%;position:sticky;top:0;z-index:100;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:8px 4%;
+      position:sticky;
+      top:0;
+      z-index:100;
     }
-    .logo-area{display:flex;align-items:center;gap:10px;cursor:pointer}
+    .header-left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+      flex:1;
+    }
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:9px;
+      cursor:pointer;
+      flex-shrink:0;
+    }
     .logo{
-      width:50px;height:50px;border-radius:50%;
+      width:44px;height:44px;border-radius:50%;
       border:2px solid var(--purple);
-      box-shadow:0 0 15px var(--purple);
+      box-shadow:0 0 14px var(--purple);
       overflow:hidden;flex-shrink:0;
       background:#0D0A15;
     }
@@ -109,20 +129,57 @@
       width:100%;height:100%;
       object-fit:cover;display:block;
     }
-    .brand{font-weight:bold;font-size:19px}
-    .brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
+    .brand{font-weight:bold;font-size:17px;line-height:1.1}
+    .brand small{display:block;color:#aaa;font-size:9px;margin-top:3px}
 
-    .header-actions{display:flex;align-items:center;gap:10px}
+    /* HEADER ICON MENU IN LINE WITH LOGO */
+    .header-icon-menu{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      overflow-x:auto;
+      scrollbar-width:none;
+      padding:2px 0;
+    }
+    .header-icon-menu::-webkit-scrollbar{display:none}
+    .header-menu-icon-btn{
+      width:34px;
+      height:34px;
+      border-radius:9px;
+      background:#171222;
+      border:1px solid rgba(180,92,255,0.42);
+      color:var(--light-purple);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:15px;
+      line-height:1;
+      flex-shrink:0;
+      cursor:pointer;
+      transition:all 0.22s ease;
+      box-shadow:inset 0 0 8px rgba(180,92,255,0.12);
+    }
+    .header-menu-icon-btn:hover,
+    .header-menu-icon-btn.active{
+      border-color:var(--purple);
+      background:#26183b;
+      color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 0 12px rgba(180,92,255,0.42);
+    }
+
+    .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
     .lang-select{
       background:#171222;color:white;
       border:1px solid var(--purple);border-radius:8px;
-      padding:10px 7px;font-size:13px;cursor:pointer;
-      max-width:150px;
+      padding:9px 6px;font-size:12px;cursor:pointer;
+      max-width:118px;
     }
     .menu-btn{
       background:none;color:var(--purple);
       border:1px solid var(--purple);border-radius:8px;
-      padding:7px 13px;font-size:25px;cursor:pointer;
+      padding:5px 11px;font-size:22px;cursor:pointer;
+      line-height:1;
     }
 
     .overlay{
@@ -140,7 +197,7 @@
     .sidebar.active{transform:translateX(0)}
     .sidebar h2{color:var(--purple);margin:35px 0}
     .sidebar a{
-      display:block;padding:17px 10px;
+      display:flex;align-items:center;gap:10px;padding:16px 10px;
       border-bottom:1px solid #ffffff18;
     }
     .sidebar a:hover{color:var(--light-purple)}
@@ -726,9 +783,15 @@
       .hero-banner{aspect-ratio:3/2}
       .showcase-stage{max-height:320px}
       section{padding:50px 5%}
-      .brand{font-size:16px}
-      .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
-      .header-actions{gap:7px}
+      .logo{width:38px;height:38px}
+      .brand{font-size:15px}
+      .brand small{display:none}
+      .header-left{gap:7px}
+      .header-icon-menu{gap:4px}
+      .header-menu-icon-btn{width:28px;height:28px;font-size:13px;border-radius:7px}
+      .lang-select{padding:8px 3px;font-size:11px;max-width:96px}
+      .header-actions{gap:5px}
+      .menu-btn{padding:4px 8px;font-size:19px}
       .contact-card{flex-basis:100%}
       #santaSleighRig{width:490px}
     }
@@ -843,15 +906,19 @@
   </div>
 
   <header>
-    <a href="#home" class="logo-area" onclick="resetToOfficialHome(event)">
-      <div class="logo">
-        <img src="file_000000001a008210a027f25ac6be47bd.png" alt="SHEO Logo" />
-      </div>
-      <div class="brand">
-        SHEO
-        <small>Shkar Engine Owning</small>
-      </div>
-    </a>
+    <div class="header-left">
+      <a href="#home" class="logo-area" onclick="resetToOfficialHome(event)">
+        <div class="logo">
+          <img src="file_000000001a008210a027f25ac6be47bd.png" alt="SHEO Logo" />
+        </div>
+        <div class="brand">
+          SHEO
+          <small>Shkar Engine Owning</small>
+        </div>
+      </a>
+
+      <div class="header-icon-menu" id="headerIconMenu" role="navigation" aria-label="Menu Icons"></div>
+    </div>
 
     <div class="header-actions">
       <select id="language" class="lang-select" onchange="changeLanguage(this.value)">
@@ -880,12 +947,12 @@
   <aside class="sidebar" id="sidebar">
     <button class="close-btn" onclick="closeMenu()">×</button>
     <h2 data-i18n="menu">SHEO MENU</h2>
-    <a href="#home" onclick="closeMenu()" data-i18n="home">Home</a>
-    <a href="#features" onclick="closeMenu()" data-i18n="features">Features</a>
-    <a href="#premium" onclick="closeMenu()" data-i18n="premium">Premium</a>
-    <a href="#tutorials" onclick="closeMenu()" data-i18n="tutorials2">Action</a>
-    <a href="#support" onclick="closeMenu()" data-i18n="support">Support</a>
-    <a href="#contact" onclick="closeMenu()" data-i18n="contact">Contact</a>
+    <a href="#home" onclick="closeMenu()"><span>🏠</span><span data-i18n="home">Home</span></a>
+    <a href="#features" onclick="closeMenu()"><span>✨</span><span data-i18n="features">Features</span></a>
+    <a href="#premium" onclick="closeMenu()"><span>👑</span><span data-i18n="premium">Premium</span></a>
+    <a href="#tutorials" onclick="closeMenu()"><span>🎮</span><span data-i18n="tutorials2">Action</span></a>
+    <a href="#support" onclick="closeMenu()"><span>🎧</span><span data-i18n="support">Support</span></a>
+    <a href="#contact" onclick="closeMenu()"><span>✉️</span><span data-i18n="contact">Contact</span></a>
   </aside>
 
   <div class="hero-banner" id="home">
@@ -1442,7 +1509,6 @@
           rig.style.transform = `translate3d(${currentX.toFixed(1)}px, ${waveY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
           rig.style.opacity = opacity.toFixed(3);
 
-          // Spawn "Ho Ho Ho" behind the sleigh while crossing the visible screen
           if (t > 0.06 && t < 0.88 && now - lastHoSpawn > 520) {
             lastHoSpawn = now;
             const trailX = currentX - 20;
@@ -1475,7 +1541,6 @@
       window.setTimeout(() => startFlyover(false), 1000);
     })();
 
-    // Return to official Home at top and replay fresh entrance animation when clicking the logo
     function resetToOfficialHome(e) {
       if (e) e.preventDefault();
       closeMenu();
@@ -1500,7 +1565,7 @@
       }
     }
 
-    // Festive Snowflake Effect across the website (real crystal snowflakes, not plain dots)
+    // Festive Snowflake Effect across the website
     (function setupChristmasSnowfall() {
       const canvas = document.getElementById("snowCanvas");
       if (!canvas) return;
@@ -1730,6 +1795,44 @@
 
       updateHeroEffect();
     })();
+
+    // Render header emoji menu buttons & jump smoothly to sections
+    const headerMenuItems = [
+      { id: "home", emoji: "🏠", labelKey: "home" },
+      { id: "features", emoji: "✨", labelKey: "features" },
+      { id: "premium", emoji: "👑", labelKey: "premium" },
+      { id: "tutorials", emoji: "🎮", labelKey: "tutorials2" },
+      { id: "support", emoji: "🎧", labelKey: "support" },
+      { id: "contact", emoji: "✉️", labelKey: "contact" }
+    ];
+
+    function navigateToSection(sectionId, btnEl) {
+      document.querySelectorAll(".header-menu-icon-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderHeaderIconMenu(lang) {
+      const container = document.getElementById("headerIconMenu");
+      if (!container) return;
+      const t = translations[lang] || translations.en;
+      container.innerHTML = "";
+
+      headerMenuItems.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "header-menu-icon-btn" + (idx === 0 ? " active" : "");
+        btn.textContent = item.emoji;
+        const label = t[item.labelKey] || item.id;
+        btn.title = label;
+        btn.setAttribute("aria-label", label);
+        btn.onclick = () => navigateToSection(item.id, btn);
+        container.appendChild(btn);
+      });
+    }
 
     const bundleFeaturesData = {
       warzone: {
@@ -2151,6 +2254,7 @@
         if(t[key]) el.placeholder=t[key];
       });
       document.getElementById("selectedBundleName").textContent = getFormattedPlanLabel(t);
+      renderHeaderIconMenu(lang);
       localStorage.setItem("sheoLanguage",lang);
     }
 
