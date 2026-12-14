@@ -17,17 +17,17 @@
     body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
     a{text-decoration:none;color:inherit}
 
-    /* AGE VERIFICATION OVERLAY (18+) */
+    /* STRICT AGE VERIFICATION OVERLAY (18+) */
     .age-gate-modal{
       position:fixed;
       inset:0;
-      background:rgba(5,4,10,0.96);
-      backdrop-filter:blur(10px);
+      background:rgba(4,3,9,0.99);
+      backdrop-filter:blur(12px);
       display:none;
       align-items:center;
       justify-content:center;
       padding:20px;
-      z-index:500;
+      z-index:9999;
     }
     .age-gate-modal.active{
       display:flex;
@@ -73,6 +73,9 @@
       grid-template-columns:1fr 1fr;
       gap:12px;
     }
+    .age-actions.locked-hidden{
+      display:none !important;
+    }
     .age-btn-yes{
       padding:13px 14px;
       border:none;
@@ -104,14 +107,14 @@
     }
     .age-blocked-msg{
       display:none;
-      margin-top:18px;
-      padding:14px;
+      margin-top:8px;
+      padding:16px;
       border-radius:10px;
-      background:rgba(255,70,110,0.12);
-      border:1px solid rgba(255,70,110,0.45);
-      color:#ffb8c6;
-      font-size:13px;
-      line-height:1.65;
+      background:rgba(255,70,110,0.14);
+      border:1px solid rgba(255,70,110,0.55);
+      color:#ffc2ce;
+      font-size:14px;
+      line-height:1.75;
     }
     .age-blocked-msg.active{
       display:block;
@@ -899,20 +902,20 @@
 </head>
 <body>
 
-  <!-- AGE VERIFICATION OVERLAY (18+) -->
-  <div class="age-gate-modal" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+  <!-- STRICT AGE VERIFICATION OVERLAY (18+) -->
+  <div class="age-gate-modal active" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
     <div class="age-gate-box">
       <div class="age-badge">18+</div>
       <h2 id="ageGateTitle">پشتڕاستکردنەوەی تەمەن (18+)</h2>
-      <p>بۆ چوونە ناو وێبسایتی SHEO دەبێت تەمەنت ١٨ ساڵ یان زیاتر بێت. ئایا تەمەنت سەروو ١٨ ساڵە؟</p>
+      <p id="ageGateDesc">بۆ چوونە ناو وێبسایتی SHEO دەبێت تەمەنت ١٨ ساڵ یان زیاتر بێت. ئایا تەمەنت سەروو ١٨ ساڵە؟</p>
 
-      <div class="age-actions">
-        <button type="button" class="age-btn-yes" onclick="confirmAge(true)">بەڵێ، سەروو ١٨ ساڵم</button>
-        <button type="button" class="age-btn-no" onclick="confirmAge(false)">نەخێر، خوار ١٨ ساڵم</button>
+      <div class="age-actions" id="ageActionsBox">
+        <button type="button" class="age-btn-yes" id="ageYesBtn" onclick="confirmAge(true)">بەڵێ، سەروو ١٨ ساڵم</button>
+        <button type="button" class="age-btn-no" id="ageNoBtn" onclick="confirmAge(false)">نەخێر، خوار ١٨ ساڵم</button>
       </div>
 
       <div class="age-blocked-msg" id="ageBlockedMsg">
-        ببورە، ئەم وێبسایتە تەنها بۆ کەسانی سەروو ١٨ ساڵە و ڕێگە پێدراو نییە بۆ خوار ١٨ ساڵ بچنە ناوی.
+        وێبسایتەکە تەواو لۆک کرا! چونکە تەمەنت خوار ١٨ ساڵە ڕێگەت پێنادرێت بێیتە ناو وێبسایتەکە. ئەگەر لە وێبسایتەکە بچیتە دەرەوە و دووبارە بێیتەوە، هەر بە لۆککراوی دەمێنێتەوە تا لە سەرەتاوە تاقی دەکەیتەوە.
       </div>
     </div>
   </div>
@@ -1506,43 +1509,65 @@
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
 
-    // Age Gate (18+ Verification)
+    // Strict Per-Visit Age Gate (18+): Never persists across visits; locks out completely if under 18
     (function setupAgeGate() {
       const modal = document.getElementById("ageGateModal");
+      const actionsBox = document.getElementById("ageActionsBox");
       const blockedMsg = document.getElementById("ageBlockedMsg");
       if (!modal) return;
 
-      const STORAGE_KEY = "sheo_age_18_verified";
-      const savedChoice = localStorage.getItem(STORAGE_KEY);
+      // Remove any old persistent storage key so every new visit/re-entry starts fresh
+      try { localStorage.removeItem("sheo_age_18_verified"); } catch (_) {}
+
+      let isPermanentlyLockedThisVisit = false;
 
       function lockPageScroll(locked) {
         document.documentElement.style.overflow = locked ? "hidden" : "";
         document.body.style.overflow = locked ? "hidden" : "";
       }
 
-      if (savedChoice === "yes") {
-        modal.classList.remove("active");
-        lockPageScroll(false);
-        return;
-      }
-
       modal.classList.add("active");
       lockPageScroll(true);
 
-      if (savedChoice === "no" && blockedMsg) {
-        blockedMsg.classList.add("active");
-      }
+      // Keep overlay active if someone tries to tamper with styles or escape keys
+      const guardObserver = new MutationObserver(() => {
+        if (isPermanentlyLockedThisVisit || !modal.dataset.unlocked) {
+          modal.classList.add("active");
+          modal.style.display = "flex";
+          lockPageScroll(true);
+          if (isPermanentlyLockedThisVisit && actionsBox) {
+            actionsBox.remove();
+          }
+        }
+      });
+      guardObserver.observe(modal, { attributes: true, attributeFilter: ["class", "style"] });
+
+      window.addEventListener("keydown", (e) => {
+        if (!modal.dataset.unlocked && (e.key === "Escape" || e.key === "Tab")) {
+          e.preventDefault();
+        }
+      });
 
       window.confirmAge = function (isOver18) {
+        if (isPermanentlyLockedThisVisit) return;
+
         if (isOver18) {
-          localStorage.setItem(STORAGE_KEY, "yes");
-          if (blockedMsg) blockedMsg.classList.remove("active");
+          modal.dataset.unlocked = "true";
           modal.classList.remove("active");
+          modal.style.display = "none";
           lockPageScroll(false);
         } else {
-          localStorage.setItem(STORAGE_KEY, "no");
-          if (blockedMsg) blockedMsg.classList.add("active");
+          // Under 18: remove choice buttons completely and lock the site for this visit
+          isPermanentlyLockedThisVisit = true;
+          if (actionsBox) {
+            actionsBox.classList.add("locked-hidden");
+            actionsBox.remove();
+          }
+          if (blockedMsg) {
+            blockedMsg.classList.add("active");
+          }
           modal.classList.add("active");
+          modal.style.display = "flex";
           lockPageScroll(true);
         }
       };
