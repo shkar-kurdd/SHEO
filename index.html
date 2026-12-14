@@ -43,13 +43,13 @@
       font-family:'Trebuchet MS', Georgia, serif;
       font-weight:900;
       font-style:italic;
-      letter-spacing:2px;
+      letter-spacing:1.5px;
       color:#FFE45E;
-      -webkit-text-stroke:1.4px rgba(120, 68, 0, 0.82);
+      -webkit-text-stroke:1.3px rgba(120, 68, 0, 0.8);
       text-shadow:
-        0 0 16px rgba(255, 215, 0, 0.95),
-        0 0 32px rgba(255, 185, 15, 0.8),
-        0 6px 18px rgba(0, 0, 0, 0.92);
+        0 0 14px rgba(255, 215, 0, 0.95),
+        0 0 28px rgba(255, 185, 15, 0.78),
+        0 5px 16px rgba(0, 0, 0, 0.9);
       pointer-events:none;
       user-select:none;
       will-change:transform, opacity;
@@ -59,15 +59,13 @@
       position:absolute;
       top:14%;
       left:0;
-      width:440px;
+      width:365px;
       aspect-ratio:4/3;
-      border-radius:24px;
+      border-radius:16px;
       overflow:hidden;
       will-change:transform, opacity;
-      mix-blend-mode:lighten;
-      -webkit-mask-image:radial-gradient(ellipse 76% 74% at 50% 50%, #000 62%, rgba(0,0,0,0.55) 82%, transparent 100%);
-      mask-image:radial-gradient(ellipse 76% 74% at 50% 50%, #000 62%, rgba(0,0,0,0.55) 82%, transparent 100%);
-      filter:drop-shadow(0 0 28px rgba(216, 165, 255, 0.45));
+      border:1px solid rgba(216, 165, 255, 0.35);
+      box-shadow:0 0 24px rgba(0, 0, 0, 0.75), 0 12px 26px rgba(0, 0, 0, 0.85);
     }
     #santaSleighRig img{
       width:100%;
@@ -75,6 +73,7 @@
       object-fit:cover;
       display:block;
       transform:scaleX(-1);
+      filter:grayscale(100%) contrast(1.06);
       user-select:none;
     }
 
@@ -717,7 +716,7 @@
       .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
       .header-actions{gap:7px}
       .contact-card{flex-basis:100%}
-      #santaSleighRig{width:290px}
+      #santaSleighRig{width:240px}
     }
   </style>
 </head>
@@ -725,7 +724,7 @@
 
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- ONE-TIME SANTA SLEIGH FLYOVER AFTER 1 SECOND (LEFT TO RIGHT WITH 37300.jpg + Ho Ho Ho) -->
+  <!-- ONE-TIME SANTA SLEIGH FLYOVER AFTER 1 SECOND (LEFT TO RIGHT WITH BLACK & WHITE 37300.jpg + 3x Ho Ho Ho) -->
   <div id="santaFlyLayer" aria-hidden="true">
     <div id="santaSleighRig">
       <img src="37300.jpg" alt="Santa Sleigh Flyover" />
@@ -1211,7 +1210,7 @@
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
 
-    // One-time Santa image flyover left-to-right after 1 second leaving "Ho Ho Ho" pop behind
+    // One-time Santa image flyover left-to-right after 1 second leaving 3x "Ho Ho Ho" pops behind
     (function setupOneTimeSantaFlyover() {
       const layer = document.getElementById("santaFlyLayer");
       const rig = document.getElementById("santaSleighRig");
@@ -1232,9 +1231,9 @@
           x,
           y,
           createdAt: performance.now(),
-          popDurationMs: 220,
-          holdDurationMs: 650,
-          fadeDurationMs: 650
+          popDurationMs: 180,
+          holdDurationMs: 460,
+          fadeDurationMs: 550
         });
       }
 
@@ -1281,15 +1280,20 @@
 
         layer.style.display = "block";
         const viewportW = window.innerWidth;
-        const rigW = rig.offsetWidth || (viewportW < 768 ? 290 : 440);
+        const rigW = rig.offsetWidth || (viewportW < 768 ? 240 : 365);
         const startX = -rigW - 60;
         const endX = viewportW + 100;
         const baseTop = Math.max(80, Math.min(window.innerHeight * 0.14, 190));
         rig.style.top = `${baseTop}px`;
 
-        const duration = 4000;
+        const duration = 4200;
         const startTime = performance.now();
-        let hasSpawnedHoHoHo = false;
+
+        const popTriggers = [
+          { t: 0.18, fired: false },
+          { t: 0.36, fired: false },
+          { t: 0.54, fired: false }
+        ];
 
         function step(now) {
           const elapsed = now - startTime;
@@ -1310,13 +1314,16 @@
           rig.style.transform = `translate3d(${currentX.toFixed(1)}px, ${waveY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
           rig.style.opacity = opacity.toFixed(3);
 
-          if (!hasSpawnedHoHoHo && t >= 0.30) {
-            hasSpawnedHoHoHo = true;
-            const isMobile = window.innerWidth < 768;
-            const trailX = Math.max(20, currentX - (isMobile ? 10 : 30));
-            const trailY = baseTop + waveY + (isMobile ? 120 : 185);
-            const fontSize = isMobile ? 28 : 42;
-            spawnGoldenHoPop(trailX, trailY, fontSize);
+          for (let idx = 0; idx < popTriggers.length; idx++) {
+            const trig = popTriggers[idx];
+            if (!trig.fired && t >= trig.t) {
+              trig.fired = true;
+              const isMobile = window.innerWidth < 768;
+              const trailX = Math.max(16, currentX - (isMobile ? 4 : 12));
+              const trailY = baseTop + waveY + (isMobile ? 95 : 140);
+              const fontSize = isMobile ? 24 : 34;
+              spawnGoldenHoPop(trailX, trailY, fontSize);
+            }
           }
 
           updateGoldenHoPops(now);
