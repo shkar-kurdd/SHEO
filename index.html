@@ -44,10 +44,11 @@
       font-weight:bold;
       font-style:italic;
       letter-spacing:1.5px;
-      color:#FFF3FF;
+      color:#FFE45E;
+      -webkit-text-stroke:1px rgba(130, 74, 0, 0.75);
       text-shadow:
-        0 0 14px rgba(216, 165, 255, 0.92),
-        0 0 28px rgba(180, 92, 255, 0.65),
+        0 0 14px rgba(255, 215, 0, 0.95),
+        0 0 28px rgba(255, 180, 10, 0.72),
         0 4px 14px rgba(0, 0, 0, 0.85);
       pointer-events:none;
       user-select:none;
@@ -58,7 +59,7 @@
       position:absolute;
       top:14%;
       left:0;
-      width:920px;
+      width:820px;
       max-width:none;
       height:auto;
       will-change:transform, opacity;
@@ -729,7 +730,7 @@
       .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
       .header-actions{gap:7px}
       .contact-card{flex-basis:100%}
-      #santaSleighRig{width:560px}
+      #santaSleighRig{width:490px}
     }
   </style>
 </head>
@@ -1375,7 +1376,7 @@
 
         layer.style.display = "block";
         const viewportW = window.innerWidth;
-        const rigW = rig.offsetWidth || (viewportW < 768 ? 560 : 920);
+        const rigW = rig.offsetWidth || (viewportW < 768 ? 490 : 820);
         const startX = -rigW - 60;
         const endX = viewportW + 100;
         const baseTop = Math.max(80, Math.min(window.innerHeight * 0.14, 190));
@@ -1408,7 +1409,7 @@
           if (t > 0.06 && t < 0.88 && now - lastHoSpawn > 520) {
             lastHoSpawn = now;
             const trailX = currentX - 20;
-            const trailY = baseTop + waveY + (window.innerWidth < 768 ? 95 : 148);
+            const trailY = baseTop + waveY + (window.innerWidth < 768 ? 85 : 132);
             const fontSize = window.innerWidth < 768 ? 26 : 38;
             spawnHoHoHo(trailX, trailY, fontSize);
           }
