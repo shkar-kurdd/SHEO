@@ -17,12 +17,11 @@
     body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
     a{text-decoration:none;color:inherit}
 
-    /* STRICT AGE VERIFICATION OVERLAY (18+) */
+    /* SIMPLE AGE VERIFICATION OVERLAY (18+) */
     .age-gate-modal{
       position:fixed;
       inset:0;
-      background:rgba(4,3,9,0.99);
-      backdrop-filter:blur(12px);
+      background:rgba(4,3,9,0.98);
       display:none;
       align-items:center;
       justify-content:center;
@@ -34,50 +33,46 @@
     }
     .age-gate-box{
       width:100%;
-      max-width:440px;
-      background:linear-gradient(165deg, #1A1328 0%, #100B1A 100%);
+      max-width:420px;
+      background:#150F22;
       border:1px solid var(--purple);
       border-radius:16px;
-      padding:30px 24px;
+      padding:28px 22px;
       text-align:center;
-      box-shadow:0 0 38px rgba(180,92,255,0.32);
+      box-shadow:0 0 30px rgba(180,92,255,0.25);
     }
     .age-badge{
       display:inline-flex;
       align-items:center;
       justify-content:center;
-      width:62px;
-      height:62px;
+      width:58px;
+      height:58px;
       border-radius:50%;
       background:rgba(180,92,255,0.15);
       border:2px solid var(--purple);
       color:var(--light-purple);
-      font-size:20px;
+      font-size:19px;
       font-weight:bold;
-      margin:0 auto 16px;
-      box-shadow:0 0 18px rgba(180,92,255,0.35);
+      margin:0 auto 14px;
     }
     .age-gate-box h2{
       color:#fff;
-      font-size:22px;
+      font-size:21px;
       margin-bottom:10px;
     }
     .age-gate-box p{
       color:#b8b2c9;
       font-size:14px;
-      line-height:1.7;
-      margin-bottom:22px;
+      line-height:1.65;
+      margin-bottom:20px;
     }
     .age-actions{
       display:grid;
       grid-template-columns:1fr 1fr;
       gap:12px;
     }
-    .age-actions.locked-hidden{
-      display:none !important;
-    }
     .age-btn-yes{
-      padding:13px 14px;
+      padding:12px 14px;
       border:none;
       border-radius:9px;
       background:var(--purple);
@@ -85,39 +80,23 @@
       font-weight:bold;
       font-size:14px;
       cursor:pointer;
-      transition:.25s;
     }
     .age-btn-yes:hover{
       background:var(--light-purple);
     }
     .age-btn-no{
-      padding:13px 14px;
+      padding:12px 14px;
       border-radius:9px;
       border:1px solid rgba(255,107,139,0.55);
-      background:rgba(255,107,139,0.1);
+      background:rgba(255,107,139,0.12);
       color:#ff9bb0;
       font-weight:bold;
       font-size:14px;
       cursor:pointer;
-      transition:.25s;
     }
     .age-btn-no:hover{
-      background:rgba(255,107,139,0.2);
+      background:rgba(255,107,139,0.22);
       color:#fff;
-    }
-    .age-blocked-msg{
-      display:none;
-      margin-top:8px;
-      padding:16px;
-      border-radius:10px;
-      background:rgba(255,70,110,0.14);
-      border:1px solid rgba(255,70,110,0.55);
-      color:#ffc2ce;
-      font-size:14px;
-      line-height:1.75;
-    }
-    .age-blocked-msg.active{
-      display:block;
     }
 
     /* CHRISTMAS SNOWFALL OVERLAY */
@@ -902,27 +881,22 @@
 </head>
 <body>
 
-  <!-- STRICT AGE VERIFICATION OVERLAY (18+) -->
+  <!-- SIMPLE AGE VERIFICATION OVERLAY (18+) -->
   <div class="age-gate-modal active" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
     <div class="age-gate-box">
       <div class="age-badge">18+</div>
       <h2 id="ageGateTitle">پشتڕاستکردنەوەی تەمەن (18+)</h2>
       <p id="ageGateDesc">بۆ چوونە ناو وێبسایتی SHEO دەبێت تەمەنت ١٨ ساڵ یان زیاتر بێت. ئایا تەمەنت سەروو ١٨ ساڵە؟</p>
-
-      <div class="age-actions" id="ageActionsBox">
-        <button type="button" class="age-btn-yes" id="ageYesBtn" onclick="confirmAge(true)">بەڵێ، سەروو ١٨ ساڵم</button>
-        <button type="button" class="age-btn-no" id="ageNoBtn" onclick="confirmAge(false)">نەخێر، خوار ١٨ ساڵم</button>
-      </div>
-
-      <div class="age-blocked-msg" id="ageBlockedMsg">
-        وێبسایتەکە تەواو لۆک کرا! چونکە تەمەنت خوار ١٨ ساڵە ڕێگەت پێنادرێت بێیتە ناو وێبسایتەکە. ئەگەر لە وێبسایتەکە بچیتە دەرەوە و دووبارە بێیتەوە، هەر بە لۆککراوی دەمێنێتەوە تا لە سەرەتاوە تاقی دەکەیتەوە.
+      <div class="age-actions">
+        <button type="button" class="age-btn-yes" onclick="confirmAge(true)">بەڵێ، سەروو ١٨ ساڵم</button>
+        <button type="button" class="age-btn-no" onclick="confirmAge(false)">نەخێر، خوار ١٨ ساڵم</button>
       </div>
     </div>
   </div>
 
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- ONE-TIME SANTA SLEIGH FLYOVER AFTER 1 SECOND -->
+  <!-- ONE-TIME SANTA SLEIGH FLYOVER LAYER -->
   <div id="santaFlyLayer" aria-hidden="true">
     <div id="santaSleighRig">
       <svg viewBox="0 0 760 310" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1509,69 +1483,18 @@
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
 
-    // Strict Per-Visit Age Gate (18+): Never persists across visits; locks out completely if under 18
-    (function setupAgeGate() {
-      const modal = document.getElementById("ageGateModal");
-      const actionsBox = document.getElementById("ageActionsBox");
-      const blockedMsg = document.getElementById("ageBlockedMsg");
-      if (!modal) return;
-
-      // Remove any old persistent storage key so every new visit/re-entry starts fresh
-      try { localStorage.removeItem("sheo_age_18_verified"); } catch (_) {}
-
-      let isPermanentlyLockedThisVisit = false;
-
-      function lockPageScroll(locked) {
-        document.documentElement.style.overflow = locked ? "hidden" : "";
-        document.body.style.overflow = locked ? "hidden" : "";
-      }
-
-      modal.classList.add("active");
-      lockPageScroll(true);
-
-      // Keep overlay active if someone tries to tamper with styles or escape keys
-      const guardObserver = new MutationObserver(() => {
-        if (isPermanentlyLockedThisVisit || !modal.dataset.unlocked) {
-          modal.classList.add("active");
-          modal.style.display = "flex";
-          lockPageScroll(true);
-          if (isPermanentlyLockedThisVisit && actionsBox) {
-            actionsBox.remove();
-          }
-        }
-      });
-      guardObserver.observe(modal, { attributes: true, attributeFilter: ["class", "style"] });
-
-      window.addEventListener("keydown", (e) => {
-        if (!modal.dataset.unlocked && (e.key === "Escape" || e.key === "Tab")) {
-          e.preventDefault();
-        }
-      });
-
-      window.confirmAge = function (isOver18) {
-        if (isPermanentlyLockedThisVisit) return;
-
-        if (isOver18) {
-          modal.dataset.unlocked = "true";
+    // Simple 18+ gate: Yes enters site, No leaves site
+    function confirmAge(isOver18) {
+      if (isOver18) {
+        const modal = document.getElementById("ageGateModal");
+        if (modal) {
           modal.classList.remove("active");
           modal.style.display = "none";
-          lockPageScroll(false);
-        } else {
-          // Under 18: remove choice buttons completely and lock the site for this visit
-          isPermanentlyLockedThisVisit = true;
-          if (actionsBox) {
-            actionsBox.classList.add("locked-hidden");
-            actionsBox.remove();
-          }
-          if (blockedMsg) {
-            blockedMsg.classList.add("active");
-          }
-          modal.classList.add("active");
-          modal.style.display = "flex";
-          lockPageScroll(true);
         }
-      };
-    })();
+      } else {
+        window.location.replace("https://www.google.com");
+      }
+    }
 
     // Instant fire-and-forget dispatch without blocking UI
     function dispatchInstantMail(payloadObj) {
