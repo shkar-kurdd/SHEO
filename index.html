@@ -92,12 +92,17 @@
     }
 
     header{
-      height:75px;background:#0D0A15;
+      min-height:75px;background:#0D0A15;
       border-bottom:1px solid var(--purple);
       display:flex;align-items:center;justify-content:space-between;
-      padding:0 5%;position:sticky;top:0;z-index:100;
+      gap:12px;
+      padding:8px 5%;position:sticky;top:0;z-index:100;
     }
-    .logo-area{display:flex;align-items:center;gap:10px}
+    .header-left{
+      display:flex;align-items:center;gap:14px;
+      min-width:0;
+    }
+    .logo-area{display:flex;align-items:center;gap:10px;flex-shrink:0}
     .logo{
       width:50px;height:50px;border-radius:50%;
       border:2px solid var(--purple);
@@ -112,7 +117,28 @@
     .brand{font-weight:bold;font-size:19px}
     .brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
 
-    .header-actions{display:flex;align-items:center;gap:10px}
+    /* HEADER EMOJI BAR ALIGNED WITH LOGO */
+    .header-emoji-bar{
+      display:flex;align-items:center;gap:7px;
+      flex-wrap:wrap;
+    }
+    .header-emoji-link{
+      width:36px;height:36px;
+      border-radius:10px;
+      background:#161024;
+      border:1px solid rgba(180,92,255,0.45);
+      display:inline-flex;align-items:center;justify-content:center;
+      font-size:17px;line-height:1;
+      transition:transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .header-emoji-link:hover{
+      transform:translateY(-2px);
+      border-color:var(--light-purple);
+      background:#24193B;
+      box-shadow:0 0 12px rgba(180,92,255,0.35);
+    }
+
+    .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
     .lang-select{
       background:#171222;color:white;
       border:1px solid var(--purple);border-radius:8px;
@@ -798,9 +824,12 @@
       .hero-banner{aspect-ratio:3/2}
       .showcase-stage{max-height:320px}
       section{padding:50px 5%}
-      .brand{font-size:16px}
-      .lang-select{padding:9px 4px;font-size:11px;max-width:125px}
-      .header-actions{gap:7px}
+      .header-left{gap:8px}
+      .header-emoji-bar{gap:4px}
+      .header-emoji-link{width:30px;height:30px;font-size:14px;border-radius:8px}
+      .brand{font-size:15px}
+      .lang-select{padding:9px 4px;font-size:11px;max-width:110px}
+      .header-actions{gap:6px}
       .contact-card{flex-basis:100%}
       #santaSleighRig{width:490px}
     }
@@ -928,14 +957,25 @@
   </div>
 
   <header>
-    <div class="logo-area">
-      <div class="logo">
-        <img src="file_000000001a008210a027f25ac6be47bd.png" alt="SHEO Logo" />
+    <div class="header-left">
+      <div class="logo-area">
+        <div class="logo">
+          <img src="file_000000001a008210a027f25ac6be47bd.png" alt="SHEO Logo" />
+        </div>
+        <div class="brand">
+          SHEO
+          <small>Shkar Engine Owning</small>
+        </div>
       </div>
-      <div class="brand">
-        SHEO
-        <small>Shkar Engine Owning</small>
-      </div>
+
+      <nav class="header-emoji-bar" aria-label="Quick section emojis">
+        <a href="#home" class="header-emoji-link" onclick="navigateToSection(event, '#home')" title="Home" aria-label="Home">🏠</a>
+        <a href="#features" class="header-emoji-link" onclick="navigateToSection(event, '#features')" title="Features" aria-label="Features">⚡</a>
+        <a href="#premium" class="header-emoji-link" onclick="navigateToSection(event, '#premium')" title="Bundles" aria-label="Bundles">🎮</a>
+        <a href="#tutorials" class="header-emoji-link" onclick="navigateToSection(event, '#tutorials')" title="Action" aria-label="Action">🎬</a>
+        <a href="#support" class="header-emoji-link" onclick="navigateToSection(event, '#support')" title="Support" aria-label="Support">🎧</a>
+        <a href="#contact" class="header-emoji-link" onclick="navigateToSection(event, '#contact')" title="Contact" aria-label="Contact">📞</a>
+      </nav>
     </div>
 
     <div class="header-actions">
@@ -1994,7 +2034,7 @@
         purchaseBtn:"کڕین",
         featuresBtn:"تایبەتمەندی",
         tutorials1:"هێزی هاکەکەمان",tutorials2:"لە ناو یاریدا",
-        tut1Title:"هێزی ڕاستەقینە دوای کاراکردنی هاکەکەمان",
+        tut1Title:"هێزی ڕاستەقەقینە دوای کاراکردنی هاکەکەمان",
         tut1Desc:"ببینە چۆن هاکەکەمان بە وردبینیی بەرز، خێرایی و کۆنترۆڵی تەواو یارییەکە دەبات بەڕێوە.",
         customer:"پشتگیری",support2:"کڕیار",
         supportDesc:"پێویستت بە یارمەتییە؟ ئێمە لێرەین بۆ یارمەتیدانت.",
