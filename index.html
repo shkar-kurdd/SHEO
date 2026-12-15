@@ -140,10 +140,17 @@
     .sidebar.active{transform:translateX(0)}
     .sidebar h2{color:var(--purple);margin:35px 0}
     .sidebar a{
-      display:block;padding:17px 10px;
+      display:flex;align-items:center;gap:12px;
+      padding:17px 10px;
       border-bottom:1px solid #ffffff18;
+      font-size:15px;
     }
     .sidebar a:hover{color:var(--light-purple)}
+    .nav-emoji{
+      font-size:18px;
+      line-height:1;
+      flex-shrink:0;
+    }
     .close-btn{
       float:right;color:var(--purple);
       background:none;border:none;font-size:28px;cursor:pointer;
@@ -949,21 +956,21 @@
         <option value="hi">🇮🇳 हिन्दी</option>
         <option value="bn">🇧🇩 বাংলা</option>
       </select>
-      <button class="menu-btn" onclick="openMenu()">☰</button>
+      <button type="button" class="menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
     </div>
   </header>
 
   <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
   <aside class="sidebar" id="sidebar">
-    <button class="close-btn" onclick="closeMenu()">×</button>
+    <button type="button" class="close-btn" onclick="closeMenu()" aria-label="Close menu">×</button>
     <h2 data-i18n="menu">SHEO MENU</h2>
-    <a href="#home" onclick="closeMenu()" data-i18n="home">Home</a>
-    <a href="#features" onclick="closeMenu()" data-i18n="features">Features</a>
-    <a href="#premium" onclick="closeMenu()" data-i18n="premium">Premium</a>
-    <a href="#tutorials" onclick="closeMenu()" data-i18n="tutorials2">Action</a>
-    <a href="#support" onclick="closeMenu()" data-i18n="support">Support</a>
-    <a href="#contact" onclick="closeMenu()" data-i18n="contact">Contact</a>
+    <a href="#home" onclick="navigateToSection(event, '#home')"><span class="nav-emoji" aria-hidden="true">🏠</span><span data-i18n="home">Home</span></a>
+    <a href="#features" onclick="navigateToSection(event, '#features')"><span class="nav-emoji" aria-hidden="true">⚡</span><span data-i18n="features">Features</span></a>
+    <a href="#premium" onclick="navigateToSection(event, '#premium')"><span class="nav-emoji" aria-hidden="true">🎮</span><span data-i18n="premium">Premium</span></a>
+    <a href="#tutorials" onclick="navigateToSection(event, '#tutorials')"><span class="nav-emoji" aria-hidden="true">🎬</span><span data-i18n="tutorials2">Action</span></a>
+    <a href="#support" onclick="navigateToSection(event, '#support')"><span class="nav-emoji" aria-hidden="true">🎧</span><span data-i18n="support">Support</span></a>
+    <a href="#contact" onclick="navigateToSection(event, '#contact')"><span class="nav-emoji" aria-hidden="true">📞</span><span data-i18n="contact">Contact</span></a>
   </aside>
 
   <div class="hero-banner" id="home">
@@ -2376,6 +2383,15 @@
     function closeMenu(){
       document.getElementById("sidebar").classList.remove("active");
       document.getElementById("overlay").classList.remove("active");
+    }
+
+    function navigateToSection(event, selector){
+      if(event) event.preventDefault();
+      closeMenu();
+      const target = document.querySelector(selector);
+      if(target){
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     const savedLanguage=localStorage.getItem("sheoLanguage")||"en";
