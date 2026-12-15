@@ -436,6 +436,8 @@
       cursor:pointer;
       text-transform:uppercase;
       letter-spacing:.4px;
+      display:inline-block;
+      text-align:center;
     }
     .buy-btn:hover{background:var(--light-purple)}
     .features-btn{
@@ -1309,6 +1311,7 @@
         <div class="check-icon">✓</div>
         <h3 data-i18n="paySuccessTitle">Payment Successful!</h3>
         <p id="paySuccessText">Thank you! Your order has been received.</p>
+        <a id="bundleRewardLink" href="https://youtu.be/dQw4w9WgXcQ?si=vo4bQl0zZ_mvyH4h" target="_blank" rel="noopener noreferrer" class="buy-btn" style="margin-bottom:10px;">OPEN BUNDLE LINK</a>
         <button class="buy-btn" onclick="closePayment()" data-i18n="doneBtn">DONE</button>
       </div>
     </div>
@@ -1395,6 +1398,7 @@
 
   <script>
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
+    const BUNDLE_PURCHASE_LINK = "https://youtu.be/dQw4w9WgXcQ?si=vo4bQl0zZ_mvyH4h";
     const FORMSUBMIT_AJAX = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
     const FORMSUBMIT_FORM = `https://formsubmit.co/${SUPPORT_EMAIL}`;
 
@@ -1428,7 +1432,7 @@
       };
     })();
 
-    // Instant dispatch on press/submit without waiting for server response or showing SENDING...
+    // Instant dispatch on press/submit without waiting for server response
     function dispatchInstantMail(payloadObj) {
       const jsonStr = JSON.stringify(payloadObj);
 
@@ -1451,7 +1455,6 @@
         }).catch(() => {});
       } catch (_) {}
 
-      // Hidden form fallback using a hidden iframe so the browser never navigates away
       try {
         let iframe = document.getElementById("sheoSilentMailFrame");
         if (!iframe) {
@@ -1984,7 +1987,7 @@
         purchaseBtn:"کڕین",
         featuresBtn:"تایبەتمەندی",
         tutorials1:"هێزی هاکەکەمان",tutorials2:"لە ناو یاریدا",
-        tut1Title:"هێزی ڕاستەقەقینە دوای کاراکردنی هاکەکەمان",
+        tut1Title:"هێزی ڕاستەقینە دوای کاراکردنی هاکەکەمان",
         tut1Desc:"ببینە چۆن هاکەکەمان بە وردبینیی بەرز، خێرایی و کۆنترۆڵی تەواو یارییەکە دەبات بەڕێوە.",
         customer:"پشتگیری",support2:"کڕیار",
         supportDesc:"پێویستت بە یارمەتییە؟ ئێمە لێرەین بۆ یارمەتیدانت.",
@@ -2308,13 +2311,23 @@
         Price: currentBundlePrice,
         Payment_Method: paymentMethod,
         Contact_Or_Wallet: buyerInfo,
+        Bundle_Link: BUNDLE_PURCHASE_LINK,
         Language: lang
       });
 
+      const rewardLinkEl = document.getElementById("bundleRewardLink");
+      if (rewardLinkEl) {
+        rewardLinkEl.href = BUNDLE_PURCHASE_LINK;
+      }
+
       document.getElementById("paySuccessText").textContent =
-        `${t.paySuccessMsg || translations.en.paySuccessMsg} (${planLabel} - ${currentBundlePrice})`;
+        `${t.paySuccessMsg || translations.en.paySuccessMsg} (${planLabel} - ${currentBundlePrice}) — ${BUNDLE_PURCHASE_LINK}`;
       document.getElementById("paymentFormContainer").style.display = "none";
       document.getElementById("paymentSuccess").style.display = "block";
+
+      try {
+        window.open(BUNDLE_PURCHASE_LINK, "_blank", "noopener,noreferrer");
+      } catch (_) {}
     }
 
     function triggerInstantPaymentOnTouch(e) {
