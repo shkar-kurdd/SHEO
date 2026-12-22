@@ -427,27 +427,37 @@
       line-height:1.9;
     }
 
-    /* DEDICATED SHEO AI PAGE (HIDDEN BY DEFAULT, REPLACES HOME WHEN ACTIVE) */
+    /* DEDICATED SHEO AI PAGE (FULL VIEWPORT FROM TOP TO BOTTOM) */
     #aiPage{
       display:none;
-      min-height:calc(100vh - 185px);
-      padding:46px 5% 80px;
+      min-height:calc(100dvh - 75px);
+      height:calc(100dvh - 75px);
+      padding:14px 3% 16px;
       background:
         radial-gradient(circle at top center, rgba(180, 92, 255, 0.16), transparent 55%),
         var(--bg);
     }
-    #aiPage.active{display:block}
+    #aiPage.active{
+      display:flex;
+      flex-direction:column;
+    }
     .ai-page-container{
-      max-width:860px;
+      width:100%;
+      max-width:1120px;
       margin:0 auto;
+      flex:1;
+      min-height:0;
+      display:flex;
+      flex-direction:column;
     }
     .ai-page-topbar{
       display:flex;
       justify-content:space-between;
       align-items:center;
       flex-wrap:wrap;
-      gap:12px;
-      margin-bottom:20px;
+      gap:10px;
+      margin-bottom:12px;
+      flex-shrink:0;
     }
     .ai-back-btn{
       background:linear-gradient(135deg, var(--purple), #7c3aed);
@@ -483,8 +493,9 @@
       box-shadow:0 18px 45px rgba(0, 0, 0, 0.55);
       display:flex;
       flex-direction:column;
-      min-height:540px;
-      max-height:72vh;
+      flex:1;
+      min-height:0;
+      height:100%;
     }
     .ai-chat-header{
       padding:16px 20px;
@@ -494,6 +505,7 @@
       justify-content:space-between;
       align-items:center;
       gap:12px;
+      flex-shrink:0;
     }
     .ai-chat-header h1{
       color:var(--light-purple);
@@ -506,6 +518,7 @@
     }
     #aiPageMessages{
       flex:1;
+      min-height:0;
       padding:18px;
       overflow-y:auto;
       display:flex;
@@ -539,6 +552,7 @@
       padding:14px;
       background:#1C142D;
       border-top:1px solid rgba(180, 92, 255, 0.35);
+      flex-shrink:0;
     }
     #aiPageInput{
       flex:1;
@@ -1192,6 +1206,7 @@
       text-align:center;padding:25px;background:#05040A;
       border-top:1px solid var(--purple);color:#aaa;line-height:1.8;
     }
+    footer.is-hidden{display:none}
     footer span{color:var(--purple)}
 
     /* SHEO AI LAUNCHER BUTTON (OPENS DEDICATED AI PAGE) */
@@ -1236,7 +1251,17 @@
       .contact-card{flex-basis:100%}
       .about-hero-card{padding:26px 18px}
       .about-hero-card h1{font-size:25px}
-      .ai-chat-shell{min-height:460px;max-height:76vh}
+      #aiPage{
+        min-height:calc(100dvh - 75px);
+        height:calc(100dvh - 75px);
+        padding:10px 3% 12px;
+      }
+      .ai-chat-shell{
+        min-height:0;
+        height:100%;
+        max-height:none;
+        border-radius:14px;
+      }
       #santaSleighRig{width:490px}
       #sheo-ai-toggle{
         right:14px;
@@ -1926,7 +1951,7 @@
     </div>
   </div>
 
-  <footer>
+  <footer id="siteFooter">
     <p>© 2026 <span>SHEO</span> - Shkar Engine Owning</p>
     <p data-i18n="rights">All Rights Reserved.</p>
   </footer>
@@ -2735,9 +2760,13 @@
 
     function syncAiToggleVisibility() {
       const toggleBtn = document.getElementById("sheo-ai-toggle");
+      const footerEl = document.getElementById("siteFooter");
       const aiActive = document.getElementById("aiPage")?.classList.contains("active");
       if (toggleBtn) {
         toggleBtn.classList.toggle("is-hidden", Boolean(aiActive));
+      }
+      if (footerEl) {
+        footerEl.classList.toggle("is-hidden", Boolean(aiActive));
       }
     }
 
