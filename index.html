@@ -1056,6 +1056,125 @@
     }
     footer span{color:var(--purple)}
 
+    /* SHEO AI CHAT WIDGET */
+    #sheo-ai-toggle{
+      position:fixed;
+      bottom:18px;
+      right:18px;
+      z-index:260;
+      background:linear-gradient(135deg, var(--purple), #7c3aed);
+      color:#100819;
+      border:1px solid var(--light-purple);
+      border-radius:999px;
+      padding:12px 18px;
+      font-size:14px;
+      font-weight:bold;
+      cursor:pointer;
+      box-shadow:0 10px 25px rgba(180,92,255,0.45);
+      transition:.25s;
+    }
+    #sheo-ai-toggle:hover{
+      background:var(--light-purple);
+      transform:translateY(-2px);
+    }
+    #sheo-ai-panel{
+      position:fixed;
+      bottom:76px;
+      right:18px;
+      width:350px;
+      max-width:calc(100vw - 36px);
+      height:440px;
+      max-height:72vh;
+      z-index:260;
+      display:none;
+      flex-direction:column;
+      background:#130E1D;
+      color:#f8fafc;
+      border:1px solid var(--purple);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 18px 45px rgba(0,0,0,0.65);
+      font-family:Arial,sans-serif;
+    }
+    #sheo-ai-panel.open{display:flex}
+    #sheo-ai-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 14px;
+      background:#1c142d;
+      border-bottom:1px solid rgba(180,92,255,0.45);
+      font-weight:bold;
+      color:var(--light-purple);
+    }
+    #sheo-ai-close{
+      background:transparent;
+      color:var(--light-purple);
+      border:none;
+      font-size:20px;
+      cursor:pointer;
+      line-height:1;
+    }
+    #sheo-ai-messages{
+      flex:1;
+      padding:12px;
+      overflow-y:auto;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .sheo-msg{
+      padding:9px 12px;
+      border-radius:12px;
+      font-size:13.5px;
+      line-height:1.55;
+      max-width:88%;
+      white-space:pre-wrap;
+      word-break:break-word;
+    }
+    .sheo-msg.user{
+      align-self:flex-end;
+      background:var(--purple);
+      color:#100819;
+      font-weight:bold;
+    }
+    .sheo-msg.model{
+      align-self:flex-start;
+      background:#1d152e;
+      color:#f3ebff;
+      border:1px solid rgba(180,92,255,0.35);
+    }
+    #sheo-ai-form{
+      display:flex;
+      gap:8px;
+      padding:10px;
+      background:#1c142d;
+      border-top:1px solid rgba(180,92,255,0.35);
+    }
+    #sheo-ai-input{
+      flex:1;
+      padding:9px 11px;
+      border-radius:10px;
+      border:1px solid rgba(180,92,255,0.5);
+      background:#0d0a15;
+      color:#fff;
+      font-size:13.5px;
+      outline:none;
+    }
+    #sheo-ai-input:focus{border-color:var(--gold)}
+    #sheo-ai-send{
+      padding:9px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--purple);
+      color:#100819;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    #sheo-ai-send:disabled{opacity:.6;cursor:not-allowed}
+    html[dir="rtl"] #sheo-ai-toggle,
+    html[dir="rtl"] #sheo-ai-panel{right:auto;left:18px}
+
     @media(max-width:768px){
       .features,.bundles,.about-pillars{grid-template-columns:1fr}
       .trust-strip{grid-template-columns:repeat(2,1fr)}
@@ -1730,6 +1849,22 @@
     <p>© 2026 <span>SHEO</span> - Shkar Engine Owning</p>
     <p data-i18n="rights">All Rights Reserved.</p>
   </footer>
+
+  <!-- SHEO AI CHAT WIDGET -->
+  <button id="sheo-ai-toggle" type="button">SHEO AI</button>
+  <div id="sheo-ai-panel" aria-live="polite">
+    <div id="sheo-ai-header">
+      <span>SHEO AI</span>
+      <button id="sheo-ai-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="sheo-ai-messages">
+      <div class="sheo-msg model">سڵاو! چۆن دەتوانم یارمەتیت بدەم لە وێبسایتی SHEO؟</div>
+    </div>
+    <form id="sheo-ai-form">
+      <input id="sheo-ai-input" type="text" placeholder="پرسیارەکەت بنووسە..." autocomplete="off" />
+      <button id="sheo-ai-send" type="submit">ناردن</button>
+    </form>
+  </div>
 
   <script>
     const SUPPORT_EMAIL = "shkar.pr.3@gmail.com";
@@ -2786,6 +2921,65 @@
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
+
+    // SHEO AI CHAT LOGIC
+    (function setupSheoAiWidget() {
+      const endpoint = "https://sheoai.shkar-pr-3.workers.dev";
+      const systemPrompt = "تۆ یاریدەدەری زیرەکی وێبسایتی SHEO (Shkar Engine Owning)ـیت. بە کوردییەکی ڕوون، کورت و ڕێزدارانە وەڵام بدەرەوە.";
+      const toggleBtn = document.getElementById("sheo-ai-toggle");
+      const panel = document.getElementById("sheo-ai-panel");
+      const closeBtn = document.getElementById("sheo-ai-close");
+      const form = document.getElementById("sheo-ai-form");
+      const input = document.getElementById("sheo-ai-input");
+      const sendBtn = document.getElementById("sheo-ai-send");
+      const msgs = document.getElementById("sheo-ai-messages");
+      const history = [];
+
+      if (!toggleBtn || !panel || !form) return;
+
+      toggleBtn.addEventListener("click", () => {
+        panel.classList.toggle("open");
+        if (panel.classList.contains("open")) input.focus();
+      });
+      closeBtn.addEventListener("click", () => panel.classList.remove("open"));
+
+      function addMsg(role, text) {
+        const d = document.createElement("div");
+        d.className = "sheo-msg " + role;
+        d.textContent = text;
+        msgs.appendChild(d);
+        msgs.scrollTop = msgs.scrollHeight;
+        return d;
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+        sendBtn.disabled = true;
+        addMsg("user", text);
+        history.push({ role: "user", text });
+        const pending = addMsg("model", "خەریکە دەنووسێت...");
+
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ systemPrompt, history })
+          });
+          const data = await res.json();
+          const reply = data?.reply || "ببورە، وەڵام نەهاتەوە.";
+          pending.textContent = reply;
+          history.push({ role: "model", text: reply });
+        } catch {
+          pending.textContent = "کێشەیەک لە پەیوەندیدا ڕوویدا.";
+        } finally {
+          sendBtn.disabled = false;
+          input.focus();
+        }
+      });
+    })();
 
     const savedLanguage=localStorage.getItem("sheoLanguage")||"en";
     document.getElementById("language").value=savedLanguage;
