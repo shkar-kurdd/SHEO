@@ -94,22 +94,22 @@
     }
 
     header{
-      min-height:70px;background:#0D0A15;
+      min-height:75px;background:#0D0A15;
       border-bottom:1px solid var(--purple);
       display:flex;align-items:center;justify-content:space-between;
       flex-wrap:nowrap;
-      gap:6px;
-      padding:6px 3%;position:sticky;top:0;z-index:100;
+      gap:12px;
+      padding:8px 5%;position:sticky;top:0;z-index:100;
     }
     .header-left{
-      display:flex;align-items:center;gap:6px;
+      display:flex;align-items:center;gap:14px;
       min-width:0;flex:1 1 auto;
     }
-    .logo-area{display:flex;align-items:center;gap:7px;flex-shrink:0}
+    .logo-area{display:flex;align-items:center;gap:10px;flex-shrink:0}
     .logo{
-      width:40px;height:40px;border-radius:50%;
+      width:50px;height:50px;border-radius:50%;
       border:2px solid var(--purple);
-      box-shadow:0 0 12px var(--purple);
+      box-shadow:0 0 15px var(--purple);
       overflow:hidden;flex-shrink:0;
       background:#0D0A15;
     }
@@ -117,21 +117,21 @@
       width:100%;height:100%;
       object-fit:cover;display:block;
     }
-    .brand{font-weight:bold;font-size:15px;line-height:1.1}
-    .brand small{display:block;color:#aaa;font-size:8px;margin-top:2px}
+    .brand{font-weight:bold;font-size:19px}
+    .brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
 
-    /* HEADER EMOJI BAR ALIGNED WITH LOGO (ALL 6 ALWAYS VISIBLE) */
+    /* HEADER EMOJI BAR ALIGNED WITH LOGO */
     .header-emoji-bar{
-      display:flex;align-items:center;gap:4px;
+      display:flex;align-items:center;gap:7px;
       flex-wrap:nowrap;flex-shrink:0;
     }
     .header-emoji-link{
-      width:28px;height:28px;
-      border-radius:7px;
+      width:36px;height:36px;
+      border-radius:10px;
       background:#161024;
       border:1px solid rgba(180,92,255,0.45);
       display:inline-flex;align-items:center;justify-content:center;
-      font-size:13px;line-height:1;flex-shrink:0;
+      font-size:17px;line-height:1;flex-shrink:0;
       transition:transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
     }
     .header-emoji-link:hover{
@@ -141,18 +141,116 @@
       box-shadow:0 0 12px rgba(180,92,255,0.35);
     }
 
-    /* COMPACT LANGUAGE SELECTOR */
-    .header-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+    /* WEB-ONLY INLINE SEARCH IN THE SAME EMOJI ROW */
+    .header-search-wrap{
+      position:relative;
+      flex:1 1 170px;
+      min-width:130px;
+      max-width:260px;
+      margin:0 4px;
+    }
+    .header-search-input{
+      width:100%;
+      height:36px;
+      padding:0 30px 0 12px;
+      border-radius:10px;
+      border:1px solid rgba(180,92,255,0.55);
+      background:#150F24;
+      color:#fff;
+      font-size:13px;
+      outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .header-search-input::placeholder{color:#a89ec4}
+    .header-search-input:focus{
+      border-color:var(--gold);
+      background:#1B132E;
+      box-shadow:0 0 12px rgba(255,213,79,0.22);
+    }
+    .header-search-clear{
+      position:absolute;
+      right:7px;
+      top:50%;
+      transform:translateY(-50%);
+      background:none;
+      border:none;
+      color:#cbb8ff;
+      font-size:16px;
+      line-height:1;
+      cursor:pointer;
+      display:none;
+      padding:0 3px;
+    }
+    html[dir="rtl"] .header-search-input{padding:0 12px 0 30px}
+    html[dir="rtl"] .header-search-clear{right:auto;left:7px}
+
+    .search-results-dropdown{
+      position:fixed;
+      top:76px;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(540px, 92vw);
+      max-height:360px;
+      overflow-y:auto;
+      background:#130D20;
+      border:1px solid var(--purple);
+      border-radius:14px;
+      box-shadow:0 16px 40px rgba(0,0,0,0.75);
+      z-index:260;
+      display:none;
+      padding:8px;
+    }
+    .search-results-dropdown.active{display:block}
+    .search-result-item{
+      width:100%;
+      text-align:start;
+      background:#1B142C;
+      border:1px solid rgba(180,92,255,0.28);
+      border-radius:10px;
+      padding:10px 13px;
+      margin-bottom:6px;
+      color:#fff;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+    .search-result-item:last-child{margin-bottom:0}
+    .search-result-item:hover{
+      border-color:var(--gold);
+      background:#261B3D;
+    }
+    .search-result-item strong{display:block;font-size:13px;color:var(--light-purple)}
+    .search-result-item span{display:block;font-size:11px;color:#b8b0cf;margin-top:2px}
+    .search-result-tag{
+      font-size:10px;
+      padding:3px 8px;
+      border-radius:999px;
+      background:rgba(255,213,79,0.16);
+      color:var(--gold);
+      border:1px solid rgba(255,213,79,0.45);
+      white-space:nowrap;
+      flex-shrink:0;
+    }
+    .search-empty-state{
+      padding:16px;
+      text-align:center;
+      color:#b4aec6;
+      font-size:13px;
+    }
+
+    .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
     .lang-select{
       background:#171222;color:white;
-      border:1px solid var(--purple);border-radius:7px;
-      padding:6px 4px;font-size:11px;cursor:pointer;
-      width:74px;max-width:74px;flex-shrink:0;
+      border:1px solid var(--purple);border-radius:8px;
+      padding:10px 7px;font-size:13px;cursor:pointer;
+      max-width:150px;
     }
     .menu-btn{
       background:none;color:var(--purple);
-      border:1px solid var(--purple);border-radius:7px;
-      padding:4px 9px;font-size:20px;cursor:pointer;flex-shrink:0;
+      border:1px solid var(--purple);border-radius:8px;
+      padding:7px 13px;font-size:25px;cursor:pointer;
     }
 
     .overlay{
@@ -964,16 +1062,13 @@
       .hero-banner{aspect-ratio:3/2}
       .showcase-stage{max-height:320px}
       section{padding:50px 5%}
-      header{padding:6px 2.5%;gap:4px}
-      .header-left{gap:4px}
-      .logo{width:34px;height:34px}
-      .brand{font-size:13px}
-      .brand small{display:none}
-      .header-emoji-bar{gap:3px}
-      .header-emoji-link{width:25px;height:25px;font-size:12px;border-radius:6px}
-      .lang-select{width:64px;max-width:64px;font-size:10px;padding:5px 2px}
-      .header-actions{gap:4px}
-      .menu-btn{padding:3px 7px;font-size:18px}
+      .header-search-wrap,.search-results-dropdown{display:none !important}
+      .header-left{gap:8px}
+      .header-emoji-bar{gap:4px}
+      .header-emoji-link{width:30px;height:30px;font-size:14px;border-radius:8px}
+      .brand{font-size:15px}
+      .lang-select{padding:9px 4px;font-size:11px;max-width:110px}
+      .header-actions{gap:6px}
       .contact-card{flex-basis:100%}
       .about-hero-card{padding:26px 18px}
       .about-hero-card h1{font-size:25px}
@@ -1106,6 +1201,19 @@
         <a href="#support" class="header-emoji-link" onclick="navigateToSection(event, '#support')" title="Support" aria-label="Support">🎧</a>
         <a href="#contact" class="header-emoji-link" onclick="navigateToSection(event, '#contact')" title="Contact" aria-label="Contact">📞</a>
       </nav>
+
+      <div class="header-search-wrap">
+        <input
+          type="search"
+          id="headerSearchInput"
+          class="header-search-input"
+          placeholder="Search..."
+          aria-label="Search SHEO"
+          oninput="handleHeaderSearch(this.value)"
+          onfocus="handleHeaderSearch(this.value)"
+        />
+        <button type="button" id="headerSearchClear" class="header-search-clear" onclick="clearHeaderSearch()" aria-label="Clear search">×</button>
+      </div>
     </div>
 
     <div class="header-actions">
@@ -1129,6 +1237,8 @@
       <button type="button" class="menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
     </div>
   </header>
+
+  <div class="search-results-dropdown" id="searchResultsDropdown" role="listbox" aria-label="Search results"></div>
 
   <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
@@ -2332,6 +2442,86 @@
         paySuccessMsg:"شكراً لك! تم استلام طلبك وتفعيل الباقة.", doneBtn:"تم"
       }
     };
+
+    const SHEO_SEARCH_ITEMS = [
+      { title: "Warzone Bundle", sub: "Basic $19.99 • Ultimate $29.99 • Elite $59.99", tag: "Game", action: () => navigateToSection(null, "#premium") },
+      { title: "PUBG Bundle", sub: "Radar, ESP & aiming control", tag: "Game", action: () => navigateToSection(null, "#premium") },
+      { title: "Fortnite Bundle", sub: "Visuals, tracking & performance", tag: "Game", action: () => navigateToSection(null, "#premium") },
+      { title: "Rainbow Six Siege", sub: "Operator ESP & recoil control", tag: "Game", action: () => navigateToSection(null, "#premium") },
+      { title: "Performance / کارایی", sub: "Steady frame rates & low overhead", tag: "Feature", action: () => navigateToSection(null, "#features") },
+      { title: "ESP Tools / ئامرازەکانی ESP", sub: "Overlays, radar & target indicators", tag: "Feature", action: () => navigateToSection(null, "#features") },
+      { title: "Security / پاراستن", sub: "Protected builds & safer sessions", tag: "Feature", action: () => navigateToSection(null, "#features") },
+      { title: "Action Video / ڤیدیۆی یاری", sub: "SHEO Power in Game showcase", tag: "Video", action: () => navigateToSection(null, "#tutorials") },
+      { title: "Customer Support / پشتگیری", sub: "Ask a question or send feedback", tag: "Support", action: () => openSupport() },
+      { title: "Contact / پەیوەندی", sub: "shkar.pr.3@gmail.com • 07749109330", tag: "Contact", action: () => navigateToSection(null, "#contact") },
+      { title: "زیاتر بزانە لەبارەی ئێمەوە", sub: "Trusted & secure SHEO platform", tag: "About", action: () => openAboutPage(null) }
+    ];
+
+    function handleHeaderSearch(rawQuery) {
+      if (window.innerWidth <= 768) return;
+      const dropdown = document.getElementById("searchResultsDropdown");
+      const clearBtn = document.getElementById("headerSearchClear");
+      if (!dropdown) return;
+
+      const q = (rawQuery || "").trim().toLowerCase();
+      if (clearBtn) clearBtn.style.display = q ? "block" : "none";
+
+      if (!q) {
+        dropdown.classList.remove("active");
+        dropdown.innerHTML = "";
+        return;
+      }
+
+      const matches = SHEO_SEARCH_ITEMS.filter(item =>
+        item.title.toLowerCase().includes(q) ||
+        item.sub.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        dropdown.innerHTML = `<div class="search-empty-state">هیچ ئەنجامێک نەدۆزرایەوە بۆ "${q.replace(/</g, "&lt;")}"</div>`;
+        dropdown.classList.add("active");
+        return;
+      }
+
+      dropdown.innerHTML = "";
+      matches.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-result-item";
+        btn.innerHTML = `<div><strong>${item.title}</strong><span>${item.sub}</span></div><span class="search-result-tag">${item.tag}</span>`;
+        btn.onclick = () => {
+          dropdown.classList.remove("active");
+          item.action();
+        };
+        dropdown.appendChild(btn);
+      });
+      dropdown.classList.add("active");
+    }
+
+    function clearHeaderSearch() {
+      const input = document.getElementById("headerSearchInput");
+      if (input) input.value = "";
+      handleHeaderSearch("");
+    }
+
+    document.addEventListener("click", (e) => {
+      const dropdown = document.getElementById("searchResultsDropdown");
+      const wrap = document.querySelector(".header-search-wrap");
+      if (dropdown && !dropdown.contains(e.target) && !(wrap && wrap.contains(e.target))) {
+        dropdown.classList.remove("active");
+      }
+    });
+
+    document.getElementById("headerSearchInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const firstBtn = document.querySelector("#searchResultsDropdown .search-result-item");
+        if (firstBtn) {
+          e.preventDefault();
+          firstBtn.click();
+        }
+      }
+    });
 
     let currentBundleKey = 'warzoneTitle';
     let currentTierKey = 'basic';
